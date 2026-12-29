@@ -1,0 +1,53 @@
+LIFE OS AS AN APP: laptop and Android
+
+The files in this folder are your app. They contain no personal data.
+Your journal, books and everything else stay on each device.
+
+
+STEP 1. SAVE WHAT YOU HAVE
+Open your present Life OS, go to Settings and export a full backup.
+The app has its own storage, so you will bring your data over with this file.
+
+
+STEP 2. PUT THE APP ON YOUR OWN WEB ADDRESS (once, about 5 minutes)
+1. Sign in at github.com and create a new repository named  life-os
+   Choose Public. Free accounts need this for the web address.
+2. In the empty repository, choose "uploading an existing file".
+3. Unzip this package. Drag every file from inside the folder into the page
+   (the files themselves, not the folder) and press "Commit changes".
+4. Open the repository's Settings, then Pages. Under "Branch" choose  main
+   and  / (root), and press Save.
+5. Wait a minute or two. Your address appears on that page:
+   https://YOUR-GITHUB-NAME.github.io/life-os/
+
+Anyone who knows the address can open an empty Life OS. Nobody can see
+yours, because your data is never uploaded.
+
+
+STEP 3. INSTALL ON THE LAPTOP (Chrome or Edge)
+1. Open your address.
+2. Go to Settings inside Life OS and press "Install Life OS".
+   Or use the install icon at the right of the browser's address bar.
+3. In the app: Settings, "Restore from backup", and choose your backup file.
+4. In Settings, choose a backup folder, so it saves itself from now on.
+
+
+STEP 4. INSTALL ON ANDROID (Chrome)
+1. Open the same address on the phone.
+2. Settings inside Life OS, "Install Life OS".
+   Or the Chrome menu, "Add to Home screen", then "Install".
+3. To bring your data, send the backup file to the phone and restore it.
+
+
+GOOD TO KNOW
+- Laptop and phone do not copy changes to each other. To move changes, make a
+  backup on one and restore it on the other. For each item the newer version
+  wins. Something you deleted on one device can come back this way.
+- Clearing the browser's site data deletes your home on that device. Keep the
+  automatic backup on.
+- The app works without internet. Only the weather needs it.
+
+
+UPDATING LATER
+Upload the new files over the old ones in the same repository. The app updates
+itself the next time you open it with internet. Your data stays.
