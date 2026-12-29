@@ -679,6 +679,40 @@ textarea[data-c=journal],textarea[data-c=ntext]{line-height:2.1rem;padding:.35re
 .ghost .veil{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,#a87447,#5b3921)}
 [data-mode=book] .rmsg{align-content:end;padding-bottom:9vh;font:600 1.15rem/1.4 var(--pen);text-shadow:0 1px 6px #000}
 @media(max-width:860px){.rfoot{padding:.2rem .8rem max(.4rem,env(safe-area-inset-bottom))}.rfoot span{min-width:0;font-size:.84rem}.edge{display:none}.rbar [data-a=view]{display:none}.bd{top:-6px;bottom:-6px}}
+/* ---------- update 9: a quote in the sky ---------- */
+#quote{display:none}
+.istoday #quote.on{display:block}
+#quote{position:absolute;left:clamp(1.25rem,3vw,3rem);right:clamp(1.25rem,3vw,3rem);z-index:1;color:var(--sky-ink)}
+#quote .say{display:block;width:100%;max-width:23em;padding:0;border:0;min-height:0;background:none;text-align:left;font:600 var(--qs,1.5rem)/1.5 var(--pen);letter-spacing:.005em;color:inherit;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 0 16px var(--halo),0 0 7px var(--halo),0 1px 3px var(--halo)}
+#quote .say:hover{border:0}
+#quote .say:focus-visible{outline-offset:8px;border-radius:4px}
+#quote .w{display:inline-block}
+#quote.fresh .w{animation:pen calc(var(--n)*48ms + 130ms) calc(.9s + var(--t)*48ms) linear both}
+@keyframes pen{from{clip-path:inset(-40% 100% -40% -20px);opacity:.2}to{clip-path:inset(-40% -20px -40% -20px);opacity:1}}
+#quote .qrow{position:absolute;left:0;top:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding-top:.6rem;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+#quote.open .qrow,#quote:focus-within .qrow{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+@media(hover:hover){#quote:hover .qrow{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}}
+#quote .by{display:none;padding:.3rem .85rem;border-radius:20px;background:var(--sheet);color:var(--ink);font-size:.95rem;line-height:1.4}
+#quote.open .by{display:inline-block}
+#quote .qrow button{display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.25rem .85rem;font-size:.95rem;border-radius:20px;background:var(--sheet);color:var(--ink)}
+.love svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.love[aria-pressed=true] svg{fill:#e8697f;stroke:#e8697f;transform:scale(1.12)}
+/* written on the page instead, when the sky is too small for it */
+#quote.page{position:relative;left:auto;right:auto;top:auto!important;color:var(--ink);margin:.2rem 0 1.5rem;padding-left:1.05rem;border-left:4px solid var(--accent)}
+#quote.page .say{text-shadow:none;max-width:32em;font-size:1.28rem;line-height:1.55}
+#quote.page .qrow{position:static;display:none}
+#quote.page.open .qrow,#quote.page:focus-within .qrow{display:flex}
+@media(hover:hover){#quote.page:hover .qrow{display:flex}}
+#quote.page .qrow button,#quote.page .by{background:var(--field);border:1px solid var(--line)}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist li{display:flex;align-items:flex-start;gap:.6rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.qlist .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.qlist .t p{margin:0;font:600 1.1rem/1.5 var(--pen)}
+.qlist .t small{color:var(--soft);font-size:.9rem}
+.qlist .offq .t{opacity:.55}
+.qlist button{flex:none}
+.qlist .love{padding:.45rem .6rem;border-color:transparent}
+@media(max-width:560px){.qlist li{flex-wrap:wrap}.qlist .t{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -710,6 +744,7 @@ textarea[data-c=journal],textarea[data-c=ntext]{line-height:2.1rem;padding:.35re
     <path d="M122 708Q112 656 142 648 180 642 194 660 202 688 192 708Z" fill="#cf8450"/><circle cx="156" cy="678" r="11" fill="#f4dfb4"/>
   </svg>
   <div class="hello"><h1 id="greet"></h1><p class="clockrow"><span id="now"></span><span id="date"></span></p><p id="sum"></p><p id="wx"></p></div>
+  <div id="quote" role="group" aria-label="Quote of the day"></div>
   <button id="cat" data-a="cat" aria-label="Stroke the cat"><svg viewBox="0 0 92 104" aria-hidden="true"><path class="tl" d="M62 94q24 2 21-20-2-11-9-9 5 15-14 17Z" fill="#d07c36"/><g class="bd"><path d="M22 100Q14 60 34 48h22q22 13 15 52Z" fill="#e2954c"/><path d="M33 58q12 6 25 0M29 70q17 7 34 0M28 83q18 7 38 0" stroke="#b96a2c" stroke-width="4" fill="none" stroke-linecap="round"/></g><path class="er" d="M23 28 22 9l15 9Z" fill="#d07c36"/><path d="M68 28 69 9 54 18Z" fill="#d07c36"/><ellipse cx="45.500" cy="33" rx="24" ry="20" fill="#e99e55"/><path d="M45 14v11M37 16l2 9M54 16l-2 9" stroke="#b96a2c" stroke-width="3.500" stroke-linecap="round"/><path d="M22 36l-10-2M22 40l-10 2M69 36l10-2M69 40l10 2" stroke="#a5622c" stroke-width="1.200" opacity=".7"/><g fill="#e8697f"><path class="ht" style="--i:0" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/><path class="ht" style="--i:1" transform="translate(22 6) scale(.7)" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/><path class="ht" style="--i:2" transform="translate(-2 8) scale(.6)" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/></g></svg></button>
   <button class="view" data-a="nextScene">Change view</button>
 </div>
@@ -836,7 +871,7 @@ const VIEW = {
   today() {
     const t = today(), hs = all('habit').filter(h => due(h, t)), tasks = all('task');
     const now = tasks.filter(x => x.date === t), late = tasks.filter(x => !x.done && x.date < t);
-    const last = settings().lastBackup || 0, first = Math.min(...[...mem.values()].filter(x => x.type !== 'settings' && x.type !== 'timer' && x.type !== 'weather').map(x => x.createdAt));
+    const last = settings().lastBackup || 0, first = Math.min(...[...mem.values()].filter(x => x.type !== 'settings' && x.type !== 'timer' && x.type !== 'weather' && x.type !== 'quoteday').map(x => x.createdAt));
     const stale = Date.now() - (last || first) > 14 * 864e5;
     const calmDay = !late.length && hs.length + now.length > 0 && hs.every(h => isDone(h.id, t)) && now.every(x => x.done);
     return `${stale ? `<div class="note">It has been more than two weeks since your last backup. <button data-a="export">Export backup</button></div>` : ''}
@@ -901,7 +936,7 @@ const VIEW = {
       <form data-f="city"><input type="text" name="city" data-k="city" required maxlength="80" placeholder="${p ? 'Another city' : 'Your city'}" aria-label="City" autocomplete="off"><button class="${p ? '' : 'main'}">Find city</button></form><div class="chips" id="cities" role="status"></div>
       ${p ? '<button class="plain" data-a="noCity">Stop using my city</button>' : ''}
       <p class="soft">Weather data by <a class="mt" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>. Only the city and its map position are sent there. Everything else stays in this browser, and the rest of your home works without internet.</p></section>
-      <section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
+      ${quoteSettings()}<section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
       ${appBox()}<section class="group"><h2>Automatic backup</h2>${folderBox()}</section>
       <section class="group"><h2>Backup by hand</h2><p>Your information lives only in this browser. Export a copy regularly and keep it somewhere else, such as a USB drive.</p>
       <p class="soft">${s.lastBackup ? 'Last export: ' + esc(new Date(s.lastBackup).toLocaleString()) : 'You have not exported a backup yet.'}</p>
@@ -1016,6 +1051,7 @@ const CHECK = { // an item that does not pass is skipped, so a damaged file cann
   readlog: x => isDate(x.date) && num(x.pages), bookmark: x => num(x.page), booknote: x => num(x.page) && str(x.text),
   highlight: x => num(x.page) && str(x.text) && Array.isArray(x.rects) && x.rects.every(r => Array.isArray(r) && r.length === 4 && r.every(num)) && tagList(x), timer: () => false, weather: () => false,
   note: x => str(x.title) && str(x.text) && tagList(x), idea: x => str(x.text) && Object.hasOwn(KINDS, x.kind) && tagList(x), goal: x => str(x.title) && Array.isArray(x.milestones) && x.milestones.every(m => m && str(m.id) && str(m.text) && (!m.doneAt || num(m.doneAt))) && (!x.doneAt || num(x.doneAt)) && (!x.start || isDate(x.start)) && (!x.due || isDate(x.due)) && [x.targets, x.counts].every(o => !o || Object.values(o).every(n => num(n) && n > 0)),
+  quote: x => x.id === 'quote:' + x.n && num(x.n) && (x.text === undefined || str(x.text)) && (x.by === undefined || str(x.by)), quoteday: x => isDate(x.date) && str(x.key) && !!x.seen && typeof x.seen === 'object' && Object.values(x.seen).every(isDate),
   event: x => str(x.title) && isDate(x.date), achievement: x => isDate(x.date), link: x => str(x.a) && str(x.b) && x.a !== x.b && x.id === linkId(x.a, x.b)
 };
 async function importAll(file, folderFiles = null) {
@@ -1028,6 +1064,8 @@ async function importAll(file, folderFiles = null) {
   const fresh = new Map();
   for (const x of data.items) {
     if (!x || !str(x.id) || !str(x.type) || !num(x.createdAt) || CHECK[x.type] && !CHECK[x.type](x)) continue;
+    if (x.type === 'quoteday') { const m = mem.get('quoteday'); if (m) { for (const [k, d] of Object.entries(m.seen || {})) if (!(x.seen[k] > d)) x.seen[k] = d; if (m.date >= x.date) { x.date = m.date; x.key = m.key; } x.updatedAt = Math.max(x.updatedAt || 0, m.updatedAt) + 1; } } // remember the quotes seen on both devices
+
     const old = fresh.get(x.id) || mem.get(x.id);
     if (!old || (x.updatedAt || 0) > (old.updatedAt || 0)) fresh.set(x.id, x);
   }
@@ -1614,14 +1652,14 @@ const dots = c => COLORS.map(x => `<button class="dot c-${x}" data-a="color" dat
 function offer() { // offer colours for the selected words
   if (!reader.id || $('ask').open) return;
   const got = picked(); if (!got.length) return;
-  reader.pick = { got }; const rs = getSelection().getRangeAt(0).getClientRects(), k = rs[rs.length - 1]; if (k) popAt(dots() + '<button data-a="markNote">Add note</button>', k.x + k.width / 2, k.bottom);
+  reader.pick = { got }; const rs = getSelection().getRangeAt(0).getClientRects(), k = rs[rs.length - 1]; if (k) popAt(dots() + '<button data-a="markNote">Add note</button><button data-a="markQuote">Add to my quotes</button>', k.x + k.width / 2, k.bottom);
 }
 function touchMark(e) { // a tap on an existing highlight
   const pg = e.target.closest('.pg'); if (!pg || e.target.closest('button') || !getSelection().isCollapsed) return;
   const b = pg.getBoundingClientRect(), x = (e.clientX - b.x) / b.width, y = (e.clientY - b.y) / b.height;
   const m = marksOf(reader.id).filter(m => m.type === 'highlight' && m.page === +pg.dataset.i + 1 && m.rects.some(r => x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3])).at(-1);
   if (!m) return hidePop();
-  reader.pick = { id: m.id }; popAt(`${m.note ? `<p>${esc(m.note)}</p>` : ''}${dots(m.color)}<button data-a="markNote">${m.note ? 'Edit note' : 'Add note'}</button><button data-a="dropPick">Delete</button>`, e.clientX, e.clientY);
+  reader.pick = { id: m.id }; popAt(`${m.note ? `<p>${esc(m.note)}</p>` : ''}${dots(m.color)}<button data-a="markNote">${m.note ? 'Edit note' : 'Add note'}</button><button data-a="markQuote">Add to my quotes</button><button data-a="dropPick">Delete</button>`, e.clientX, e.clientY);
 }
 function keep(color, note) {
   const k = reader.pick; if (!k) return;
@@ -1978,17 +2016,17 @@ VIEW.vault = () => {
     const hl = x.type === 'highlight', b = hl && mem.get(x.bookId), k = hl ? 'highlight' : x.kind;
     return `<section class="k-${k}"><div class="bar"><button data-a="leave" data-st="vault" data-k="leave">← Back to the vault</button><h2></h2><button class="plain" data-a="delThing" data-id="${esc(x.id)}">Delete</button></div>
       ${hl ? `<blockquote class="quoted">${esc(x.text)}</blockquote><p>From <button class="chip" data-a="open" data-id="${esc(x.bookId)}"><span>${esc(b?.title || 'a deleted book')}</span></button>, page ${x.page}</p>${pdfs.has(x.bookId) ? `<p><button class="main" data-a="visit" data-id="${esc(x.id)}">Open page ${x.page} in the book</button></p>` : ''}
-        <label class="field" style="max-width:none">My note<textarea rows="4" data-c="hnote" data-id="${esc(x.id)}" data-k="hnote">\n${esc(x.note)}</textarea></label>`
+        <label class="field" style="max-width:none">My note<textarea rows="4" data-c="hnote" data-id="${esc(x.id)}" data-k="hnote">\n${esc(x.note)}</textarea></label><p><button data-a="hlQuote" data-id="${esc(x.id)}">Add to my quotes</button></p>`
       : `<label class="field">Drawer<select data-c="kind" data-id="${esc(x.id)}" data-k="kind">${Object.entries(KINDS).map(([v, l]) => `<option value="${v}" ${x.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <textarea class="writing" style="min-height:9rem" rows="6" data-c="itext" data-id="${esc(x.id)}" data-k="itext" aria-label="Text">\n${esc(x.text)}</textarea>
-        <label class="field" style="max-width:none;margin-top:.8rem">Who said it, or where it is from<input data-c="isource" data-id="${esc(x.id)}" data-k="isource" maxlength="300" value="${esc(x.source)}"></label>`}
+        <label class="field" style="max-width:none;margin-top:.8rem">Who said it, or where it is from<input data-c="isource" data-id="${esc(x.id)}" data-k="isource" maxlength="300" value="${esc(x.source)}"></label>${x.kind === 'quote' ? skyBox(x) : ''}`}
       ${tagField(x)}${linkBox(x.id)}${when(x)}</section>`;
   }
   vault.open = null;
   const items = [...all('idea'), ...all('highlight')], count = k => k === 'all' ? items.length : items.filter(i => (i.type === 'idea' ? i.kind : i.type) === k).length, k = has(KINDS, vault.drawer) ? vault.drawer : 'idea';
   return `<section><h2>Knowledge Vault</h2><div class="cabinet" role="group" aria-label="Drawers">${Object.entries(DRAWERS).map(([v, l]) => `<button class="drawer" data-a="drawer" data-v="${v}" data-k="dr${v}" aria-pressed="${vault.drawer === v}">${art(v)}<span class="plate">${l} ${count(v)}</span><span class="knob"></span></button>`).join('')}</div>
-    ${vault.drawer === 'highlight' ? '' : `<form class="capture" data-f="idea"><textarea name="text" data-k="newidea" maxlength="20000" required placeholder="Something worth keeping" aria-label="Something worth keeping"></textarea><select name="kind" aria-label="Drawer">${Object.entries(KINDS).map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="text" name="source" maxlength="300" placeholder="Source, if any" aria-label="Source"><button class="main">Keep it</button></form>`}
-    ${items.length ? `<div class="searchrow"><input type="search" data-c="vq" data-k="vq" placeholder="Search the vault" aria-label="Search the vault" value="${esc(vault.q)}"></div>${tagRow(vaultItems(), vault, 'vault')}` : ''}<div id="vaultlist">${vaultList()}</div></section>`;
+    ${vault.drawer === 'highlight' ? '' : `<form class="capture" data-f="idea"><textarea name="text" data-k="newidea" maxlength="20000" required placeholder="${vault.drawer === 'quote' ? 'A quote you love' : 'Something worth keeping'}" aria-label="Something worth keeping"></textarea><select name="kind" aria-label="Drawer">${Object.entries(KINDS).map(([v, l]) => `<option value="${v}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="text" name="source" maxlength="300" placeholder="${vault.drawer === 'quote' ? 'Who said it, if you like' : 'Source, if any'}" aria-label="Source"><button class="main">${vault.drawer === 'quote' ? 'Add quote' : 'Keep it'}</button></form>`}
+    ${items.length ? `<div class="searchrow"><input type="search" data-c="vq" data-k="vq" placeholder="Search the vault" aria-label="Search the vault" value="${esc(vault.q)}"></div>${tagRow(vaultItems(), vault, 'vault')}` : vault.drawer === 'quote' ? '<div class="searchrow"><input type="search" data-c="vq" data-k="vq" placeholder="Search quotes" aria-label="Search quotes" value="' + esc(vault.q) + '"></div>' : ''}<div id="vaultlist">${vaultList()}</div></section>${vault.drawer === 'quote' ? quoteShelf() : ''}`;
 };
 
 /* journal: search, mood, and older entries in steps */
@@ -2036,13 +2074,13 @@ Object.assign(ACT, {
   readHere() { endVisit(); savePlace(); toast(`Your place is now page ${reader.now}.`); }
 });
 function endVisit() { reader.visit = false; document.querySelector('.visit')?.remove(); }
-CHANGE.kind = e => { const x = mem.get(e.dataset.id); if (x && has(KINDS, e.value)) { put({ ...x, kind: e.value }); e.closest('section').className = 'k-' + e.value; } };
+CHANGE.kind = e => { const x = mem.get(e.dataset.id); if (x && has(KINDS, e.value)) { put({ ...x, kind: e.value }); render(); } };
 CHANGE.jmood = e => { jour.mood = e.value; $('jlist').innerHTML = entryList(); };
 const TYPE = { // saved or searched at every letter, without redrawing the box being typed in
   ntitle: (e, id) => { ensure(id); put({ ...mem.get(id), title: e.value.trim() }); }, ntext: (e, id) => { ensure(id); put({ ...mem.get(id), text: e.value }); },
-  itext: (e, id) => { if (e.value.trim()) put({ ...mem.get(id), text: e.value }); }, isource: (e, id) => put({ ...mem.get(id), source: e.value.trim() }), hnote: (e, id) => put({ ...mem.get(id), note: e.value }),
+  itext: (e, id) => { if (e.value.trim()) put({ ...mem.get(id), text: e.value }); if ($('qlong')) $('qlong').hidden = flat(e.value).length <= SKYMAX; }, isource: (e, id) => put({ ...mem.get(id), source: e.value.trim() }), hnote: (e, id) => put({ ...mem.get(id), note: e.value }),
   tags: (e, id) => { ensure(id); put({ ...mem.get(id), tags: cleanTags(e.value) }); },
-  nq: e => { desk.q = e.value; desk.cap = 60; drawList.notes(); }, vq: e => { vault.q = e.value; vault.cap = 60; drawList.vault(); }, jq: e => { jour.q = e.value; jour.cap = 40; $('jlist').innerHTML = entryList(); }
+  nq: e => { desk.q = e.value; desk.cap = 60; drawList.notes(); }, vq: e => { vault.q = e.value; vault.cap = 60; drawList.vault(); if ($('homequotes')) { qv.cap = 20; $('homequotes').innerHTML = homeQuotes(); } }, jq: e => { jour.q = e.value; jour.cap = 40; $('jlist').innerHTML = entryList(); }
 };
 let findT;
 document.addEventListener('input', e => {
@@ -2507,6 +2545,7 @@ function paint() {
   bits = wet || l.sky === 'snow' ? l.season === 'autumn' ? V(9, { k: 'leaf' }) : [] : l.season === 'autumn' ? V(30, { k: 'leaf' }) : l.season === 'spring' && dark < .5 ? V(30, { k: 'petal' }) : l.season === 'winter' ? V(14, { k: 'snow' }) : dark > .4 ? V(32, { k: 'fly' }) : V(24, { k: 'seed' }); if (dark > .4 && l.season === 'spring' && !wet) bits = V(20, { k: 'fly' });
   const probe = document.createElement('canvas'), pk = probe.getContext('2d', { willReadFrequently: true }); probe.width = probe.height = 12; pk.drawImage($('paint'), W * dpr * .05, H * dpr * .04, W * dpr * .6, H * dpr * .28, 0, 0, 12, 12); const px = pk.getImageData(0, 0, 12, 12).data; let L = 0; for (let i = 0; i < px.length; i += 4) L += lum(toHex([px[i], px[i + 1], px[i + 2]])) / 144; // dark or white letters, whichever reads better on this sky
   const ink = $('scene').style; ink.setProperty('--sky-ink', L > .184 ? '#041019' : '#ffffff'); ink.setProperty('--halo', L > .184 ? 'rgba(255,255,255,.75)' : 'rgba(8,12,32,.7)');
+  pk.clearRect(0, 0, 12, 12); for (const id of ['paint', 'land']) pk.drawImage($(id), W * dpr * .05, H * dpr * .3, W * dpr * .7, H * dpr * .24, 0, 0, 12, 12); const p2 = pk.getImageData(0, 0, 12, 12).data; let L2 = 0; for (let i = 0; i < p2.length; i += 4) L2 += lum(toHex([p2[i], p2[i + 1], p2[i + 2]])) / 144; const qi = $('quote').style; qi.setProperty('--sky-ink', L2 > .184 ? '#041019' : '#ffffff'); qi.setProperty('--halo', L2 > .184 ? 'rgba(255,255,255,.8)' : 'rgba(8,12,32,.75)');
 }
 let last2 = 0, then = 0;
 function animate(now) {
@@ -2555,6 +2594,7 @@ function hello() {
   $('date').textContent = nice(t); $('now').textContent = wall(Date.now());
   $('sum').textContent = (hs.length ? `${hs.filter(x => isDone(x.id, t)).length} of ${hs.length} habits done. ` : '') + (left ? `${left} ${left === 1 ? 'task' : 'tasks'} to go.` : 'No open tasks.');
   const w = wxLine(); if ($('wx').innerHTML !== w && $('wx').dataset.w !== w) { $('wx').innerHTML = w; $('wx').dataset.w = w; }
+  skyQuote();
 }
 setInterval(() => { const n = wall(Date.now()); if ($('now').textContent !== n) hello(); }, 1000);
 
@@ -2625,6 +2665,252 @@ Object.assign(CHANGE, {
 });
 TYPE.volume = e => { const v = clamp(+e.value); put({ ...settings(), volume: v }); if (noise) gain.gain.setTargetAtTime(v ** 2 * 1.6, noise.currentTime, .1); };
 const writing = () => document.documentElement.classList.toggle('hand', settings().hand !== false);
+
+/* ---------- a quote in the sky: one each day, from midnight to midnight ---------- */
+/* LINES: [permanent number, words, who or where]. Never reuse a number. My own quotes are the "Quotes" drawer of the vault. */
+const LINES = [
+  [1, "The soul is dyed by the thoughts.", "Marcus Aurelius, Meditations"],
+  [2, "The best way of avenging thyself is not to become like the wrong-doer.", "Marcus Aurelius, Meditations"],
+  [3, "Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.", "Marcus Aurelius, Meditations"],
+  [4, "Be like the promontory against which the waves continually break, but it stands firm.", "Marcus Aurelius, Meditations"],
+  [5, "Very little indeed is necessary for living a happy life.", "Marcus Aurelius, Meditations"],
+  [6, "If it is not right, do not do it: if it is not true, do not say it.", "Marcus Aurelius, Meditations"],
+  [7, "Is any man afraid of change? Why, what can take place without change?", "Marcus Aurelius, Meditations"],
+  [8, "No longer talk at all about the kind of man that a good man ought to be, but be such.", "Marcus Aurelius, Meditations"],
+  [9, "Things do not change; we change.", "Henry David Thoreau"],
+  [10, "Rather than love, than money, than fame, give me truth.", "Henry David Thoreau"],
+  [11, "Only that day dawns to which we are awake.", "Henry David Thoreau"],
+  [12, "There is more day to dawn. The sun is but a morning star.", "Henry David Thoreau"],
+  [13, "If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.", "Henry David Thoreau"],
+  [14, "I never found the companion that was so companionable as solitude.", "Henry David Thoreau"],
+  [15, "Time is but the stream I go a-fishing in.", "Henry David Thoreau"],
+  [16, "A man is rich in proportion to the number of things which he can afford to let alone.", "Henry David Thoreau"],
+  [17, "Heaven is under our feet as well as over our heads.", "Henry David Thoreau"],
+  [18, "Let him step to the music which he hears, however measured or far away.", "Henry David Thoreau"],
+  [19, "To be awake is to be alive.", "Henry David Thoreau"],
+  [20, "To affect the quality of the day, that is the highest of arts.", "Henry David Thoreau"],
+  [21, "I love a broad margin to my life.", "Henry David Thoreau"],
+  [22, "As if you could kill time without injuring eternity.", "Henry David Thoreau"],
+  [23, "Love your life, poor as it is.", "Henry David Thoreau"],
+  [24, "Goodness is the only investment that never fails.", "Henry David Thoreau"],
+  [25, "Trust thyself: every heart vibrates to that iron string.", "Ralph Waldo Emerson"],
+  [26, "Nothing can bring you peace but yourself.", "Ralph Waldo Emerson"],
+  [27, "Nothing great was ever achieved without enthusiasm.", "Ralph Waldo Emerson"],
+  [28, "The only way to have a friend is to be one.", "Ralph Waldo Emerson"],
+  [29, "The reward of a thing well done, is to have done it.", "Ralph Waldo Emerson"],
+  [30, "To be great is to be misunderstood.", "Ralph Waldo Emerson"],
+  [31, "Insist on yourself; never imitate.", "Ralph Waldo Emerson"],
+  [32, "Our strength grows out of our weakness.", "Ralph Waldo Emerson"],
+  [33, "Always do what you are afraid to do.", "Ralph Waldo Emerson"],
+  [34, "The years teach much which the days never know.", "Ralph Waldo Emerson"],
+  [35, "The journey of a thousand li commenced with a single step.", "Lao Tzu, Tao Te Ching"],
+  [36, "He who knows other men is discerning; he who knows himself is intelligent.", "Lao Tzu, Tao Te Ching"],
+  [37, "He who overcomes others is strong; he who overcomes himself is mighty.", "Lao Tzu, Tao Te Ching"],
+  [38, "The highest excellence is like that of water.", "Lao Tzu, Tao Te Ching"],
+  [39, "All that we are is the result of what we have thought.", "The Dhammapada"],
+  [40, "Hatred does not cease by hatred at any time: hatred ceases by love.", "The Dhammapada"],
+  [41, "Let a man overcome anger by love, let him overcome evil by good.", "The Dhammapada"],
+  [42, "If you shed tears when you miss the sun, you also miss the stars.", "Rabindranath Tagore"],
+  [43, "We read the world wrong and say that it deceives us.", "Rabindranath Tagore"],
+  [44, "What you are you do not see, what you see is your shadow.", "Rabindranath Tagore"],
+  [45, "The bird wishes it were a cloud. The cloud wishes it were a bird.", "Rabindranath Tagore"],
+  [46, "Sit still, my heart, do not raise your dust. Let the world find its way to you.", "Rabindranath Tagore"],
+  [47, "Be still, my heart, these great trees are prayers.", "Rabindranath Tagore"],
+  [48, "The stars are not afraid to appear like fireflies.", "Rabindranath Tagore"],
+  [49, "Do not linger to gather flowers to keep them, but walk on, for flowers will keep themselves blooming all your way.", "Rabindranath Tagore"],
+  [50, "We come nearest to the great when we are great in humility.", "Rabindranath Tagore"],
+  [51, "By plucking her petals you do not gather the beauty of the flower.", "Rabindranath Tagore"],
+  [52, "The world has kissed my soul with its pain, asking for its return in songs.", "Rabindranath Tagore"],
+  [53, "That I exist is a perpetual surprise which is life.", "Rabindranath Tagore"],
+  [54, "The great earth makes herself hospitable with the help of the grass.", "Rabindranath Tagore"],
+  [55, "Work is love made visible.", "Kahlil Gibran, The Prophet"],
+  [56, "Your pain is the breaking of the shell that encloses your understanding.", "Kahlil Gibran, The Prophet"],
+  [57, "The deeper that sorrow carves into your being, the more joy you can contain.", "Kahlil Gibran, The Prophet"],
+  [58, "It is when you give of yourself that you truly give.", "Kahlil Gibran, The Prophet"],
+  [59, "In the dew of little things the heart finds its morning and is refreshed.", "Kahlil Gibran, The Prophet"],
+  [60, "Forget not that the earth delights to feel your bare feet and the winds long to play with your hair.", "Kahlil Gibran, The Prophet"],
+  [61, "Yesterday is but today’s memory and tomorrow is today’s dream.", "Kahlil Gibran, The Prophet"],
+  [62, "Let your best be for your friend.", "Kahlil Gibran, The Prophet"],
+  [63, "I am large, I contain multitudes.", "Walt Whitman"],
+  [64, "Henceforth I ask not good-fortune, I myself am good-fortune.", "Walt Whitman"],
+  [65, "I exist as I am, that is enough.", "Walt Whitman"],
+  [66, "The powerful play goes on, and you may contribute a verse.", "Walt Whitman"],
+  [67, "You must travel it for yourself.", "Walt Whitman"],
+  [68, "Failing to fetch me at first keep encouraged.", "Walt Whitman"],
+  [69, "Hope is the thing with feathers that perches in the soul.", "Emily Dickinson"],
+  [70, "If I can stop one heart from breaking, I shall not live in vain.", "Emily Dickinson"],
+  [71, "We never know how high we are till we are called to rise.", "Emily Dickinson"],
+  [72, "Isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?", "L. M. Montgomery, Anne of Green Gables"],
+  [73, "I’m so glad I live in a world where there are Octobers.", "L. M. Montgomery, Anne of Green Gables"],
+  [74, "Kindred spirits are not so scarce as I used to think.", "L. M. Montgomery, Anne of Green Gables"],
+  [75, "I don’t know what lies around the bend, but I’m going to believe that the best does.", "L. M. Montgomery, Anne of Green Gables"],
+  [76, "I’m not afraid of storms, for I’m learning how to sail my ship.", "Louisa May Alcott, Little Women"],
+  [77, "There is always light behind the clouds.", "Louisa May Alcott, Little Women"],
+  [78, "Where you tend a rose, my lad, a thistle cannot grow.", "Frances Hodgson Burnett"],
+  [79, "If nature has made you for a giver, your hands are born open, and so is your heart.", "Frances Hodgson Burnett"],
+  [80, "What do we live for, if it is not to make life less difficult to each other?", "George Eliot, Middlemarch"],
+  [81, "I am no bird; and no net ensnares me.", "Charlotte Brontë, Jane Eyre"],
+  [82, "Life appears to me too short to be spent in nursing animosity or registering wrongs.", "Charlotte Brontë, Jane Eyre"],
+  [83, "All human wisdom is summed up in these two words, Wait and hope.", "Alexandre Dumas, The Count of Monte Cristo"],
+  [84, "Dream lofty dreams, and as you dream, so shall you become.", "James Allen, As a Man Thinketh"],
+  [85, "Calmness of mind is one of the beautiful jewels of wisdom.", "James Allen, As a Man Thinketh"],
+  [86, "The oak sleeps in the acorn; the bird waits in the egg.", "James Allen, As a Man Thinketh"],
+  [87, "Circumstance does not make the man; it reveals him to himself.", "James Allen, As a Man Thinketh"],
+  [88, "Self-control is strength; Right Thought is mastery; Calmness is power.", "James Allen, As a Man Thinketh"],
+  [89, "Keep your hand firmly upon the helm of thought.", "James Allen, As a Man Thinketh"],
+  [90, "He who would accomplish little must sacrifice little; he who would achieve much must sacrifice much.", "James Allen, As a Man Thinketh"],
+  [91, "Far better it is to dare mighty things.", "Theodore Roosevelt"],
+  [92, "There is as much dignity in tilling a field as in writing a poem.", "Booker T. Washington"],
+  [93, "Those who are happiest are those who do the most for others.", "Booker T. Washington"],
+  [94, "No pessimist ever discovered the secrets of the stars.", "Helen Keller"],
+  [95, "Although the world is full of suffering, it is full also of the overcoming of it.", "Helen Keller"],
+  [96, "Optimism is the faith that leads to achievement.", "Helen Keller"],
+  [97, "One can never consent to creep when one feels an impulse to soar.", "Helen Keller"],
+  [98, "Everything has its wonders, even darkness and silence.", "Helen Keller"],
+  [99, "The heart has its reasons, which reason does not know.", "Blaise Pascal"],
+  [100, "A mere trifle consoles us, for a mere trifle distresses us.", "Blaise Pascal"],
+  [101, "One must still have chaos in one, to give birth to a dancing star.", "Friedrich Nietzsche"],
+  [102, "Learning without thought is labour lost; thought without learning is perilous.", "Confucius, The Analects"],
+  [103, "When you have faults, do not fear to abandon them.", "Confucius, The Analects"],
+  [104, "What you do not want done to yourself, do not do to others.", "Confucius, The Analects"],
+  [105, "This above all: to thine own self be true.", "William Shakespeare"],
+  [106, "Love all, trust a few, do wrong to none.", "William Shakespeare"],
+  [107, "Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.", "William Shakespeare"],
+  [108, "How far that little candle throws his beams!", "William Shakespeare"],
+  [109, "Be not afraid of greatness.", "William Shakespeare"],
+  [110, "All things are ready, if our minds be so.", "William Shakespeare"],
+  [111, "Joy’s soul lies in the doing.", "William Shakespeare"],
+  [112, "What wound did ever heal but by degrees?", "William Shakespeare"],
+  [113, "Sweet are the uses of adversity.", "William Shakespeare"],
+  [114, "We are such stuff as dreams are made on.", "William Shakespeare"],
+  [115, "What’s past is prologue.", "William Shakespeare"],
+  [116, "There is nothing either good or bad, but thinking makes it so.", "William Shakespeare"],
+  [117, "Little strokes fell great oaks.", "Benjamin Franklin"],
+  [118, "Lost time is never found again.", "Benjamin Franklin"],
+  [119, "There are no gains without pains.", "Benjamin Franklin"],
+  [120, "Do not squander time, for that is the stuff life is made of.", "Benjamin Franklin"],
+  [121, "To travel hopefully is a better thing than to arrive.", "Robert Louis Stevenson"],
+  [122, "There is no duty we so much underrate as the duty of being happy.", "Robert Louis Stevenson"],
+  [123, "To be what we are, and to become what we are capable of becoming, is the only end of life.", "Robert Louis Stevenson"],
+  [124, "To strive, to seek, to find, and not to yield.", "Alfred, Lord Tennyson"],
+  [125, "’Tis not too late to seek a newer world.", "Alfred, Lord Tennyson"],
+  [126, "I am a part of all that I have met.", "Alfred, Lord Tennyson"],
+  [127, "If you can dream, and not make dreams your master.", "Rudyard Kipling"],
+  [128, "When we try to pick out anything by itself, we find it hitched to everything else in the universe.", "John Muir"],
+  [129, "Going to the mountains is going home.", "John Muir"],
+  [130, "The art of life lies in a constant readjustment to our surroundings.", "Okakura Kakuzo, The Book of Tea"],
+  [131, "Let us dream of evanescence, and linger in the beautiful foolishness of things.", "Okakura Kakuzo, The Book of Tea"],
+  [132, "Diligence is the mother of good fortune.", "Miguel de Cervantes, Don Quixote"],
+  [133, "There is no greatness where simplicity, goodness, and truth are absent.", "Leo Tolstoy, War and Peace"],
+  [134, "The secret of man’s being is not only to live but to have something to live for.", "Fyodor Dostoevsky, The Brothers Karamazov"],
+  [135, "The greatest thing in the world is for a man to know that he is his own.", "Michel de Montaigne"],
+  [136, "We are all in the gutter, but some of us are looking at the stars.", "Oscar Wilde"],
+  [137, "Nothing contributes so much to tranquillise the mind as a steady purpose.", "Mary Shelley, Frankenstein"],
+  [138, "Think only of the past as its remembrance gives you pleasure.", "Jane Austen"],
+  [139, "There is no charm equal to tenderness of heart.", "Jane Austen"],
+  [140, "No bird soars too high if he soars with his own wings.", "William Blake"],
+  [141, "What is now proved was once only imagined.", "William Blake"],
+  [142, "The little things are infinitely the most important.", "Arthur Conan Doyle"],
+  [143, "I know not all that may be coming, but be it what it will, I’ll go to it laughing.", "Herman Melville, Moby-Dick"],
+  [144, "Heaven knows we need never be ashamed of our tears.", "Charles Dickens"],
+  [145, "There is nothing in the world so irresistibly contagious as laughter and good-humour.", "Charles Dickens"],
+  [146, "It’s no use going back to yesterday, because I was a different person then.", "Lewis Carroll"],
+  [147, "Sometimes I’ve believed as many as six impossible things before breakfast.", "Lewis Carroll"],
+  [148, "The mind is its own place, and in itself can make a heaven of hell, a hell of heaven.", "John Milton, Paradise Lost"],
+  [149, "Dear old world, you are very lovely, and I am glad to be alive in you.", "L. M. Montgomery, Anne of Green Gables"],
+  [150, "Never do tomorrow what you can do today.", "Charles Dickens"],
+  [151, "No one is born in this world to be alone!", "One Piece"],
+  [152, "I never go back on my word! That’s my nindo, my ninja way!", "Naruto"],
+  [153, "The world is merciless, and it’s also very beautiful.", "Mikasa, Attack on Titan"],
+  [154, "You have no enemies. No one has any enemies.", "Thors, Vinland Saga"],
+  [155, "Stand up and walk. Keep moving forward.", "Edward Elric, Fullmetal Alchemist"],
+  [156, "Set your heart ablaze.", "Rengoku, Demon Slayer"],
+  [157, "Talent is something you make bloom. Instinct is something you polish.", "Oikawa, Haikyu!!"],
+  [158, "You should enjoy the little detours to the fullest.", "Ging, Hunter x Hunter"],
+  [159, "Believe in the you who believes in yourself.", "Kamina, Gurren Lagann"],
+  [160, "Nothing that happens is ever forgotten, even if you can’t remember it.", "Zeniba, Spirited Away"],
+  [161, "It’s your power, isn’t it?", "Midoriya, My Hero Academia"],
+  [162, "Whatever happens, happens.", "Spike, Cowboy Bebop"],
+  [163, "The truth behind one’s charm is kindness.", "Reigen, Mob Psycho 100"],
+  [164, "Surpass your limits. Right here. Right now.", "Yami, Black Clover"],
+  [165, "We fear that which we cannot see.", "Bleach"]
+];
+const SKYMAX = 180; // longer ones stay in the vault, because they would crowd the sky
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>';
+const quoteMode = () => ['mine', 'off'].includes(settings().quotes) ? settings().quotes : 'mix';
+const flat = s => String(s || '').replace(/\s+/g, ' ').trim();
+const builtIn = () => LINES.map(([n, t, by]) => { const c = mem.get('quote:' + n); return { key: 'n' + n, n, text: c?.text || t, by: c?.by ?? by, love: !!c?.love, off: !!c?.off, changed: !!c && (c.text !== undefined || c.by !== undefined) }; });
+const ownQuotes = () => all('idea').filter(x => x.kind === 'quote').map(x => ({ key: x.id, own: true, text: flat(x.text), by: x.source || '', love: !!x.love, off: x.sky === false || !flat(x.text) || flat(x.text).length > SKYMAX }));
+const skyPool = () => [...ownQuotes(), ...quoteMode() === 'mine' ? [] : builtIn()].filter(q => !q.off);
+const DAY0 = '2000-01-01', since = d => Math.round((parse(today()) - parse(d || DAY0)) / 864e5);
+function pickQuote(not) { // never shown first, then the ones seen longest ago; mine and loved ones may return after a month
+  const seen = mem.get('quoteday')?.seen || {}, pool = skyPool(); let l = pool.filter(q => q.key !== not); if (!l.length) l = pool; if (!l.length) return null;
+  const any = a => a[Math.floor(Math.random() * a.length)], oldest = a => { const f = a.filter(q => !seen[q.key]); return f.length ? f : [...a].sort((x, y) => seen[x.key].localeCompare(seen[y.key])).slice(0, Math.ceil(a.length / 4)); };
+  const dear = l.filter(q => (q.own || q.love) && (!seen[q.key] || since(seen[q.key]) >= 30)); if (quoteMode() === 'mix' && dear.length && Math.random() < .35) return any(oldest(dear));
+  return any(oldest(l));
+}
+function setQuote(not) {
+  const q = pickQuote(not), old = mem.get('quoteday'), was = dirty; if (!q) return null;
+  put({ ...old, id: 'quoteday', type: 'quoteday', date: today(), key: q.key, seen: { ...old?.seen, [q.key]: today() } }); dirty = was; return q; // today's choice alone needs no backup
+}
+function quoteNow() {
+  if (quoteMode() === 'off') return null; const d = mem.get('quoteday');
+  return d?.date === today() && skyPool().find(q => q.key === d.key) || setQuote(d?.key);
+}
+let quotesReady = false, quoteShown = '';
+function skyQuote() {
+  if (!quotesReady) return; const e = $('quote'), q = page === 'today' ? quoteNow() : null; document.body.classList.toggle('istoday', page === 'today'); if (page !== 'today') { e.classList.remove('fresh', 'open'); return; }
+  e.classList.toggle('on', !!q); if (!q) { quoteShown = ''; return; }
+  const k = q.key + '|' + q.text + '|' + q.by; if (k !== quoteShown) {
+    quoteShown = k; let t = 0; const w = flat(q.text).split(' ').map(x => { const n = [...x].length, s = `<span class="w" style="--n:${n};--t:${t}">${esc(x)}</span>`; t += n + 1; return s; }).join(' ');
+    e.innerHTML = `<button class="say" data-a="quoteOpen" data-k="quote" aria-label="${esc(q.text)}" aria-expanded="false"><span aria-hidden="true">${w}</span></button><div class="qrow"><span class="by">${q.by ? esc(q.by) : 'No name was added'}</span><button class="love" data-a="quoteLove" data-id="${esc(q.key)}"></button><button data-a="quoteNext">Different one</button></div>`;
+    e.classList.remove('open', 'fresh'); void e.offsetWidth; if (!calm.matches) { e.classList.add('fresh'); clearTimeout(skyQuote.t); skyQuote.t = setTimeout(() => e.classList.remove('fresh'), 1500 + t * 48); }
+  }
+  const b = e.querySelector('.love'); b.setAttribute('aria-pressed', q.love); const h = HEART + (q.love ? 'Loved' : 'Love it'); if (b.dataset.h !== String(q.love)) { b.dataset.h = q.love; b.innerHTML = h; }
+  placeQuote();
+}
+function placeQuote() { // open sky first: between the greeting and the trees. If it cannot breathe there, it goes on the page.
+  const e = $('quote'), scene = $('scene'); if (page !== 'today' || !e.classList.contains('on')) return;
+  const inSky = () => { if (e.parentNode !== scene) scene.append(e); e.classList.remove('page'); }, onPage = () => { if (e.parentNode !== $('main').parentNode) $('main').before(e); e.classList.add('page'); e.style.top = ''; };
+  if (innerWidth <= 860) return onPage(); inSky();
+  const box = scene.getBoundingClientRect(), from = scene.querySelector('.hello').getBoundingClientRect(), pad = parseFloat(getComputedStyle(scene.querySelector('.hello')).paddingBottom), top = from.bottom - box.top - pad, room = box.height * .6 - top;
+  for (const s of [1.75, 1.6, 1.45, 1.32, 1.2]) { e.style.setProperty('--qs', s + 'rem'); const h = e.querySelector('.say').offsetHeight, free = room - h; if (free >= 58) { e.style.top = Math.round(top + Math.max(36, Math.min(free * .5, 84))) + 'px'; return; } }
+  onPage();
+}
+document.addEventListener('click', e => { if (!e.target.closest?.('#quote') && $('quote').classList.contains('open')) { $('quote').classList.remove('open'); $('quote').querySelector('.say')?.setAttribute('aria-expanded', false); } });
+
+/* the quotes that came with my home, shown in the Quotes drawer */
+const qv = { show: 'all', cap: 20, edit: null };
+function homeQuotes() {
+  const w = words(vault.q), l = builtIn().filter(q => (qv.show === 'love' ? q.love : qv.show === 'off' ? q.off : true) && w.every(k => fold(q.text + ' ' + q.by).includes(k)));
+  return `<ul class="qlist">${l.slice(0, qv.cap).map(q => `<li class="${q.off ? 'offq' : ''}"><div class="t"><p>${marked(q.text, w, 400)}</p><small>${marked(q.by, w)}${q.changed ? ', changed by me' : ''}</small></div><button class="love" data-a="quoteLove" data-id="${q.key}" data-k="ql${q.key}" aria-pressed="${q.love}" aria-label="Love this quote" title="Love it">${HEART}</button><button data-a="quoteEdit" data-id="${q.key}" data-k="qe${q.key}">Edit</button><button class="plain" data-a="quoteHide" data-id="${q.key}" data-k="qh${q.key}">${q.off ? 'Show again' : 'Hide'}</button></li>`).join('')}</ul>${l.length ? '' : '<p class="soft">Nothing here.</p>'}${l.length > qv.cap ? `<button data-a="quoteMore" data-k="qmore">Show more (${l.length - qv.cap} left)</button>` : ''}`;
+}
+const quoteShelf = () => { const l = builtIn(), n = f => l.filter(f).length; return `<section><h2>Quotes from your home</h2><p class="soft">${quoteMode() === 'off' ? 'Quotes on Today are switched off in Settings.' : quoteMode() === 'mine' ? 'Settings is on “Only my own”, so these are resting.' : 'One quote a day appears on Today, from these and from your own.'} Loved ones and your own come back more often.</p>
+  <div class="tabs" role="group" aria-label="Which quotes">${[['all', 'All', l.length], ['love', 'Loved', n(q => q.love)], ['off', 'Hidden', n(q => q.off)]].map(([v, t, c]) => `<button data-a="quoteTab" data-v="${v}" data-k="qt${v}" aria-pressed="${qv.show === v}">${t} ${c}</button>`).join('')}</div><div id="homequotes">${homeQuotes()}</div></section>`; };
+const skyBox = x => { const long = flat(x.text).length > SKYMAX; return `<label class="check"><input type="checkbox" data-c="qsky" data-id="${esc(x.id)}" data-k="qsky" ${x.sky === false ? '' : 'checked'}>Show this one on Today</label><p class="soft" id="qlong" ${long ? '' : 'hidden'}>It is longer than ${SKYMAX} letters, so it stays here in the vault.</p><p><button class="love" data-a="quoteLove" data-id="${esc(x.id)}" data-k="qlove" aria-pressed="${!!x.love}">${HEART}${x.love ? 'Loved' : 'Love it'}</button></p>`; };
+const quoteSettings = () => { const m = quoteMode(), n = ownQuotes().filter(q => !q.off).length; return `<section class="group"><h2>Quotes</h2><label class="field">A quote each day on Today<select data-c="quotemode" data-k="quotemode">${[['mix', 'Yes, all of them'], ['mine', 'Only my own'], ['off', 'No quotes']].map(([v, l]) => `<option value="${v}" ${m === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${m === 'mine' && !n ? '<p>You have no quotes of your own yet, so nothing is shown.</p>' : ''}<button data-a="myQuotes">Open my quotes</button></section>`; };
+function saveQuote(text, source) {
+  text = flat(text); if (all('idea').some(x => x.kind === 'quote' && flat(x.text) === text)) return toast('This one is already in your quotes.');
+  put({ id: uid(), type: 'idea', kind: 'quote', text, source: source || '', tags: [] }); toast(text.length > SKYMAX ? 'Kept in your quotes. It is too long for Today, so it stays in the vault.' : 'Added to your quotes.');
+}
+const changeQuote = (key, o) => { const id = 'quote:' + key.slice(1), x = { ...(mem.get(id) || { id, type: 'quote', n: +key.slice(1) }), ...o }; for (const k of ['text', 'by']) if (x[k] === undefined) delete x[k]; if (!x.love && !x.off && x.text === undefined && x.by === undefined) return mem.has(id) && drop(id); put(x); };
+Object.assign(ACT, {
+  quoteOpen(d, el) { const e = $('quote'), on = e.classList.toggle('open'); el.setAttribute('aria-expanded', on); if (!on) el.blur(); },
+  quoteNext() { const now = mem.get('quoteday')?.key; if (skyPool().length < 2) return toast('This is your only quote right now.'); setQuote(now); const open = $('quote').contains(document.activeElement); skyQuote(); if (open) $('quote').querySelector('.say').focus({ preventScroll: true }); },
+  quoteLove({ id }) { const x = mem.get(id); if (x?.type === 'idea') put({ ...x, love: !x.love }); else changeQuote(id, { love: !mem.get('quote:' + id.slice(1))?.love }); if (page === 'today') skyQuote(); else render(); },
+  quoteHide({ id }) { const off = !mem.get('quote:' + id.slice(1))?.off; changeQuote(id, { off }); render(); toast(off ? 'Hidden. You can find it again under Hidden.' : 'It can appear on Today again.'); },
+  quoteTab({ v }) { qv.show = v; qv.cap = 20; render(); }, quoteMore() { qv.cap += 40; $('homequotes').innerHTML = homeQuotes(); },
+  quoteEdit({ id }) { const q = builtIn().find(q => q.key === id); if (!q) return; qv.edit = id; $('links').innerHTML = `<h2>Edit this quote</h2><label class="field" style="max-width:none">Words<textarea id="qtext" rows="3" maxlength="${SKYMAX}" style="min-height:6rem">\n${esc(q.text)}</textarea></label><label class="field" style="max-width:none">Who said it, or where it is from<input id="qby" maxlength="120" value="${esc(q.by)}"></label><div class="btns"><button class="main" data-a="quoteSave">Save</button>${q.changed ? '<button data-a="quoteBack">Use the original again</button>' : ''}<button data-a="closeDialog">Cancel</button></div>`; $('links').showModal(); },
+  quoteSave() { const o = LINES.find(l => 'n' + l[0] === qv.edit), t = flat($('qtext').value), by = flat($('qby').value); if (!t) return toast('Please write the words first.'); changeQuote(qv.edit, { text: t === o[1] ? undefined : t, by: by === o[2] ? undefined : by }); $('links').close(); render(); },
+  quoteBack() { changeQuote(qv.edit, { text: undefined, by: undefined }); $('links').close(); render(); },
+  myQuotes() { ACT.go({ v: 'vault' }); ACT.drawer({ v: 'quote' }); },
+  markQuote() { const k = reader.pick; if (!k) return; const t = k.id ? mem.get(k.id)?.text : k.got.map(g => g.text).join(' '); if (t) saveQuote(t, mem.get(reader.id)?.title); getSelection().removeAllRanges(); hidePop(); },
+  hlQuote({ id }) { const x = mem.get(id); if (x) saveQuote(x.text, mem.get(x.bookId)?.title); }
+});
+Object.assign(CHANGE, {
+  quotemode(e) { put({ ...settings(), quotes: ['mine', 'off'].includes(e.value) ? e.value : 'mix' }); render(); },
+  qsky(e) { const x = mem.get(e.dataset.id); if (x) put({ ...x, sky: e.checked }); }
+});
 
 /* ---------- undo: the last thing deleted can be brought back ---------- */
 let lastUndo = null;
@@ -2777,7 +3063,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.hd) { if (e.tar
   } catch (e) { db = null; if (e?.name === 'VersionError') toast('This is an old copy of Life OS. Your data is safe: open the newest file instead.', 60000); }
   if (db && mem.has('settings') && !settings().living) put({ ...settings(), scene: 'auto', living: true }); // the window now follows the real sky, once, after this update
   if (!location.hash.startsWith('#read=')) fromAddress();
-  writing(); render(); route(); lampsLater(); fetchWeather();
+  quotesReady = true; writing(); render(); route(); document.fonts?.ready.then(placeQuote); { const o = new ResizeObserver(placeQuote); o.observe($('scene')); o.observe($('greet').parentNode); } lampsLater(); fetchWeather();
   new ResizeObserver(paint).observe($('paint'));
   requestAnimationFrame(animate);
   if (canFolder()) loadFolder().then(() => { setTimeout(minutely, 4000); setInterval(minutely, 60000); }).catch(() => {});
