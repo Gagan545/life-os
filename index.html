@@ -724,6 +724,101 @@ textarea[data-c=journal],textarea[data-c=ntext]{line-height:2.1rem;padding:.35re
 .libtabs button[aria-pressed=true]::after{transform:none}
 .libtabs small{color:var(--soft);font-weight:400;font-size:.9rem}
 @media(max-width:560px){.libtabs{gap:0}.libtabs button{flex:1;flex-direction:column;gap:.15rem;padding:.4rem .2rem .55rem;font-size:.95rem;min-width:0}}
+/* ---------- update 11: the Sunday newspaper and the memory album ---------- */
+dialog.wood{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;color:#2f2318;overflow:auto;background:#50341f;background-image:radial-gradient(90% 70% at 50% 30%,rgba(255,196,120,.26),transparent 70%),repeating-linear-gradient(180deg,transparent 0 168px,rgba(20,8,0,.5) 168px 171px,rgba(255,220,170,.07) 171px 173px),repeating-linear-gradient(181deg,rgba(255,220,170,.045) 0 2px,transparent 2px 7px,rgba(20,8,0,.07) 7px 9px,transparent 9px 15px)}
+dialog.wood[open]{animation:woodin .4s ease both}@keyframes woodin{from{opacity:0}}
+dialog.wood.bye{opacity:0;transition:opacity .45s .12s}
+.tclose{background:rgba(30,14,4,.72);color:#fdf0d8;border:1px solid rgba(255,225,180,.35)}.tclose:hover{background:rgba(30,14,4,.92)}
+.deliver{display:flex;align-items:center;gap:1.4rem;width:100%;text-align:left;padding:1rem 1.4rem;margin:0 0 1.8rem;border-radius:16px;background:var(--field);border:1px solid var(--line)}
+.deliver .roll{width:clamp(120px,26%,190px);flex:none;overflow:visible;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.deliver:hover .roll{transform:translateY(-6px) rotate(-3deg)}
+.deliver strong{display:block;font:600 1.3rem/1.3 var(--title)}.deliver small{font-size:1rem;color:var(--soft)}
+.deliver.land .roll>g{animation:thrown 1.15s cubic-bezier(.3,.6,.4,1) both;transform-box:fill-box;transform-origin:50% 60%}
+.deliver.land .roll>ellipse{animation:shade 1.15s both}
+@keyframes thrown{0%{transform:translate(-190px,-240px) rotate(-420deg)}52%{transform:rotate(6deg)}66%{transform:translateY(-26px) rotate(-7deg)}80%{transform:none}89%{transform:translateY(-7px) rotate(2deg)}100%{transform:none}}
+@keyframes shade{0%,40%{opacity:0}52%{opacity:.22}66%{opacity:.1}80%{opacity:.22}}
+#paper>.tclose{position:fixed;right:1.2rem;top:1rem;z-index:9}
+#paper .floor{position:relative;min-height:100%;display:grid;place-items:center;padding:4.4rem 1rem 3rem;perspective:1900px;overflow:hidden}
+.news{position:relative;width:min(960px,100%);padding:clamp(1.1rem,3vw,2.3rem) clamp(1rem,3.4vw,2.6rem) 1.8rem;background:#f8f0db;background-image:radial-gradient(120% 90% at 50% 0,transparent 60%,rgba(120,84,30,.16)),repeating-linear-gradient(93deg,rgba(120,90,40,.028) 0 1px,transparent 1px 4px);color:#2b2118;box-shadow:0 2px 0 #e2d4b2,3px 5px 0 #efe4c8,4px 7px 0 #d3c39c,0 30px 60px rgba(15,5,0,.55);font-family:var(--title);transform:rotate(-.5deg)}
+.news::after{content:"";position:absolute;left:0;right:0;top:50%;height:26px;margin-top:-13px;background:linear-gradient(transparent,rgba(90,60,20,.07) 48%,rgba(255,255,255,.4) 52%,transparent);pointer-events:none}
+.news header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:1rem}
+.news h1{margin:0;font:600 clamp(2rem,6vw,3.7rem)/1.1 var(--title);text-align:center;letter-spacing:-.01em;overflow-wrap:anywhere}
+.news .ear{font-size:.92rem;line-height:1.35}.news .ear.r{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;text-align:right}.news .ear svg{width:38px;height:38px;flex:none}
+.news .dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;margin:.7rem 0 1.1rem;padding:.35rem .1rem;border-top:3px double #2b2118;border-bottom:1px solid #2b2118;font-size:.98rem}
+.news h2{margin:0 auto;font:600 clamp(1.6rem,4.4vw,2.7rem)/1.18 var(--title);text-align:center;text-wrap:balance;max-width:20em;overflow-wrap:anywhere}.news h2::after{display:none}
+.news h2 span{display:inline-block}
+.news .deck{margin:.5rem 0 0;text-align:center;font-size:1.12rem;color:#5b4a35}
+.news .upper{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem;margin-top:1.2rem;align-items:start}
+.news figure{margin:0}.news .pic{position:relative;height:320px;overflow:hidden;border:1px solid #2b2118;background:#d8caa6}
+.news .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.news .pic svg{display:block;width:100%;height:100%}.news .pic svg,.news .pic img{filter:sepia(.42) contrast(.98) saturate(.82)}
+.news .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(50,30,10,.2) .7px,transparent 1px) 0 0/3px 3px;pointer-events:none}
+.news figure.photo:hover img{filter:none;transition:filter .6s}
+.news figcaption{font-size:.95rem;padding:.35rem 0 0;color:#5b4a35;font-style:normal}
+.news h3{margin:0 0 .25rem;font:600 1.16rem/1.3 var(--title);overflow-wrap:anywhere}.news h3::after{display:none}
+.news p{margin:0;font-size:1.03rem;line-height:1.55;overflow-wrap:anywhere;max-width:none}.news .ledep{font-size:1.16rem}
+.news .aside2>div{margin-top:.8rem;padding-top:.7rem;border-top:1px solid #b9a67e}
+.news .lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem;margin-top:1.4rem;padding-top:1rem;border-top:3px double #2b2118}.news section{margin:0}
+.pbars{display:flex;align-items:flex-end;gap:.5rem;height:128px}.pbars span{flex:1;display:grid;justify-items:center;gap:.15rem}.pbars b{font:600 .95rem/1 var(--title)}.pbars i{width:100%;max-width:26px;background:#8f7b57;transform-origin:50% 100%}.pbars i.top{background:#b8402f}.pbars em{font-style:normal;font-size:.95rem}
+.news table{width:100%;border-collapse:collapse;font-size:1rem}.news td,.news th{padding:.18rem 0;text-align:center;font-weight:400;border:0;background:none}.news td:first-child{text-align:left;padding-right:.5rem;overflow-wrap:anywhere}
+.news td i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.500px solid #2b2118;vertical-align:-1px}.news td i.y{background:#2b2118}
+.news dl{margin:0}.news dl div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0;border-bottom:1px dotted #b9a67e}.news dt,.news dd{margin:0;font-size:1.03rem}.news dd{font-weight:600}
+.news footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.3rem;padding-top:1rem;border-top:1px solid #2b2118}.news footer .pen{font:600 1.12rem/1.5 var(--pen)}.news footer small{color:#5b4a35;font-size:.95rem}
+.news.dry h2,.news.dry .ink,.news.dry .pic>*{opacity:0}
+.news.print h2 span{animation:press .42s cubic-bezier(.2,.9,.3,1.2) calc(var(--w)*85ms) both}@keyframes press{from{opacity:0;transform:scale(1.7);filter:blur(5px)}60%{opacity:1}}
+.news.print .ink{animation:inked .75s ease calc(var(--i)*130ms) both}@keyframes inked{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 -10% 0)}}
+.news.print .pic>*{animation:photoink 1.7s ease .35s both}@keyframes photoink{from{opacity:0;filter:blur(9px) grayscale(1)}55%{opacity:.8;filter:blur(2px) grayscale(1)}}
+.news.print .pbars i{animation:sprout .75s cubic-bezier(.3,1.5,.5,1) calc(1.3s + var(--k)*80ms) both}@keyframes sprout{from{transform:scaleY(0)}}
+.news.print td i.y{animation:dotin .3s cubic-bezier(.3,1.9,.5,1) 1.7s both}@keyframes dotin{from{transform:scale(0)}}
+.fold{position:absolute;transform-style:preserve-3d;z-index:3}.half{position:absolute;left:0;right:0;transform-style:preserve-3d;transform-origin:50% 0}.half .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:#f8f0db;box-shadow:0 14px 34px rgba(15,5,0,.4)}
+.half .face .news{transform:none;box-shadow:none}
+.half .bk{transform:rotateX(180deg);background:#efe5ca;padding:2rem 3rem;color:#2b2118}.half .bk b{display:block;text-align:center;font:600 2.6rem/1.2 var(--title);border-bottom:3px double #2b2118;padding-bottom:.6rem;margin-bottom:1.4rem}.half .bk i{display:block;height:7px;background:#cbbb94;margin:0 0 14px}.half .bk i:nth-child(4n){width:60%}
+.pile{display:flex;flex-wrap:wrap;gap:1.1rem 0;padding:1.1rem .6rem 1rem}
+.oldp{position:relative;width:172px;min-height:206px;margin-right:-26px;padding:.8rem .8rem .7rem;display:flex;flex-direction:column;gap:.3rem;border:0;border-radius:1px;background:#f6edd6;color:#2b2118;text-align:center;box-shadow:0 1px 0 #d8c8a2,2px 3px 0 #ebdfc0,2px 4px 0 #cbb98f,0 9px 18px rgba(20,8,0,.35);transform:rotate(var(--r));transition:transform .3s cubic-bezier(.3,1.5,.5,1);font-family:var(--title)}
+.oldp:hover,.oldp:focus-visible{transform:translateY(-14px) rotate(0) scale(1.05);z-index:3}
+.oldp b{font:600 1.02rem/1.2 var(--title);border-bottom:3px double currentColor;padding-bottom:.35rem;overflow-wrap:anywhere}.oldp em{font-style:normal;font-size:.86rem}.oldp strong{flex:1;font:600 .98rem/1.3 var(--title);overflow-wrap:anywhere}
+.oldp .tinyb{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:30px}.oldp .tinyb i{width:9px;background:#a08a60}
+/* the album */
+.memobox{display:flex;align-items:center;gap:1.8rem}.memobox p{margin:0 0 .9rem}
+.bookish{position:relative;flex:none;width:158px;height:203px;padding:0;border:0;background:none;border-radius:4px;transform:rotate(-3deg);transition:transform .4s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 12px 14px rgba(20,8,0,.4))}
+.bookish:hover,.bookish:focus-visible{transform:rotate(0) translateY(-6px) scale(1.03)}
+.bookish .blk2{position:absolute;inset:4px -7px -5px 5px;border-radius:2px;background:repeating-linear-gradient(90deg,#fdf6e6 0 1px,#cdbd9c 1px 2.500px)}
+.acov{position:absolute;inset:0;container-type:inline-size;border-radius:3px;overflow:hidden;color:#f0cf8e;text-align:center}.acov>svg{position:absolute;inset:0;width:100%;height:100%}
+.acov .win{position:absolute;left:28%;top:16%;width:54%;height:33%;border:1.8cqw solid #d8ab5b;border-radius:2px;overflow:hidden}.acov .win svg{width:100%;height:100%;display:block}
+.acov b{position:absolute;left:14%;right:4%;top:57%;font:600 12.500cqw/1.15 var(--title)}
+#album{overflow:hidden}#albumin{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.atop{display:flex;justify-content:space-between;gap:.6rem;padding:1rem 1.2rem 0;z-index:5}.awhere{margin:0;padding:.2rem 1rem 1rem;text-align:center;color:#f6e3c0;min-height:2.7rem;font:600 1.1rem/1.4 var(--pen);max-width:none}
+.astage{display:flex;align-items:center;justify-content:center;gap:.5rem;perspective:2300px;min-height:0}
+.aturn{border:0;background:none;color:#fbe9c8;padding:.5rem;border-radius:50%;flex:none}.aturn svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round;display:block}.aturn:hover{background:rgba(30,14,4,.5)}.aturn[disabled]{opacity:0;pointer-events:none}
+.tome2{position:relative;flex:none;transform-style:preserve-3d}
+.tome2 .bd2{position:absolute;inset:-11px -13px -13px;border-radius:6px;background:#7d3b34;box-shadow:0 30px 50px rgba(15,5,0,.55),inset 0 0 0 2px #94504a}
+.tome2 .bd2::after{content:"";position:absolute;inset:9px 5px 7px;background:repeating-linear-gradient(90deg,#fdf6e6 0 1px,#cdbd9c 1px 2.500px)}
+.sd{position:absolute;top:0;width:var(--pw);height:100%}.sd.l{left:0}.sd.r{right:0}.tome2.one .sd.l{display:none}
+.apage{position:relative;width:100%;height:100%;container-type:inline-size;overflow:hidden;background:#f5ead0;background-image:radial-gradient(130% 90% at 50% 50%,transparent 62%,rgba(130,90,35,.17)),repeating-linear-gradient(12deg,rgba(130,95,45,.035) 0 1px,transparent 1px 5px);color:#4a3423}
+.apage.endp2{background:#c9a48a;background-image:radial-gradient(#b98a70 1.600px,transparent 2px),radial-gradient(#dfc0a6 1.600px,transparent 2px);background-size:26px 26px;background-position:0 0,13px 13px}
+.gut2{position:absolute;left:calc(50% - 46px);width:92px;top:0;bottom:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(50,25,5,.1) 35%,rgba(50,25,5,.36) 50%,rgba(50,25,5,.1) 65%,transparent)}.one .gut2{left:0;width:26px;background:linear-gradient(90deg,rgba(50,25,5,.32),transparent)}
+.apage h3{position:absolute;left:0;right:0;top:3.200%;margin:0;text-align:center;font:600 5.600cqw/1.2 var(--pen)}.apage h3::after{display:none}
+.apage.ttl,.apage.more{display:grid;place-content:center;justify-items:center;text-align:center;gap:1rem}.ttl b{font:600 11cqw/1.2 var(--title);padding:0 5cqw;overflow-wrap:anywhere}.ttl p,.apage.more p{margin:0;font:600 4.600cqw/1.5 var(--pen)}
+.addp{display:grid;justify-items:center;gap:.5rem;width:46cqw;padding:7cqw 2cqw;border:2px dashed #a58358;border-radius:4px;background:rgba(255,255,255,.35);color:#4a3423;font:600 4.800cqw/1.3 var(--pen)}.addp svg{width:14cqw;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}.addp:hover{background:rgba(255,255,255,.75)}
+.pola{position:absolute;display:block;padding:2.200cqw 2.200cqw 1.800cqw;border:0;border-radius:1px;background:#fffdf7;color:#4a3423;text-align:center;box-shadow:0 1px 2px rgba(40,20,0,.35),0 6px 14px rgba(40,20,0,.24);transform:rotate(var(--t));transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.pola:hover,.pola:focus-visible{transform:rotate(0) scale(1.035);z-index:4;box-shadow:0 2px 3px rgba(40,20,0,.3),0 16px 26px rgba(40,20,0,.34)}
+.pola .im{display:block;position:relative;overflow:hidden;background:#d9cfb9}.pola img{width:100%;height:100%;object-fit:cover;display:block}.pola em,.large em{display:grid;place-items:center;height:100%;padding:.6rem;font-style:normal;font-size:.95rem}
+.pola .cap{display:block;font:600 4.100cqw/1.25 var(--pen);padding-top:1.400cqw;min-height:1.4cqw;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pola small{font:600 3.300cqw/1.3 var(--pen);color:#7a6248}
+.pola .tape{position:absolute;left:36%;top:-2.800cqw;width:28%;height:5.400cqw;background:rgba(238,205,122,.72);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(60,30,0,.18)}
+.pola u{position:absolute;inset:0;background:linear-gradient(160deg,#3b3a40,#2a2830)}
+.pola.falls{animation:fallin .85s cubic-bezier(.3,.7,.3,1) calc(.15s + var(--d)) both}@keyframes fallin{0%{transform:translate(14cqw,-120cqh) translateY(-520px) rotate(46deg) scale(1.3)}62%{transform:rotate(calc(var(--t) - 5deg)) scale(1.03)}80%{transform:translateY(-1.500cqw) rotate(calc(var(--t) + 2deg))}100%{transform:rotate(var(--t))}}
+.pola.falls .tape{animation:stickon .35s cubic-bezier(.3,1.6,.5,1) calc(1.05s + var(--d)) both}@keyframes stickon{from{opacity:0;transform:translateY(-26px) rotate(-22deg) scale(1.4)}}
+.pola.falls u{animation:develop 3.6s ease calc(1.2s + var(--d)) both}.pola.falls img{animation:clearing 3.6s ease calc(1.2s + var(--d)) both}@keyframes develop{0%{opacity:1}35%{opacity:.82}100%{opacity:0}}@keyframes clearing{0%{filter:blur(8px) sepia(.9) contrast(.6)}100%{filter:none}}
+.stick{position:absolute;pointer-events:none;opacity:.9}
+.st>.fc{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;backface-visibility:hidden}
+.lid{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d;z-index:35}.lid>*{position:absolute;inset:-11px -13px -13px 0;backface-visibility:hidden}.lidin{transform:rotateY(180deg);background:#7d3b34;border-radius:6px 0 0 6px}.lidin>.apage{position:absolute;left:13px;top:11px;width:calc(100% - 13px);height:calc(100% - 24px)}
+.tome2.closed .sd.l,.tome2.closed .gut2{visibility:hidden}.tome2.closed .bd2{left:50%}.tome2.one.closed .bd2{left:-13px}
+.pview{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(24,10,0,.66);animation:woodin .25s both;overflow:auto}
+.large{background:#fffdf7;padding:14px 14px 16px;color:#4a3423;width:min(92vw,calc(62vh*var(--ar) + 28px),900px);min-width:min(92vw,360px);box-shadow:0 30px 60px rgba(0,0,0,.5)}.large img{display:block;width:100%;max-height:66vh;object-fit:contain;background:#efe6d2}
+.large input[data-c=ptext]{width:100%;margin:.6rem 0;border:0;border-bottom:1px dashed #b79a72;border-radius:0;background:none;color:#4a3423;text-align:center;font:600 1.35rem/1.4 var(--pen)}.large ::placeholder{color:#8a745a}
+.large .under{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.large .under label{flex:1 1 200px}.large input[type=date]{background:#f6eedc;color:#4a3423;border-color:#cdb68d;color-scheme:light}.large .plain{color:#7c3a2c}
+@media(max-width:720px){.news{transform:none}.news header{grid-template-columns:minmax(0,1fr)}.news .ear{text-align:center}.news .ear br{display:none}.news .ear.r{justify-content:center}.news h1{order:-1}.news .upper{grid-template-columns:minmax(0,1fr)}.news .pic{height:210px}.deliver{gap:.9rem;padding:.8rem 1rem}.deliver strong{font-size:1.1rem}
+  .memobox{gap:1.3rem}.bookish{width:118px;height:152px}.oldp{width:150px}.astage{gap:0}.aturn{position:absolute;bottom:.2rem;z-index:6}.aturn[data-v="-1"]{left:.4rem}.aturn[data-v="1"]{right:.4rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -778,7 +873,7 @@ const nice = (k, o = { weekday: 'long', month: 'long', day: 'numeric' }) => pars
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 let toastTimer;
 function toast(t, ms = 4500, act = '') {
-  const e = $('toast'); e.textContent = t; if (act) { const b = document.createElement('button'); b.textContent = act; b.dataset.a = 'undo'; e.append(b); } clearTimeout(toastTimer); toastTimer = setTimeout(() => { e.textContent = ''; e.hidePopover?.(); }, ms);
+  const e = $('toast'), over = $('album')?.open ? $('album') : $('paper')?.open ? $('paper') : document.body; if (e.parentNode !== over) over.append(e); e.textContent = t; if (act) { const b = document.createElement('button'); b.textContent = act; b.dataset.a = 'undo'; e.append(b); } clearTimeout(toastTimer); toastTimer = setTimeout(() => { e.textContent = ''; e.hidePopover?.(); }, ms);
   if (e.showPopover) { try { e.hidePopover(); } catch {} try { e.showPopover(); } catch {} } // above open dialogs too
 }
 
@@ -797,7 +892,7 @@ function openDB() {
     r.onerror = () => no(r.error);
   });
 }
-const readKeys = () => new Promise((ok, no) => { const r = db.transaction('files').objectStore('files').getAllKeys(); r.onsuccess = () => ok(r.result.filter(k => k[0] !== '@')); r.onerror = () => no(r.error); });
+const readKeys = () => new Promise((ok, no) => { const r = db.transaction('files').objectStore('files').getAllKeys(); r.onsuccess = () => { pics.clear(); for (const k of r.result) if (k.startsWith(PIC)) pics.add(k.slice(PIC.length)); ok(r.result.filter(k => k[0] !== '@')); }; r.onerror = () => no(r.error); });
 const readAll = () => new Promise((ok, no) => { const r = db.transaction('items').objectStore('items').getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 function write(fn, files = false) { // files: also open the PDF store; a refused PDF is not a lost change
   rev++; if (!backing) dirty = true;
@@ -882,11 +977,11 @@ const VIEW = {
   today() {
     const t = today(), hs = all('habit').filter(h => due(h, t)), tasks = all('task');
     const now = tasks.filter(x => x.date === t), late = tasks.filter(x => !x.done && x.date < t);
-    const last = settings().lastBackup || 0, first = Math.min(...[...mem.values()].filter(x => x.type !== 'settings' && x.type !== 'timer' && x.type !== 'weather' && x.type !== 'quoteday').map(x => x.createdAt));
+    const last = settings().lastBackup || 0, first = Math.min(...[...mem.values()].filter(x => x.type !== 'settings' && x.type !== 'timer' && x.type !== 'weather' && x.type !== 'quoteday' && x.type !== 'paper').map(x => x.createdAt));
     const stale = Date.now() - (last || first) > 14 * 864e5;
     const calmDay = !late.length && hs.length + now.length > 0 && hs.every(h => isDone(h.id, t)) && now.every(x => x.done);
     return `${stale ? `<div class="note">It has been more than two weeks since your last backup. <button data-a="export">Export backup</button></div>` : ''}
-    ${updateNote()}${folderNote()}${dayArc()}
+    ${updateNote()}${folderNote()}${paperCard()}${dayArc()}
     ${calmDay ? `<div class="alldone"><svg viewBox="0 0 74 66" aria-hidden="true"><path d="M6 60q31-14 62 0Z" fill="#7fb865"/><path d="M22 54V36h26v18Z" fill="#f8ecd2"/><path d="M16 38 27 21h16l11 17Z" fill="#b0523d"/><path class="glowing" d="M27 40h6v6h-6Zm11 0h6v6h-6Z" fill="#ffcf5e"/><path d="M57 14q-7-9-11-2 0 6 11 12 11-6 11-12-4-7-11 2Z" fill="#e8697f"/></svg><span>Everything for today is done. The rest of the day is yours.</span></div>` : ''}
     ${currentBook() ? `<section><h2>Continue reading</h2>${nowReading(currentBook())}</section>` : ''}
     <section><h2>Habits</h2>${hs.length ? `<div class="blooms">${hs.map(h => bloomCard(h, t)).join('')}</div>` : '<p class="soft">Nothing is scheduled for today.</p><button data-a="go" data-v="habits">Set up a habit</button>'}</section>
@@ -947,7 +1042,7 @@ const VIEW = {
       <form data-f="city"><input type="text" name="city" data-k="city" required maxlength="80" placeholder="${p ? 'Another city' : 'Your city'}" aria-label="City" autocomplete="off"><button class="${p ? '' : 'main'}">Find city</button></form><div class="chips" id="cities" role="status"></div>
       ${p ? '<button class="plain" data-a="noCity">Stop using my city</button>' : ''}
       <p class="soft">Weather data by <a class="mt" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>. Only the city and its map position are sent there. Everything else stays in this browser, and the rest of your home works without internet.</p></section>
-      ${quoteSettings()}${roomSettings()}<section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
+      ${quoteSettings()}${paperSettings()}${roomSettings()}<section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
       ${appBox()}<section class="group"><h2>Automatic backup</h2>${folderBox()}</section>
       <section class="group"><h2>Backup by hand</h2><p>Your information lives only in this browser. Export a copy regularly and keep it somewhere else, such as a USB drive.</p>
       <p class="soft">${s.lastBackup ? 'Last export: ' + esc(new Date(s.lastBackup).toLocaleString()) : 'You have not exported a backup yet.'}</p>
@@ -1043,15 +1138,15 @@ async function exportAll({ v } = {}) {
     const small = v === 'small', ids = small ? [] : [...pdfs].filter(id => mem.has(id));
     const before = settings();
     if (!small || !pdfs.size) put({ ...before, lastBackup: Date.now() });
-    const files = ids.map(id => ({ id, name: `pdfs/${(mem.get(id).title || 'book').replace(/[^\p{L}\p{N} _-]+/gu, '').slice(0, 60).trim() || 'book'} (${id}).pdf` }));
+    const files = ids.map(id => ({ id, name: `pdfs/${(mem.get(id).title || 'book').replace(/[^\p{L}\p{N} _-]+/gu, '').slice(0, 60).trim() || 'book'} (${id}).pdf` })).concat([...pics].filter(id => mem.get(id)?.type === 'photo').map(id => ({ id, name: photoFile(mem.get(id)), photo: true })));
     const json = JSON.stringify({ app: 'life-os', version: 2, exportedAt: new Date().toISOString(), items: [...mem.values()].filter(x => x.type !== 'timer' && x.type !== 'weather'), files }, null, 1);
-    if (!ids.length) { save(new Blob([json], { type: 'application/json' }), `life-os-backup-${today()}${small && pdfs.size ? '-without-pdfs' : ''}.json`); render(); return toast('Backup sent to your downloads.'); }
+    if (!files.length) { save(new Blob([json], { type: 'application/json' }), `life-os-backup-${today()}${small && pdfs.size ? '-without-pdfs' : ''}.json`); render(); return toast('Backup sent to your downloads.'); }
     const groups = [[]]; let sum = 0;
     try {
-      for (const f of files) { toast(`Preparing backup, ${plural(files.length, 'PDF')}…`); const blob = await getFile(f.id); if (!blob) throw Error('missing'); if (sum && sum + blob.size > ZIP_MAX) { groups.push([]); sum = 0; } groups.at(-1).push({ name: f.name, blob }); sum += blob.size; }
-      for (const [i, g] of groups.entries()) { save(await zip([{ name: 'backup.json', blob: new Blob([json]) }, ...g]), `life-os-backup-${today()}${groups.length > 1 ? `-part-${i + 1}-of-${groups.length}` : ''}.zip`); if (groups.length > 1) await new Promise(r => setTimeout(r, 1200)); }
+      for (const f of files) { toast(`Preparing backup, ${plural(files.length, ids.length ? 'file' : 'photo')}…`); const blob = await getFile(f.photo ? PIC + f.id : f.id); if (!blob) { if (f.photo) continue; throw Error('missing'); } if (sum && sum + blob.size > ZIP_MAX) { groups.push([]); sum = 0; } groups.at(-1).push({ name: f.name, blob }); sum += blob.size; }
+      for (const [i, g] of groups.entries()) { save(await zip([{ name: 'backup.json', blob: new Blob([json]) }, ...g]), `life-os-backup-${today()}${small && pdfs.size ? '-without-pdfs' : ''}${groups.length > 1 ? `-part-${i + 1}-of-${groups.length}` : ''}.zip`); if (groups.length > 1) await new Promise(r => setTimeout(r, 1200)); }
     } catch (e) { console.error(e); put({ ...settings(), lastBackup: before.lastBackup }); render(); return toast('The backup could not be made because a PDF could not be read. Try the backup without PDFs.', 12000); }
-    render(); toast(groups.length > 1 ? `Backup sent to your downloads as ${groups.length} files. Keep all of them.` : 'Backup sent to your downloads, with your PDFs.', 9000);
+    render(); toast(groups.length > 1 ? `Backup sent to your downloads as ${groups.length} files. Keep all of them.` : `Backup sent to your downloads, with your ${[ids.length && 'PDFs', files.length > ids.length && 'photos'].filter(Boolean).join(' and ')}.`, 9000);
   } finally { saving = false; }
 }
 const isDate = d => /^\d{4}-\d\d-\d\d$/.test(d), num = Number.isFinite, str = x => typeof x === 'string';
@@ -1063,7 +1158,9 @@ const CHECK = { // an item that does not pass is skipped, so a damaged file cann
   readlog: x => isDate(x.date) && num(x.pages), bookmark: x => num(x.page), booknote: x => num(x.page) && str(x.text),
   highlight: x => num(x.page) && str(x.text) && Array.isArray(x.rects) && x.rects.every(r => Array.isArray(r) && r.length === 4 && r.every(num)) && tagList(x), timer: () => false, weather: () => false,
   note: x => str(x.title) && str(x.text) && tagList(x), idea: x => str(x.text) && Object.hasOwn(KINDS, x.kind) && tagList(x), goal: x => str(x.title) && Array.isArray(x.milestones) && x.milestones.every(m => m && str(m.id) && str(m.text) && (!m.doneAt || num(m.doneAt))) && (!x.doneAt || num(x.doneAt)) && (!x.start || isDate(x.start)) && (!x.due || isDate(x.due)) && [x.targets, x.counts].every(o => !o || Object.values(o).every(n => num(n) && n > 0)),
-  quote: x => x.id === 'quote:' + x.n && num(x.n) && (x.text === undefined || str(x.text)) && (x.by === undefined || str(x.by)), quoteday: x => isDate(x.date) && str(x.key) && !!x.seen && typeof x.seen === 'object' && Object.values(x.seen).every(isDate),
+  quote: x => x.id === 'quote:' + x.n && num(x.n) && (x.text === undefined || str(x.text)) && (x.by === undefined || str(x.by)), photo: x => isDate(x.date) && str(x.text) && num(x.w) && num(x.h) && x.w > 0 && x.h > 0,
+  paper: x => [x.date, x.from, x.to].every(isDate) && x.id === 'paper:' + x.date && str(x.name) && num(x.no) && str(x.deck) && (x.best === null || isDate(x.best)) && Array.isArray(x.bars) && x.bars.length === 7 && x.bars.every(num) && Array.isArray(x.stories) && x.stories.length > 0 && x.stories.every(s => s && str(s.head) && s.head && str(s.text)) && Array.isArray(x.habits) && x.habits.every(h => h && str(h.name) && Array.isArray(h.marks) && h.marks.length === 7 && h.marks.every(m => ['y', 'n', ''].includes(m))) && !!x.nums && ['pages', 'minutes', 'tasks', 'wrote', 'kept', 'planned'].every(k => num(x.nums[k])) && (x.mood === null || Object.hasOwn(MOODS, x.mood)) && (!x.line || isDate(x.line.d) && str(x.line.t)) && (!x.words || Array.isArray(x.words) && x.words.every(str)),
+  quoteday: x => isDate(x.date) && str(x.key) && !!x.seen && typeof x.seen === 'object' && Object.values(x.seen).every(isDate),
   event: x => str(x.title) && isDate(x.date), achievement: x => isDate(x.date), link: x => str(x.a) && str(x.b) && x.a !== x.b && x.id === linkId(x.a, x.b)
 };
 async function importAll(file, folderFiles = null) {
@@ -1084,15 +1181,16 @@ async function importAll(file, folderFiles = null) {
   const n = fresh.size, saved = !n || await write(s => fresh.forEach(x => s.put(x)));
   if (!saved) return;
   fresh.forEach(x => mem.set(x.id, x));
-  let back = 0, lost = 0;
+  let back = 0, lost = 0, shots = 0;
   if (inside) for (const f of Array.isArray(data.files) ? data.files : []) {
     const open = [...inside].find(([k]) => k === f?.name || k.endsWith('/' + f?.name))?.[1];
+    if (open && mem.get(f.id)?.type === 'photo') { if (!pics.has(f.id)) try { const b = new Blob([await open()], { type: 'image/jpeg' }); if (!await hasRoom(b.size) || !await write((s, fs) => fs.put({ id: PIC + f.id, blob: b }), true)) throw 0; pics.add(f.id); shots++; } catch { lost++; } continue; }
     if (!open || pdfs.has(f.id) || mem.get(f.id)?.type !== 'book') continue; // parts of a split backup hold only some PDFs
     toast(`Restoring your PDFs, ${back + 1}…`);
     try { const b = new Blob([await open()], { type: 'application/pdf' }); if (!await hasRoom(b.size) || !await write((s, fs) => fs.put({ id: f.id, blob: b }), true)) throw 0; pdfs.add(f.id); back++; } catch { lost++; }
   }
   lib.at = null; render(); lampsLater();
-  toast(`Restored ${plural(n, 'item')}${back ? ` and ${plural(back, 'PDF')}` : ''}.` + (lost ? ` ${plural(lost, 'PDF')} could not be restored: damaged, or not enough space. Your notes for them are safe.` : ''), lost ? 14000 : 4500);
+  toast(`Restored ${plural(n, 'item')}${back ? ` and ${plural(back, 'PDF')}` : ''}${shots ? ` and ${plural(shots, 'photo')}` : ''}.` + (lost ? ` ${plural(lost, 'file')} could not be restored: damaged, or not enough space. Everything you wrote is safe.` : ''), lost ? 14000 : 4500);
 }
 
 /* ---------- actions ---------- */
@@ -1155,6 +1253,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- library: books, shelves and the yearly reading record ---------- */
 const CASE = 18; // books in one bookcase; the next book starts a new one
 const STATUS = { want: 'Want to read', reading: 'Reading', finished: 'Finished' };
+const pics = new Set(); // ids of the photos whose picture is stored in this browser
 const pdfs = new Set(); // ids of the books whose PDF is stored in this browser
 const lib = { at: null, filter: 'all', fx: 'enter', fresh: new Set() };
 const plural = (n, one, many = one + 's') => `${n.toLocaleString()} ${n === 1 ? one : many}`;
@@ -2606,7 +2705,7 @@ function hello() {
   $('date').textContent = nice(t); $('now').textContent = wall(Date.now());
   $('sum').textContent = (hs.length ? `${hs.filter(x => isDone(x.id, t)).length} of ${hs.length} habits done. ` : '') + (left ? `${left} ${left === 1 ? 'task' : 'tasks'} to go.` : 'No open tasks.');
   const w = wxLine(); if ($('wx').innerHTML !== w && $('wx').dataset.w !== w) { $('wx').innerHTML = w; $('wx').dataset.w = w; }
-  skyQuote();
+  skyQuote(); if (bringPaper() && page === 'today' && !typingNow() && !reader.id) setTimeout(render);
 }
 setInterval(() => { const n = wall(Date.now()); if ($('now').textContent !== n) hello(); }, 1000);
 
@@ -2953,6 +3052,245 @@ ACT.libTab = ({ v }) => { lib.tab = v; lib.at = null; lib.fx = 'enter'; vault.q 
 let newer = false;
 const updateNote = () => newer ? '<div class="note">A new version of Life OS is ready. <button class="main" data-a="updateNow">Update now</button></div>' : '';
 ACT.updateNow = () => location.reload();
+/* ---------- the Sunday newspaper: written by the app from the week before, Sunday to Saturday ---------- */
+/* It waits on Today until it is opened, then it lies in the stack in Journey. Until then it is printed again on opening, so late ticks count. */
+document.body.insertAdjacentHTML('beforeend', '<dialog id="paper" class="wood" aria-label="Sunday newspaper"></dialog><dialog id="album" class="wood" aria-label="Memory album"><div id="albumin"></div></dialog>');
+const sundayOf = d => add(d, -parse(d).getDay()), wantPaper = () => settings().paper !== false, papers = () => all('paper').sort((a, b) => a.date.localeCompare(b.date));
+const dayName = d => nice(d, { weekday: 'long' }), listed = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1), spell = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] || n.toLocaleString(), capital = s => s[0].toUpperCase() + s.slice(1);
+function weekOf(from, to) { // everything the paper needs, copied, so an old paper never changes
+  const days = [...Array(7)].map((_, i) => add(from, i)), inside = d => d >= from && d <= to, n = Object.fromEntries(days.map(d => [d, 0])), bump = d => { if (d in n && d <= to) n[d]++; }, T = today();
+  const habits = all('habit').map(h => {
+    const born = all('habitlog').filter(l => l.habitId === h.id).reduce((a, l) => l.date < a ? l.date : a, dayOf(h.createdAt));
+    return { name: h.name, marks: days.map(d => { const on = isDone(h.id, d) && d <= to; if (on) bump(d); return on ? 'y' : due(h, d) && d >= born && d <= to && d < T ? 'n' : ''; }) };
+  }).filter(h => h.marks.some(Boolean));
+  const tasks = all('task').filter(t => t.done && inside(doneDay(t))), reads = all('readlog').filter(r => inside(r.date)), focus = all('focus').filter(f => inside(f.date)), wrote = all('journal').filter(j => inside(j.date) && j.text.trim());
+  tasks.forEach(t => bump(doneDay(t))); focus.forEach(f => bump(f.date)); wrote.forEach(j => bump(j.date)); new Set(reads.filter(r => r.pages > 0).map(r => r.date)).forEach(bump);
+  const pages = reads.reduce((s, r) => s + r.pages, 0), minutes = focus.reduce((s, f) => s + f.minutes, 0), per = new Map(); reads.forEach(r => per.set(r.bookId, (per.get(r.bookId) || 0) + r.pages));
+  const books = [...per].filter(([id, p]) => p > 0 && mem.get(id)).sort((a, b) => b[1] - a[1]).map(([id, p]) => ({ title: mem.get(id).title, pages: p, at: pageOf(mem.get(id)) || 0 })), ended = all('book').filter(b => b.status === 'finished' && b.finishedAt && inside(b.finishedAt)), goals = all('goal').filter(g => g.doneAt && inside(dayOf(g.doneAt)));
+  const photos = all('photo').filter(p => inside(p.date) && pics.has(p.id)), bars = days.map(d => n[d]), total = bars.reduce((a, b) => a + b, 0) + ended.length + goals.length + photos.length, top = Math.max(...bars), best = top ? days[bars.lastIndexOf(top)] : null;
+  const S = [], tell = (head, text) => S.push({ head, text }), q = t => `“${first(t, 60)}”`;
+  ended.forEach(b => tell(`${q(b.title)}, read to the last page`, `You finished it on ${dayName(b.finishedAt)}. It now stands with your finished books.`));
+  goals.forEach(g => tell(`Goal reached: ${first(g.title || 'a quiet one', 60)}`, `It happened on ${dayName(dayOf(g.doneAt))}, and its tree is in blossom.`));
+  const count = h => h.marks.filter(m => m === 'y').length, whole = habits.filter(h => count(h) > 1 && !h.marks.includes('n')).sort((a, b) => count(b) - count(a));
+  whole.forEach(h => tell(`${first(h.name, 50)} kept every time`, `${capital(spell(count(h)))} planned days, and not one was missed.`));
+  if (pages >= 15) tell(`${pages.toLocaleString()} pages turned`, books.length ? `${books.length > 1 ? 'Most of them were in' : 'All of them were in'} ${q(books[0].title)}.${books[0].at ? ` The bookmark is now on page ${books[0].at}.` : ''}` : 'A good week for reading.');
+  if (minutes >= 20) tell(`${capital(hours(minutes))} of quiet focus`, `${capital(spell(focus.length))} ${focus.length === 1 ? 'session' : 'sessions'} in the Focus Room. The longest lasted ${plural(Math.max(...focus.map(f => f.minutes)), 'minute')}.`);
+  if (tasks.length >= 2) tell(`${capital(spell(tasks.length))} things off the list`, `Among them: ${listed(tasks.slice(-3).map(t => first(t.title, 40)))}.`);
+  if (wrote.length >= 2) tell(`${capital(spell(wrote.length))} days on paper`, `Your journal grew by about ${plural(wrote.reduce((s, j) => s + j.text.trim().split(/\s+/).length, 0), 'word')}.`);
+  const most = habits.filter(h => !whole.includes(h) && count(h) > 1).sort((a, b) => count(b) - count(a))[0]; if (most) tell(`${first(most.name, 50)}, ${spell(count(most))} times`, 'Steady work. Every one of them counts.');
+  if (photos.length) tell(photos.length > 1 ? `${capital(spell(photos.length))} new pictures in the album` : 'A new picture in the album', photos.at(-1).text ? `One of them: ${first(photos.at(-1).text, 70)}.` : 'Turn to the album in your journal to see it.');
+  if (!S.length) tell('A small week still counts', `${capital(spell(Math.max(1, total)))} good ${total === 1 ? 'thing' : 'things'} happened, and ${total === 1 ? 'it is' : 'they are'} written down here.`);
+  const before = days.map(d => add(d, -7)), earlier = [...mem.values()].filter(x => x.type === 'habitlog' && before.includes(x.date) || x.type === 'task' && x.done && before.includes(doneDay(x)) || x.type === 'focus' && before.includes(x.date)).length, now = habits.reduce((s, h) => s + count(h), 0) + tasks.length + focus.length;
+  const moods = {}; all('journal').forEach(j => { if (inside(j.date) && has(MOODS, j.mood)) moods[j.mood] = (moods[j.mood] || 0) + 1; }); const mood = Object.keys(moods).sort((a, b) => moods[b] - moods[a])[0] || null;
+  const said = settings().paperLine === true ? wrote.map(j => ({ d: j.date, t: (j.text.trim().match(/[^.!?\n]+[.!?]?/g) || []).map(s => s.trim()).find(s => s.length > 14 && s.length < 150) })).filter(x => x.t).at(-1) : null;
+  const words = quoteMode() === 'off' ? null : LINES[hash(from) % LINES.length];
+  return { from, to, name: settings().name || '', total, bars, best, deck: best ? `The best day was ${dayName(best)}, with ${plural(top, 'thing')} done.${earlier && now > earlier ? ` All together, ${spell(now - earlier)} more than the week before.` : ''}` : '', stories: S.slice(0, 5), habits: habits.slice(0, 7), nums: { pages, minutes, tasks: tasks.length, wrote: wrote.length, kept: habits.reduce((s, h) => s + count(h), 0), planned: habits.reduce((s, h) => s + h.marks.filter(Boolean).length, 0) }, mood, photo: photos.at(-1)?.id || null, caption: photos.at(-1)?.text || '', line: said ? { d: said.d, t: said.t } : null, words: words ? [words[1], words[2]] : null };
+}
+function bringPaper() { // called when the app opens and every minute after
+  if (!quotesReady || !wantPaper()) return false; const sun = sundayOf(today()), have = papers(), last = have.at(-1)?.date; if (last >= sun) return false;
+  let s = last ? add(last, 7) : sun, made = false; if (s < add(sun, -56)) s = add(sun, -56);
+  for (; s <= sun; s = add(s, 7)) { const w = weekOf(add(s, -7), add(s, -1)); if (!w.total) continue; put({ id: 'paper:' + s, type: 'paper', date: s, no: papers().length + 1, read: false, ...w }); made = true; }
+  return made;
+}
+const waiting = () => { const p = wantPaper() && papers().at(-1); return p && !p.read ? p : null; }; let landed = '';
+const ROLL = '<svg class="roll" viewBox="0 0 190 96" aria-hidden="true"><ellipse cx="96" cy="86" rx="80" ry="8" fill="#000" opacity=".22"/><g><path d="M22 34 158 18q14 24 6 48L28 82Q12 58 22 34Z" fill="#f4ead0"/><path d="M22 34 158 18q6 8 8 18L18 52q0-10 4-18Z" fill="#fffaf0"/><path d="M19 66 166 50q0 9-2 16L28 82q-6-6-9-16Z" fill="#dccda6"/><path d="M34 45l40-4.700M34 52l30-3.500M112 36l36-4.200M112 43l28-3.300M40 66l34-4M116 57l32-3.800" stroke="#6d5f49" stroke-width="2.500" stroke-linecap="round" opacity=".65"/><path d="M161 18c12 4 14 44 3 48-9-2-11-46-3-48Z" fill="#e7d9b5" stroke="#b7a37a" stroke-width="1.500"/><path d="M162 28c6 4 6 26 1 29-4-2-5-25-1-29Z" fill="none" stroke="#9d8a62" stroke-width="1.500"/><path d="M88 26.500 100 25q7 24 2 48l-13 1.600q6-24-1-48Z" fill="#c4473f"/><path d="M94 47q-15-15-20-6 1 9 20 6Zm0 0q13-18 20-10 1 9-20 10Z" fill="#d95d50"/><path d="M94 47l-8 15M94 47l12 12" stroke="#c4473f" stroke-width="4" stroke-linecap="round"/></g></svg>';
+function paperCard() {
+  const p = waiting(); if (!p) return ''; const drop = landed !== p.id && !calm.matches; landed = p.id;
+  return `<button class="deliver ${drop ? 'land' : ''}" data-a="openPaper" data-id="${esc(p.id)}" data-k="newpaper">${ROLL}<span><strong>Your Sunday newspaper is here</strong><small>${esc(weekLabel(p))}. Click to open it.</small></span></button>`;
+}
+/* the front page drawing when there is no photo: the house and its valley in that week's season, never twice the same */
+function viewArt(p) {
+  const season = seasonOf(parse(p.from), where().lat), S = LAND[season], sky = wheel[season], r = k => hash(p.from + k) % 1000 / 1000, win = season === 'winter', id = 'va' + p.from;
+  const tree = (x, y, z, c) => win && c % 2 ? `<path d="M${x} ${y}v${-z * .3}" stroke="#5d4c48" stroke-width="${z * .09}"/>${[0, 1, 2].map(i => `<path d="M${x - z * (.42 - i * .1)} ${y - z * (.2 + i * .3)}L${x} ${y - z * (.75 + i * .3)}L${x + z * (.42 - i * .1)} ${y - z * (.2 + i * .3)}Z" fill="${S.tree[0]}"/><path d="M${x - z * (.2 - i * .05)} ${y - z * (.48 + i * .3)}L${x} ${y - z * (.75 + i * .3)}L${x + z * (.2 - i * .05)} ${y - z * (.48 + i * .3)}Z" fill="#fff"/>`).join('')}` : `<path d="M${x} ${y}q-2 ${-z * .4} 0 ${-z * .8}" stroke="#5a3b25" stroke-width="${z * .11}" fill="none"/>${win ? `<path d="M${x} ${y - z * .5}l${-z * .3} ${-z * .4}M${x} ${y - z * .55}l${z * .32} ${-z * .42}M${x} ${y - z * .7}l${-z * .12} ${-z * .5}M${x} ${y - z * .75}l${z * .14} ${-z * .4}" stroke="#5a3b25" stroke-width="${z * .06}" stroke-linecap="round"/>` : [[0, -1.2, .42, 0], [-.34, -.92, .32, 0], [.36, -.9, .32, 1], [-.12, -1.42, .27, 1], [.18, -1.2, .22, 2]].map(([a, b, q, k]) => `<circle cx="${x + a * z}" cy="${y + b * z}" r="${q * z}" fill="${(c % 3 ? S.tree : S.alt)[k]}"/>`).join('')}`;
+  const hx = 250 + r('h') * 110, far = [...Array(13)].map((_, i) => tree(14 + i * 42 + r('f' + i) * 20, 196 + r('g' + i) * 12, 18 + r('s' + i) * 12, i)).join(''), near = [[34, 292, 92, 1], [92, 300, 62, 2], [492, 296, 104, 3], [440, 304, 58, 4]].map(([x, y, z, c]) => tree(x + r('n' + c) * 18, y, z + r('m' + c) * 14, c + Math.floor(r('q') * 3))).join('');
+  const guest = [`<g transform="translate(${170 + r('c') * 50} 286)"><path d="M0 0q-3-26 14-28 16 2 14 28Z" fill="#c9793a"/><path d="M4-26l-1-15 9 6h6l8-6-1 16q-10 10-21-1Z" fill="#d98a45"/><path d="M28 0q14-4 9-18" stroke="#c9793a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M7-16h15M6-9h17" stroke="#8f4f1f" stroke-width="2"/></g>`, `<g transform="translate(${150 + r('c') * 60} 70)"><path d="M0 0l20-24 14 28-22 18Z" fill="#c4473f"/><path d="M0 0l34 4M20-24 12 22" stroke="#f7e3c0" stroke-width="1.500"/><path d="M12 22q20 40-10 80t30 96" fill="none" stroke="#5b4a35" stroke-width="1.200"/></g>`, `<g transform="translate(${150 + r('c') * 60} 262)"><path d="M0 0h70M0 12h70M6-8v30M34-8v30M62-8v30" stroke="#6b4a30" stroke-width="5" stroke-linecap="round"/><path d="M28-10q-2-13 9-13 6-6 11 2-2 11-11 12Z" fill="#3d4b63"/><path d="m47-20 7 2-7 3Z" fill="#e2a23a"/></g>`, `<g transform="translate(${160 + r('c') * 40} 288)"><path d="M0 0h74l-7 9H7Z" fill="#8a5a36"/><path d="M10 0v-13h54V0Z" fill="#a8703f"/><path d="M20-13q8-9 16 0 8-9 18 0" fill="#fbf3dd" stroke="#b99a63" stroke-width="1.500"/></g>`][Math.floor(r('w') * 4)];
+  return `<svg class="viewart" viewBox="0 0 540 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1">${sky.map((c, i) => `<stop offset="${i / (sky.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="M0 0h540v230H0Z" fill="url(#${id})"/><circle cx="${90 + r('u') * 340}" cy="${46 + r('v') * 34}" r="21" fill="#fff4cc"/><g fill="#fff" opacity=".85"><path d="M${40 + r('k') * 120} 74q4-17 22-13 10-17 28-5 20-4 20 14 8 8-6 10h-60q-12-1-4-6Z"/><path d="M${330 + r('l') * 90} 50q4-13 18-10 8-13 22-4 16-3 16 11 6 7-5 8h-48q-9-1-3-5Z"/></g>
+    <path d="M-10 190 60 104l44 44 66-84 78 92 52-54 74 70 62-88 130 118v30H-10Z" fill="${mix(S.h[0], sky.at(-1), .4)}"/>${`<path d="m170 64-26 33 14-4 12 12 12-14 16 6Zm256 20-23 33 12-4 12 11 10-12 15 6Z" fill="#fff" opacity=".9"/>`}
+    <path d="M0 196q90-34 190-12t190-10 160 8v140H0Z" fill="${S.h[1]}"/>${far}<path d="M0 232q120-30 260-8t280-12v110H0Z" fill="${S.h[2]}"/>
+    <path d="M${hx + 30} 252q-6 26 26 40t30 30h-54q0-24-22-36t-6-34Z" fill="${mix(S.h[3], '#e9d3a4', .6)}"/><g transform="translate(${hx} 190)"><path d="M0 14h84v50H0Z" fill="#fbf0d6"/><path d="M60 14h24v50H60Z" fill="#e6d2a8"/><path d="M-10 18 14-18h56l24 36Z" fill="#a94f3c"/>${win ? '<path d="M-11 18 14-19h56l25 37q-9 6-16 0t-17 1-18-1-18 1-18-1-19 0Z" fill="#fff"/>' : ''}<path d="M58-14v-20h12v24Z" fill="#8a4434"/><path d="M34 34h16v30H34Z" fill="#7a4a2c"/><path d="M10 28h15v15H10Zm50 0h15v15H60Z" fill="#ffd267" stroke="#7a4a2c" stroke-width="2"/><g fill="#fff" opacity=".65"><circle cx="66" cy="-44" r="6"/><circle cx="73" cy="-58" r="9"/><circle cx="84" cy="-76" r="12"/></g></g>
+    <path d="M0 278q130-26 270-4t270-6v52H0Z" fill="${S.h[3]}" opacity=".92"/>${near}${guest}</svg>`;
+}
+const weekLabel = p => { const o = { month: 'long', day: 'numeric' }; return `The week of ${nice(p.from, o)} to ${nice(p.to, o)}`; }, masthead = p => `The Weekly ${p.name || 'Home'}`;
+const barsOf = p => { const m = Math.max(1, ...p.bars); return `<div class="pbars" role="img" aria-label="Things done each day: ${p.bars.map((n, i) => `${dayName(add(p.from, i))} ${n}`).join(', ')}">${p.bars.map((n, i) => `<span><b>${n || ''}</b><i style="height:${Math.round(n / m * 76) + 2}px;--k:${i}" class="${add(p.from, i) === p.best ? 'top' : ''}"></i><em>${dayName(add(p.from, i))[0]}</em></span>`).join('')}</div>`; };
+function paperHtml(p, early) {
+  const [lead, ...rest] = p.stories, N = p.nums, art = p.photo && pics.has(p.photo) ? `<img data-ph="${esc(p.photo)}" alt="${esc(p.caption || 'A photo from this week')}">` : viewArt(p), W = s => esc(s).split(' ').map((w, i) => `<span style="--w:${i}">${w}</span>`).join(' ');
+  const facts = [N.planned && ['Habits kept', `${N.kept} of ${N.planned}`], N.pages && ['Pages read', N.pages.toLocaleString()], N.minutes && ['Focus', hours(N.minutes)], N.tasks && ['Tasks finished', N.tasks], N.wrote && ['Days written', N.wrote]].filter(Boolean), next = early ? [] : all('task').filter(t => !t.done && t.date >= p.date && t.date <= add(p.date, 6)).slice(0, 3);
+  return `<article class="news"><header><div class="ear">${early ? 'Early edition' : `Number ${p.no} <br>Sunday edition`}</div><h1>${esc(masthead(p))}</h1><div class="ear r">${p.mood ? `${moodArt(p.mood)}<span>Mostly ${esc(MOODS[p.mood][0].toLowerCase())} <br>inside</span>` : 'Printed at home, <br>for one reader'}</div></header>
+    <div class="dateline"><span>${esc(nice(early ? today() : p.date, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }))}</span><span>${esc(weekLabel(p))}</span></div>
+    <h2>${W(lead.head)}</h2>${p.deck ? `<p class="deck ink" style="--i:3">${esc(p.deck)}</p>` : ''}
+    <div class="upper"><figure class="${p.photo && pics.has(p.photo) ? 'photo' : ''}"><div class="pic">${art}</div><figcaption>${esc(p.photo && pics.has(p.photo) ? p.caption || 'From your album this week' : 'The view near the house this week')}</figcaption></figure>
+      <div class="aside2"><p class="ink ledep" style="--i:4">${esc(lead.text)}</p>${rest.map((s, i) => `<div class="ink" style="--i:${5 + i}"><h3>${esc(s.head)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div>
+    <div class="lower"><section class="ink" style="--i:8"><h3>Things done, day by day</h3>${barsOf(p)}</section>
+      ${p.habits.length ? `<section class="ink" style="--i:9"><h3>Habits</h3><table><tr><td></td>${[...Array(7)].map((_, i) => `<th>${dayName(add(p.from, i))[0]}</th>`).join('')}</tr>${p.habits.map(h => `<tr><td>${esc(first(h.name, 26))}</td>${h.marks.map(m => `<td>${m ? `<i class="${m}" title="${m === 'y' ? 'done' : 'not done'}"></i>` : ''}</td>`).join('')}</tr>`).join('')}</table></section>` : ''}
+      ${facts.length ? `<section class="ink" style="--i:10"><h3>In numbers</h3><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : ''}</div>
+    <footer class="ink" style="--i:11">${p.line ? `<div><h3>From your journal, ${esc(dayName(p.line.d))}</h3><p class="pen">${esc(p.line.t)}</p></div>` : ''}${next.length ? `<div><h3>Coming up</h3><p>${next.map(t => `${esc(dayName(t.date))}: ${esc(first(t.title, 50))}`).join('<br>')}</p></div>` : ''}${p.words ? `<div><h3>Words for the week</h3><p class="pen">${esc(p.words[0])}</p><small>${esc(p.words[1])}</small></div>` : ''}</footer></article>`;
+}
+let paperFresh = false;
+async function showPaper(p, early, from) {
+  const d = $('paper'); if (d.contains($('toast'))) document.body.append($('toast')); d.innerHTML = `<button class="tclose" data-a="closePaper" aria-label="Put the newspaper away">Put it away</button><div class="floor">${paperHtml(p, early)}</div>`; d.classList.remove('bye'); await hydrate(d); if (!d.open) d.showModal(); d.scrollTop = 0;
+  const news = d.querySelector('.news'), floor = d.querySelector('.floor'); if (calm.matches || document.hidden) return; news.classList.add('dry');
+  const r = news.getBoundingClientRect(), H = r.height, W = r.width, half = Math.round(H / 2), two = half < innerHeight * .8, copy = y => { const c = news.cloneNode(true); c.style.cssText = `position:absolute;left:0;top:${-y}px;width:${W}px;height:${H}px;margin:0`; c.setAttribute('aria-hidden', 'true'); return c; };
+  const f = document.createElement('div'); f.className = 'fold'; f.style.cssText = `width:${W}px;height:${H}px;left:${news.offsetLeft}px;top:${news.offsetTop}px`; const part = (cls, y, h) => { const e = document.createElement('div'); e.className = 'half ' + cls; e.style.cssText = `top:${y}px;height:${h}px`; const a = document.createElement('div'); a.className = 'face'; a.append(copy(y)); e.append(a); f.append(e); return e; };
+  if (two) { part('up', 0, half); part('down', half, H - half).insertAdjacentHTML('beforeend', `<div class="face bk"><b>${esc(masthead(p))}</b>${'<i></i>'.repeat(9)}</div>`); } else part('up', 0, H);
+  news.style.visibility = 'hidden'; floor.append(f); rustle(true); const low = f.querySelector('.down'); if (low) low.style.transform = 'rotateX(180deg)';
+  const x0 = from ? from.x + from.width / 2 - r.x - W / 2 : 0, y0 = from ? from.y + from.height / 2 - r.y - half / 2 : -innerHeight * .6, tok = showPaper.t = {}; f.style.transformOrigin = two ? '50% 25%' : `50% ${Math.min(50, innerHeight / 2 / H * 100)}%`;
+  await f.animate([{ transform: `translate(${x0}px,${y0}px) rotate(-560deg) scale(.07)`, opacity: .2 }, { opacity: 1, offset: .12 }, { transform: 'rotate(2.500deg) scale(1.030)', offset: .86 }, { transform: 'none' }], { duration: 1050, easing: 'cubic-bezier(.25,.75,.35,1)' }).finished.catch(() => {}); if (showPaper.t !== tok || !d.open) return;
+  if (low) { rustle(false); await low.animate([{ transform: 'rotateX(180deg)' }, { transform: 'rotateX(-7deg)', offset: .8 }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'forwards' }).finished.catch(() => {}); if (showPaper.t !== tok || !d.open) return; }
+  f.remove(); news.style.visibility = ''; news.classList.replace('dry', 'print');
+}
+async function putAway() {
+  const d = $('paper'), n = d.querySelector('.news'); if (!d.open || d.classList.contains('bye')) return; d.classList.add('bye'); showPaper.t = null; d.querySelector('.fold')?.remove(); if (n) n.style.visibility = '';
+  if (n && !calm.matches) { rustle(false); await n.animate([{ transform: 'none' }, { transform: 'scale(.9) rotate(-2deg)', offset: .3 }, { transform: `translate(${innerWidth * .2}px,${innerHeight * .8}px) rotate(24deg) scale(.22)`, opacity: .4 }], { duration: 480, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }).finished.catch(() => {}); }
+  document.body.append($('toast')); d.close(); d.innerHTML = ''; if (paperFresh) { paperFresh = false; toast('Your newspaper is kept in Journey, under Old newspapers.', 6000); }
+}
+$('paper').addEventListener('cancel', e => { e.preventDefault(); putAway(); });
+$('paper').addEventListener('click', e => { if (e.target === $('paper') || e.target.classList.contains('floor')) putAway(); });
+
+/* the stack of old papers, at the end of Progress in Journey */
+let pileCap = 10;
+function paperPile() {
+  const wait = waiting(), l = papers().filter(p => p !== wait).reverse(), sun = add(sundayOf(today()), 7); if (!wantPaper() && !l.length) return '';
+  return `<section class="pilebox"><div class="bar"><h2>Old newspapers</h2><button data-a="earlyPaper" data-k="early">See this week so far</button></div>${l.length ? `<div class="pile">${l.slice(0, pileCap).map((p, i) => `<button class="oldp" style="--r:${(hash(p.id) % 70 - 35) / 10}deg;--i:${i}" data-a="openPaper" data-id="${esc(p.id)}" data-k="${esc(p.id)}"><b>${esc(masthead(p))}</b><em>${esc(nice(p.date, { month: 'long', day: 'numeric', year: 'numeric' }))}</em><strong>${esc(first(p.stories[0].head, 70))}</strong><span class="tinyb" aria-hidden="true">${p.bars.map(n => `<i style="height:${Math.round(n / Math.max(1, ...p.bars) * 26) + 2}px"></i>`).join('')}</span></button>`).join('')}</div>${l.length > pileCap ? `<button data-a="morePapers">Show older ones (${l.length - pileCap} left)</button>` : ''}` : `<p class="soft">${wait ? 'A new one is waiting for you on Today.' : wantPaper() ? `Your ${papers().length ? 'next' : 'first'} newspaper comes on ${esc(nice(sun))}. After you open it, it is kept here.` : ''}</p>`}</section>`;
+}
+const progressRoom = VIEW.journey; VIEW.journey = () => progressRoom() + (trip.tab === 'progress' ? paperPile() : '');
+const paperSettings = () => `<section class="group"><h2>Sunday newspaper</h2><label class="check"><input type="checkbox" data-c="paperon" data-k="paperon" ${wantPaper() ? 'checked' : ''}>Bring me a newspaper every Sunday</label><label class="check"><input type="checkbox" data-c="paperline" data-k="paperline" ${settings().paperLine ? 'checked' : ''}>Print one line from my journal in it</label></section>`;
+Object.assign(ACT, {
+  openPaper({ id }, el) {
+    let p = mem.get(id); if (p?.type !== 'paper') return; const from = (el?.querySelector('.roll') || el)?.getBoundingClientRect(), isNew = !p.read && p === waiting();
+    if (isNew) { const w = p.date === sundayOf(today()) ? weekOf(p.from, p.to) : null; p = { ...p, ...w?.total ? w : {}, read: true }; put(p); paperFresh = true; render(); }
+    showPaper(p, false, from);
+  },
+  earlyPaper(d, el) { const w = weekOf(sundayOf(today()), today()); if (!w.total) return toast('Nothing is written down this week yet. Tick a habit or read a page, then look again.', 7000); showPaper({ ...w, date: today(), no: 0 }, true, el?.getBoundingClientRect()); },
+  closePaper: putAway, morePapers() { pileCap += 20; render(); }
+});
+Object.assign(CHANGE, { paperon(e) { put({ ...settings(), paper: e.checked }); if (e.checked) bringPaper(); render(); }, paperline(e) { put({ ...settings(), paperLine: e.checked }); } });
+
+/* ---------- the memory album: photos on pages that bend and turn like a book ---------- */
+/* item: photo { date, text, w, h }. The picture itself lies in the files store under "@photo:" + id, never in memory all at once. */
+const PIC = '@photo:', urls = new Map(), alb = { at: null, two: true, w: 0, h: 0, turn: null, fresh: new Set(), busy: false };
+const photoFile = x => `photos/${x.date} (${x.id}).jpg`;
+async function picUrl(id) {
+  if (urls.has(id)) { const u = urls.get(id); urls.delete(id); urls.set(id, u); return u; }
+  const b = pics.has(id) ? await getFile(PIC + id).catch(() => null) : null; if (!b) return ''; if (urls.has(id)) return urls.get(id); const u = URL.createObjectURL(b); urls.set(id, u);
+  if (urls.size > 60) for (const [k, v] of urls) { if (urls.size <= 40) break; if (!document.querySelector(`[data-ph="${CSS.escape(k)}"]`)) { URL.revokeObjectURL(v); urls.delete(k); } } return u;
+}
+const hydrate = root => Promise.all([...root.querySelectorAll('img[data-ph]:not([src])')].map(async i => { const u = await picUrl(i.dataset.ph); if (u) { i.src = u; await i.decode().catch(() => {}); } }));
+const photos = () => all('photo').sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
+function albumPages() { // each month starts on its own page, two photos on a page
+  const out = [{ kind: 'title' }], months = new Map(); for (const p of photos()) { const k = p.date.slice(0, 7); (months.get(k) || months.set(k, []).get(k)).push(p); }
+  for (const [ym, l] of months) for (let i = 0; i < l.length; i += 2) out.push({ kind: 'page', ym, head: !i, items: l.slice(i, i + 2) }); return [...out, { kind: 'more' }];
+}
+const spreads = P => alb.two ? 1 + Math.ceil((P.length - 1) / 2) : P.length, sidesOf = (P, s) => alb.two ? [s ? P[2 * s - 1] ?? null : null, P[2 * s] ?? { kind: 'empty' }] : [null, P[s]];
+const STICK = ['<path d="M20 34q-14-8-12-24 14 2 14 16 4-12 12-12-2 14-14 20Z" fill="#7fae5c"/>', '<path d="m20 5 4.500 10 11 1-8.500 7 3 11-10-6-10 6 3-11-8.500-7 11-1Z" fill="#f0b93f"/>', '<g fill="#e88fa4"><circle cx="20" cy="11" r="6"/><circle cx="29" cy="18" r="6"/><circle cx="26" cy="28" r="6"/><circle cx="14" cy="28" r="6"/><circle cx="11" cy="18" r="6"/></g><circle cx="20" cy="21" r="5" fill="#ffd968"/>', '<path d="M20 33Q4 22 9 12q6-6 11 3 5-9 11-3 5 10-11 21Z" fill="#d9635a"/>', '<path d="M6 26q2-8 10-6 2-9 11-6 8 2 6 10 4 6-4 6H12q-7 0-6-4Z" fill="#8dbbd6"/>'];
+const sticker = (k, x, y, s = 11) => `<svg class="stick" style="left:${x}%;top:${y}%;width:${s}%;transform:rotate(${hash(k) % 50 - 25}deg)" viewBox="0 0 40 40" aria-hidden="true">${STICK[hash(k + 's') % STICK.length]}</svg>`;
+function polaroid(p, i, n) {
+  const wide = p.w >= p.h, r = clamp(p.w / p.h, .78, 1.5), w = n === 1 ? wide ? 78 : 58 : wide ? 57 : 40, tilt = (hash(p.id) % 80 - 40) / 10, pos = n === 1 ? `left:${(100 - w) / 2}%;top:${wide ? 24 : 15}%` : i ? 'right:5%;bottom:4.500%' : 'left:5%;top:11.500%', fr = alb.fresh.has(p.id), d = fr ? [...alb.fresh].indexOf(p.id) % 4 : 0;
+  return `<button class="pola ${fr ? 'falls' : ''}" style="${pos};width:${w}%;--t:${tilt}deg;--d:${(d * .45).toFixed(2)}s" data-a="photo" data-id="${esc(p.id)}" aria-label="${esc((p.text || 'Photo') + ', ' + nice(p.date, FULL))}"><i class="tape"></i><span class="im" style="aspect-ratio:${r.toFixed(3)}">${pics.has(p.id) ? `<img data-ph="${esc(p.id)}" alt="" draggable="false">` : '<em>This photo is not in this browser. A full backup brings it back.</em>'}${fr ? '<u></u>' : ''}</span><span class="cap">${p.text ? esc(p.text) : ''}</span><small>${esc(nice(p.date, { month: 'long', day: 'numeric' }))}</small></button>`;
+}
+function sideHtml(p) {
+  if (!p) return '<div class="apage endp2"></div>'; if (p.kind === 'empty') return '<div class="apage"></div>';
+  if (p.kind === 'title') { const l = photos(), a = l[0]?.date.slice(0, 4), z = l.at(-1)?.date.slice(0, 4); return `<div class="apage ttl">${sticker('t1', 14, 14, 13)}${sticker('t2', 74, 76, 14)}${sticker('t3', 16, 78, 10)}<b>${settings().name ? esc(settings().name) + '’s' : 'My'}<br>memories</b><p>${l.length ? `${a === z ? a : a + ' to ' + z}<br>${plural(l.length, 'photo')}` : 'The first page is waiting.'}</p></div>`; }
+  if (p.kind === 'more') return `<div class="apage more"><button class="addp" data-a="addPhotos" data-k="addp"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 14v32M14 30h32"/></svg><span>Add photos</span></button><p>Whenever something is worth keeping.</p></div>`;
+  return `<div class="apage">${p.head ? `<h3>${esc(nice(p.ym + '-15', { month: 'long', year: 'numeric' }))}</h3>` : ''}${p.items.map((x, i) => polaroid(x, i, p.items.length)).join('')}${p.items.length === 1 ? sticker(p.items[0].id, 76, 80, 13) : sticker(p.items[0].id, 78, 24, 11) + sticker(p.items[1].id, 9, 78, 11)}</div>`;
+}
+const albumCover = () => `<div class="acov"><svg viewBox="0 0 200 256" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h200v256H0Z" fill="#7d3b34"/><path d="M0 0h22v256H0Z" fill="#5f2a26"/><path d="M22 0h3v256h-3Z" fill="#94504a"/><path d="M36 14h150v228H36Z" fill="none" stroke="#d8ab5b" stroke-width="2"/><path d="M41 19h140v218H41Z" fill="none" stroke="#d8ab5b" stroke-width=".8"/><g fill="#d8ab5b"><path d="M36 14h16q-2 14-16 16ZM186 14h-16q2 14 16 16ZM36 242h16q-2-14-16-16ZM186 242h-16q2-14 16-16Z"/></g></svg><div class="win"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h120v90H0Z" fill="#f3c98b"/><circle cx="82" cy="36" r="13" fill="#fff0c4"/><path d="M0 56q30-16 62-4t58-8v46H0Z" fill="#8fae7a"/><path d="M0 70q40-14 70-2t50-4v26H0Z" fill="#5d8a60"/><path d="M28 62h20v-12H28Z" fill="#fbf1d8"/><path d="m24 51 14-13 14 13Z" fill="#a94f3c"/></svg></div><b>Memory<br>album</b></div>`;
+function journalAlbum() {
+  const l = photos(), z = l.at(-1);
+  return `<section class="memo"><h2>Memory album</h2><div class="memobox"><button class="bookish" data-a="openAlbum" data-k="openalbum" aria-label="Open the memory album"><span class="blk2"></span>${albumCover()}</button><div><p>${l.length ? `${plural(l.length, 'photo')}. The latest is from ${esc(nice(z.date, FULL))}${z.text ? `: ${esc(first(z.text, 60))}` : ''}.` : 'Keep a photo whenever something is worth remembering. There is no need to do it every day.'}</p><div class="btns"><button class="main" data-a="openAlbum">Open the album</button><button data-a="addPhotos" data-k="addphotos">Add photos</button></div></div></div></section>`;
+}
+document.body.insertAdjacentHTML('beforeend', '<input type="file" id="photoin" data-c="photos" accept="image/*" multiple hidden>');
+
+/* drawing one spread, and the leaf that turns */
+function albumSize() { const W = innerWidth, H = innerHeight; alb.two = W >= 880; alb.h = Math.round(Math.min(H - (W < 880 ? 170 : 132), 780, alb.two ? (W - 170) / 2 / .78 : (W - 34) / .78)); alb.w = Math.round(alb.h * .78); }
+function albumFrame() {
+  $('albumin').innerHTML = `<div class="atop"><button class="tclose" data-a="closeAlbum">Close the album</button><button class="tclose" data-a="addPhotos">Add photos</button></div><div class="astage"><button class="aturn" data-a="albumTurn" data-v="-1" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div class="tome2 ${alb.two ? '' : 'one'}" style="width:${alb.two ? alb.w * 2 : alb.w}px;height:${alb.h}px;--pw:${alb.w}px"><i class="bd2"></i><div class="sd l"></div><div class="sd r"></div><i class="gut2"></i></div><button class="aturn" data-a="albumTurn" data-v="1" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><p class="awhere" role="status"></p>`;
+}
+async function albumShow(over) { // over: the sides that lie under a turning leaf
+  const P = albumPages(), n = spreads(P); alb.at = clamp(alb.at ?? n - 1, 0, n - 1); const s = over || sidesOf(P, alb.at), t = $('albumin').querySelector('.tome2'); if (!t) return;
+  for (const [i, c] of [[0, 'l'], [1, 'r']]) { const e = t.querySelector('.sd.' + c), h = sideHtml(s[i]); if (e.dataset.h !== h) { const x = document.createElement('div'); x.innerHTML = h; await hydrate(x); e.replaceChildren(...x.children); e.dataset.h = h; } }
+  const [a, b] = $('albumin').querySelectorAll('.aturn'); a.disabled = !alb.at; b.disabled = alb.at >= n - 1; const cur = sidesOf(P, alb.at).filter(x => x?.ym).map(x => nice(x.ym + '-15', { month: 'long', year: 'numeric' })); $('albumin').querySelector('.awhere').textContent = cur.length ? [...new Set(cur)].join(' and ') : '';
+}
+function albumLeaf(front, back) { // the page is cut into narrow strips, so the paper can bend
+  const w = alb.w, h = alb.h, N = alb.two ? 11 : 7, s = w / N, el = document.createElement('div'); el.className = 'leafy3'; el.style.cssText = `left:${alb.two ? w : 0}px;top:0;width:${w}px;height:${h}px;z-index:30`; const st = []; let host = el;
+  for (let k = 0; k < N; k++) {
+    const d = document.createElement('div'), sw = s + (k < N - 1 ? 1.2 : 0); d.className = 'st'; d.style.cssText = `left:${k ? s : 0}px;width:${sw}px;--s:${sw}px`;
+    const cut = (src, x, cls) => { const f = document.createElement('div'); f.className = 'fc ' + cls; const c = src.cloneNode(true); c.style.cssText = `position:absolute;left:${-x}px;top:0;width:${w}px;height:${h}px`; f.append(c); return f; }, a = document.createElement('i'), b = document.createElement('i'); b.className = 'bk';
+    d.append(cut(front, k * s, ''), a, cut(back, w - k * s - sw, 'bk'), b); host.append(d); host = d; st.push({ d, a, b });
+  }
+  el.setAttribute('aria-hidden', 'true'); return { el, st, t: 0 };
+}
+async function sideEl(p) { const x = document.createElement('div'); x.innerHTML = sideHtml(p); await hydrate(x); return x.firstElementChild; }
+async function albumGo(to) {
+  const P = albumPages(), n = spreads(P); to = clamp(to, 0, n - 1); if (alb.turn) { alb.turn.stop(); } if (alb.busy || to === alb.at) return; const from = alb.at, dir = to > from ? 1 : -1; alb.at = to; if (calm.matches || document.hidden) return albumShow();
+  alb.busy = true; const A = sidesOf(P, from), B = sidesOf(P, to), fresh = new Set(alb.fresh); alb.fresh.clear(); const [front, back] = alb.two ? dir > 0 ? [A[1], B[0]] : [B[1], A[0]] : dir > 0 ? [A[1], { kind: 'empty' }] : [B[1], { kind: 'empty' }], L = albumLeaf(await sideEl(front), await sideEl(back)); 
+  const bend = t => { bendLeaf(L, t, dir); L.el.style.opacity = alb.two ? '' : clamp((1 - t) * 5); }; bend(dir > 0 ? 0 : 1); const tome = $('albumin').querySelector('.tome2'); if (!tome) { alb.busy = false; return; }
+  await albumShow(alb.two ? dir > 0 ? [A[0], B[1]] : [B[0], A[1]] : [null, dir > 0 ? B[1] : A[1]]); tome.append(L.el); rustle(false); alb.busy = false;
+  await new Promise(done => { let raf; const t0 = performance.now(), end = () => { cancelAnimationFrame(raf); alb.turn = null; done(); }, go = now => { const x = clamp((now - t0) / 880), e = 1 - (1 - x) ** 2.2; bend(dir > 0 ? e : 1 - e); if (x < 1) raf = requestAnimationFrame(go); else end(); }; alb.turn = { stop: end }; raf = requestAnimationFrame(go); });
+  if (alb.at === to) { fresh.forEach(f => alb.fresh.add(f)); await albumShow(); alb.fresh.clear(); } L.el.remove();
+}
+async function openAlbum(el) {
+  const d = $('album'); if (d.open) return; const from = (el?.closest('.memo') || document).querySelector?.('.bookish')?.getBoundingClientRect(); albumSize(); albumFrame(); d.showModal(); const t = $('albumin').querySelector('.tome2'); t.style.visibility = 'hidden'; await albumShow();
+  if (calm.matches || document.hidden) { t.style.visibility = ''; return; } alb.busy = true; const w = alb.w, L = t.querySelector('.sd.l'), c = document.createElement('div'); c.className = 'lid'; c.style.cssText = `left:${alb.two ? w : 0}px;width:${w}px;height:${alb.h}px`; c.innerHTML = albumCover() + '<div class="lidin"></div>'; if (alb.two && L.firstElementChild) c.lastElementChild.append(L.firstElementChild.cloneNode(true)); t.append(c); t.classList.add('closed'); t.style.visibility = '';
+  const r = t.getBoundingClientRect(), mid = alb.two ? -w / 2 : 0, x = from ? from.x + from.width / 2 - (r.x + r.width / 2) + mid : 0, y = from ? from.y + from.height / 2 - (r.y + r.height / 2) : 120, k = from ? from.height / alb.h : .8;
+  await t.animate([{ transform: `translate(${x - (from && alb.two ? w / 2 * k + mid : 0)}px,${y}px) rotate(-5deg) scale(${k})` }, { transform: `translate(${mid}px,0)` }], { duration: 620, easing: 'cubic-bezier(.25,.8,.3,1)', fill: 'forwards' }).finished.catch(() => {});
+  rustle(false); const a = t.animate([{ transform: `translate(${mid}px,0)` }, { transform: 'none' }], { duration: 950, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }); if (!alb.two) c.animate([{ opacity: 1 }, { opacity: 1, offset: .4 }, { opacity: 0 }], { duration: 950, fill: 'forwards' });
+  await c.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], { duration: 950, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }).finished.catch(() => {}); t.classList.remove('closed'); c.remove(); t.getAnimations().forEach(q => q.cancel()); a.cancel(); alb.busy = false;
+}
+async function closeAlbum() {
+  const d = $('album'), t = $('albumin').querySelector('.tome2'); if (!d.open || alb.busy) return; if ($('albumin').querySelector('.pview')) return closePhoto(); alb.turn?.stop(); alb.fresh.clear(); document.body.append($('toast')); render();
+  if (t && !calm.matches) { alb.busy = true; const w = alb.w, c = document.createElement('div'); c.className = 'lid'; c.style.cssText = `left:${alb.two ? w : 0}px;width:${w}px;height:${alb.h}px;transform:rotateY(-180deg)`; c.innerHTML = albumCover() + '<div class="lidin"></div>'; const L = t.querySelector('.sd.l'); if (alb.two && L.firstElementChild) c.lastElementChild.append(L.firstElementChild.cloneNode(true)); t.append(c); t.classList.add('closed'); rustle(false);
+    t.animate([{ transform: 'none' }, { transform: `translate(${alb.two ? -w / 2 : 0}px,0)` }], { duration: 420, fill: 'forwards' }); await c.animate([{ transform: 'rotateY(-180deg)' }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }).finished.catch(() => {});
+    d.classList.add('bye'); await t.animate([{ transform: `translate(${alb.two ? -w / 2 : 0}px,0)`, opacity: 1 }, { transform: `translate(${alb.two ? -w / 2 : 0}px,70px) scale(.7)`, opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.catch(() => {}); alb.busy = false; }
+  d.classList.remove('bye'); d.close(); $('albumin').innerHTML = '';
+}
+$('album').addEventListener('cancel', e => { if (e.target !== $('album')) return; e.preventDefault(); closeAlbum(); });
+$('album').addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName) || $('albumin').querySelector('.pview')) return; const v = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (v) { e.preventDefault(); e.stopPropagation(); albumGo(alb.at + v); } });
+let albSwipe = null; $('album').addEventListener('touchstart', e => { albSwipe = e.touches.length === 1 && !e.target.closest('.pview') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('album').addEventListener('touchend', e => { if (!albSwipe) return; const x = e.changedTouches[0].clientX - albSwipe[0], y = e.changedTouches[0].clientY - albSwipe[1]; albSwipe = null; if (Math.abs(x) > 46 && Math.abs(x) > Math.abs(y) * 1.4) albumGo(alb.at + (x < 0 ? 1 : -1)); }, { passive: true });
+$('album').addEventListener('dragover', e => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); }); $('album').addEventListener('drop', e => { if (e.dataTransfer?.files.length) { e.preventDefault(); e.stopPropagation(); addPhotos([...e.dataTransfer.files]); } });
+addEventListener('resize', () => { if (!$('album').open || alb.busy || $('albumin').querySelector('.pview')) return; alb.turn?.stop(); const P = albumPages(), k = alb.two ? P[Math.max(0, 2 * alb.at - 1)] : P[alb.at], was = alb.two; albumSize(); if (was !== alb.two) { const i = Math.max(0, P.indexOf(k)); alb.at = alb.two ? Math.ceil(i / 2) : i; } albumFrame(); albumShow(); });
+const spreadWith = id => { const i = albumPages().findIndex(p => p.items?.some(x => x.id === id)); return i < 0 ? null : alb.two ? Math.ceil(i / 2) : i; };
+
+/* one photo, large, with its words and date */
+async function openPhoto(id) {
+  const p = mem.get(id); if (!p) return; const from = $('albumin').querySelector(`.pola[data-id="${CSS.escape(id)}"]`)?.getBoundingClientRect(), v = document.createElement('div'); v.className = 'pview'; v.dataset.id = id;
+  v.innerHTML = `<div class="large" style="--ar:${(p.w / p.h).toFixed(4)}">${pics.has(id) ? `<img data-ph="${esc(id)}" alt="${esc(p.text || 'Photo')}">` : '<em>This photo is not in this browser. A full backup brings it back.</em>'}<input data-c="ptext" data-id="${esc(id)}" maxlength="90" value="${esc(p.text)}" placeholder="Write a few words" aria-label="Words under the photo"><div class="under"><label>Date <input type="date" data-c="pdate" data-id="${esc(id)}" max="${today()}" value="${p.date}"></label><button data-a="closePhoto" class="main">Done</button><button class="plain" data-a="delPhoto" data-id="${esc(id)}">Delete</button></div></div>`;
+  await hydrate(v); $('albumin').append(v); const b = v.querySelector('.large'); if (from && !calm.matches) { const r = b.getBoundingClientRect(); b.animate([{ transform: `translate(${from.x + from.width / 2 - r.x - r.width / 2}px,${from.y + from.height / 2 - r.y - r.height / 2}px) rotate(${(hash(id) % 80 - 40) / 10}deg) scale(${from.width / r.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.1)' }); } v.querySelector('[data-a=closePhoto]').focus({ preventScroll: true });
+  v.addEventListener('click', e => { if (e.target === v) closePhoto(); });
+}
+function closePhoto() { const v = $('albumin').querySelector('.pview'); if (!v) return; const id = v.dataset.id; v.remove(); const s = spreadWith(id); albumShow().then(() => { if (s !== null && s !== alb.at) albumGo(s); }); render(); $('albumin').querySelector('.tclose')?.focus({ preventScroll: true }); }
+
+/* adding: every photo is made smaller first; the original file is never touched */
+async function takenOn(f) { // the date written inside the photo, or else the date of the file
+  let d = dayOf(f.lastModified || Date.now()); if (/jpe?g/i.test(f.type)) { const m = /((?:19|20)\d\d):(\d\d):(\d\d) \d\d:\d\d:\d\d/.exec(new TextDecoder('latin1').decode(await f.slice(0, 262144).arrayBuffer())); if (m) { const k = `${m[1]}-${m[2]}-${m[3]}`; if (key(parse(k)) === k) d = k; } } return d > today() ? today() : d;
+}
+async function smaller(f) {
+  const b = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, c.width, c.height); b.close();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .84)); if (!blob) throw Error('empty'); return { blob, w: c.width, h: c.height };
+}
+let addingPics = false;
+async function addPhotos(files) {
+  if (addingPics) return toast('One moment, the last photos are still being added.'); if (!db) return toast('This browser is blocking storage, so photos cannot be kept here.'); addingPics = true; const done = [], bad = [];
+  try {
+    for (const [i, f] of files.entries()) {
+      if (files.length > 1) toast(`Adding photo ${i + 1} of ${files.length}…`, 9000);
+      try { const date = await takenOn(f), { blob, w, h } = await smaller(f); if (!await hasRoom(blob.size)) { bad.push([f.name, 'there is not enough space']); break; } const t = Date.now() + i, x = { id: uid(), type: 'photo', date, text: '', w, h, size: blob.size, createdAt: t, updatedAt: t }; if (!await write((s, fs) => { s.put(x); fs.put({ id: PIC + x.id, blob }); }, true)) throw Error('refused'); mem.set(x.id, x); pics.add(x.id); done.push(x.id); }
+      catch { bad.push([f.name, /hei[cf]$/i.test(f.name) ? 'this browser cannot read HEIC photos, so save it as JPG first' : 'it could not be read as a photo']); }
+    }
+  } finally { addingPics = false; }
+  if (done.length) { lampsLater('photo'); alb.fresh = new Set(done); if (!$('album').open) { const s = document.querySelector('.memo'); albumSize(); alb.at = spreadWith(done.at(-1)); alb.fresh.clear(); await openAlbum(s); alb.fresh = new Set(done); $('albumin').querySelectorAll('.sd').forEach(e => e.dataset.h = ''); await albumShow(); alb.fresh.clear(); } else { const s = spreadWith(done.at(-1)); $('albumin').querySelectorAll('.sd').forEach(e => e.dataset.h = ''); if (s !== alb.at) await albumGo(s); else { await albumShow(); alb.fresh.clear(); } } render(); }
+  toast([done.length ? `${plural(done.length, 'photo')} added.${done.length === 1 ? ' Click it to write a few words.' : ''}` : '', ...bad.slice(0, 2).map(([n, w]) => `${first(n, 40)} was not added: ${w}.`), bad.length > 2 ? `${bad.length - 2} more could not be added.` : ''].filter(Boolean).join(' '), bad.length ? 12000 : 5500);
+}
+Object.assign(ACT, {
+  openAlbum(d, el) { openAlbum(el); }, closeAlbum, closePhoto, addPhotos() { $('photoin').click(); }, albumTurn({ v }) { albumGo(alb.at + +v); }, photo({ id }) { if (!alb.busy && !alb.turn) openPhoto(id); },
+  async delPhoto({ id }) { const blob = await getFile(PIC + id).catch(() => null), x = mem.get(id); if (!x) return; undoable('Photo deleted.', () => { mem.delete(id); dropLinks(id); pics.delete(id); write((s, f) => { s.delete(id); f.delete(PIC + id); }, true); }, blob && { id: PIC + id, blob }); closePhoto(); }
+});
+CHANGE.photos = e => { const f = [...e.files]; e.value = ''; if (f.length) addPhotos(f); };
+CHANGE.pdate = e => { const x = mem.get(e.dataset.id); if (x && isDate(e.value) && e.value <= today()) put({ ...x, date: e.value }); else if (x) e.value = x.date; };
+TYPE.ptext = (e, id) => { const x = mem.get(id); if (x) put({ ...x, text: e.value.trim() }); };
+THINGS.photo = { many: 'Photos', label: () => 'Photo', name: x => x.text || 'Photo from ' + nice(x.date, FULL), body: x => x.text, more: x => nice(x.date, FULL), go: () => { page = 'journal'; }, then: x => { albumSize(); alb.at = spreadWith(x.id); openAlbum(); }, icon: '<path d="M4 5h16v15H4ZM4 15l5-5 4 4 3-3 4 4M15 9h.01"/>' };
+const journalRoom = VIEW.journal; VIEW.journal = () => { const h = journalRoom(), i = h.indexOf('</section>') + 10; return h.slice(0, i) + journalAlbum() + h.slice(i); };
+
 /* ---------- undo: the last thing deleted can be brought back ---------- */
 let lastUndo = null;
 function undoable(text, act, pdf = null) {
@@ -2962,7 +3300,7 @@ function undoable(text, act, pdf = null) {
 async function undo() {
   const u = lastUndo; lastUndo = null; if (!u) return;
   const ok = await write((s, f) => { u.gone.forEach(x => s.put(x)); if (u.pdf) f.put(u.pdf); }, !!u.pdf); if (!ok) return toast('That could not be brought back.');
-  u.gone.forEach(x => mem.set(x.id, x)); if (u.pdf) pdfs.add(u.pdf.id); lampsLater(); render(); if (reader.id) redraw(); toast('It is back.');
+  u.gone.forEach(x => mem.set(x.id, x)); if (u.pdf) u.pdf.id.startsWith(PIC) ? pics.add(u.pdf.id.slice(PIC.length)) : pdfs.add(u.pdf.id); lampsLater(); render(); if (reader.id) redraw(); if ($('album').open) albumShow(); toast('It is back.');
 }
 
 /* ---------- repeating tasks and tasks without a date ---------- */
@@ -3022,6 +3360,8 @@ async function autoBackup(byHand) {
         let name = [...there.keys()].find(n => n.endsWith(`(${id}).pdf`)); if (!name || (await there.get(name).getFile()).size !== blob.size) { name ||= `${(b.title || 'book').replace(/[^\p{L}\p{N} _-]+/gu, '').slice(0, 60).trim() || 'book'} (${id}).pdf`; await writeFile(shelf, name, blob); }
         files.push({ id, name: 'pdfs/' + name });
       }
+      if (pics.size) { const box = await home.getDirectoryHandle('photos', { create: true }), have = await list(box); // each photo is copied once
+        for (const id of pics) { const x = mem.get(id); if (x?.type !== 'photo') continue; let name = [...have.keys()].find(n => n.endsWith(`(${id}).jpg`)); if (!name) { const blob = await getFile(PIC + id); if (!blob) continue; name = photoFile(x).slice(7); await writeFile(box, name, blob); } files.push({ id, name: 'photos/' + name }); } }
       const at = Date.now(), json = new Blob([JSON.stringify({ app: 'life-os', version: 2, exportedAt: new Date(at).toISOString(), items: [...mem.values()].filter(x => x.type !== 'timer' && x.type !== 'weather'), files })]);
       const name = `life-os-${today()}.json`; await writeFile(home, name, json); JSON.parse(await (await (await home.getFileHandle(name)).getFile()).text());
       const old = [...(await list(home)).keys()].filter(n => BACKFILE.test(n)).sort().reverse(), months = new Set(); // keep two weeks of days, then one for each month
@@ -3037,7 +3377,7 @@ async function restoreFolder() {
   try {
     let home = await window.showDirectoryPicker({ id: 'life-os', mode: 'read' }); const inner = (await list(home)).get('Life OS backups'); if (inner) home = inner;
     const all1 = await list(home), names = [...all1.keys()].filter(n => BACKFILE.test(n)).sort(); if (!names.length) return toast('No Life OS backup was found in that folder.', 9000);
-    const shelf = all1.get('pdfs'), open = new Map(); if (shelf) for (const [n, h] of await list(shelf)) open.set('pdfs/' + n, () => h.getFile());
+    const shelf = all1.get('pdfs'), open = new Map(); if (shelf) for (const [n, h] of await list(shelf)) open.set('pdfs/' + n, () => h.getFile()); const box = all1.get('photos'); if (box) for (const [n, h] of await list(box)) open.set('photos/' + n, () => h.getFile());
     await importAll(await all1.get(names.at(-1)).getFile(), open);
   } catch (e) { if (e?.name !== 'AbortError') toast('That folder could not be read.', 9000); }
 }
@@ -3106,7 +3446,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.hd) { if (e.tar
   } catch (e) { db = null; if (e?.name === 'VersionError') toast('This is an old copy of Life OS. Your data is safe: open the newest file instead.', 60000); }
   if (db && mem.has('settings') && !settings().living) put({ ...settings(), scene: 'auto', living: true }); // the window now follows the real sky, once, after this update
   if (!location.hash.startsWith('#read=')) fromAddress();
-  quotesReady = true; writing(); render(); route(); document.fonts?.ready.then(placeQuote); { const o = new ResizeObserver(placeQuote); o.observe($('scene')); o.observe($('greet').parentNode); } lampsLater(); fetchWeather();
+  quotesReady = true; writing(); bringPaper(); render(); route(); document.fonts?.ready.then(placeQuote); { const o = new ResizeObserver(placeQuote); o.observe($('scene')); o.observe($('greet').parentNode); } lampsLater(); fetchWeather();
   new ResizeObserver(paint).observe($('paint'));
   requestAnimationFrame(animate);
   if (canFolder()) loadFolder().then(() => { setTimeout(minutely, 4000); setInterval(minutely, 60000); }).catch(() => {});
