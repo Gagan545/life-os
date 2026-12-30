@@ -819,6 +819,40 @@ dialog.wood.bye{opacity:0;transition:opacity .45s .12s}
 .large .under{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.large .under label{flex:1 1 200px}.large input[type=date]{background:#f6eedc;color:#4a3423;border-color:#cdb68d;color-scheme:light}.large .plain{color:#7c3a2c}
 @media(max-width:720px){.news{transform:none}.news header{grid-template-columns:minmax(0,1fr)}.news .ear{text-align:center}.news .ear br{display:none}.news .ear.r{justify-content:center}.news h1{order:-1}.news .upper{grid-template-columns:minmax(0,1fr)}.news .pic{height:210px}.deliver{gap:.9rem;padding:.8rem 1rem}.deliver strong{font-size:1.1rem}
   .memobox{gap:1.3rem}.bookish{width:118px;height:152px}.oldp{width:150px}.astage{gap:0}.aturn{position:absolute;bottom:.2rem;z-index:6}.aturn[data-v="-1"]{left:.4rem}.aturn[data-v="1"]{right:.4rem}}
+/* the focus train */
+.rail .sheet .dial{width:min(170px,42%)}.rail .sheet .time{font-size:2.5rem}.rail .sheet{padding:1.3rem 1.6rem;bottom:max(3vh,12px);max-height:94vh}.rail .sheet .soundbox{margin-top:.5rem}
+#rail{position:fixed;inset:0;width:100vw;height:100vh;display:none;pointer-events:none}
+.rail #rail{display:block;animation:railin 1.1s both}@keyframes railin{from{opacity:0}}
+.rail :is(#land,#fx,.melt,#nook,#cat){display:none!important}
+.rail .sheet{transition:opacity .55s,visibility .55s,translate .7s cubic-bezier(.4,0,.6,1)}
+@media(min-width:861px){.rail .sheet{left:max(250px,21%)}}
+.riding .sheet{opacity:0;visibility:hidden;translate:-60px 0}
+#ride{position:fixed;inset:0;z-index:5;pointer-events:none;color:#fff8e6}#ride[hidden]{display:none}#ride:focus{outline:0}.linebox :is(th,td):last-child{text-align:left}
+.riding:not(.awake,.waiting) #ride,.riding:not(.awake,.waiting){cursor:none}
+.board{position:absolute;left:50%;top:max(2.6vh,14px);transform:translateX(-50%);min-width:11.5rem;text-align:center;background:#33251f;border:3px solid #a9743f;border-radius:14px;padding:.35rem 1.5rem .5rem;box-shadow:0 10px 26px rgba(10,6,16,.35);animation:boardin .9s .25s both cubic-bezier(.3,1.4,.5,1);transform-origin:top}
+@keyframes boardin{from{opacity:0;transform:translate(-50%,-120%)}}
+.board b{display:block;font:600 clamp(2.5rem,6.4vh,4rem)/1.12 "Shippori Mincho",serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.board small{display:block;font-size:.95rem;line-height:1.4;max-width:21rem;overflow-wrap:anywhere;color:#ffdf9d;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s,margin .5s}
+.riding:is(.awake,.waiting) .board small{max-height:6rem;opacity:1;margin-bottom:.3rem}
+.board.gone{opacity:0;animation:none;transition:opacity .4s}.riding:is(.awake,.waiting) .board.gone{opacity:1}
+.rbtns{position:absolute;left:50%;bottom:2.6vh;transform:translate(-50%,24px);display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;width:max-content;max-width:94vw;padding:.6rem;border-radius:16px;background:rgba(38,27,30,.92);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s}
+.riding:is(.awake,.waiting) .rbtns{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.rbtns button{background:transparent;color:#fff8e6;border-color:#8d6e58;min-height:44px}.rbtns button:hover{background:#5a4038}.rbtns .main{background:#f0cb74;color:#33251f;border-color:#f0cb74}.rbtns .main:hover{background:#ffdf95}.rbtns button:focus-visible,.ticketwrap button:focus-visible{outline-color:#ffd98a}
+.ticketwrap{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;pointer-events:auto;padding:1rem;text-align:center;background:rgba(20,14,30,.34);animation:railin .8s 1.1s both}
+.ticket{position:relative;display:flex;width:min(560px,92vw);color:#3b2a24;text-align:left;filter:drop-shadow(0 18px 26px rgba(10,5,20,.45));animation:tick 1.1s 1.2s both cubic-bezier(.25,1.3,.45,1);outline:0}
+@keyframes tick{from{transform:translateY(70vh) rotate(9deg)}}
+.tmain,.tstub{background:#fbf0d3;padding:1.3rem 1.5rem}.tmain{flex:1;min-width:0;border-radius:14px 0 0 14px;-webkit-mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tstub{width:9.3rem;flex:none;text-align:center;border-left:3px dashed #c8a978;border-radius:0 14px 14px 0;-webkit-mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket p{margin:0}.tline{color:#8a4a34}.tfrom{font:600 1.55rem/1.3 "Shippori Mincho",serif;margin:.25rem 0 .5rem!important}.tfrom i{display:inline-block;width:2.1rem;height:.62rem;margin:0 .55rem;border-bottom:3px solid #b9483e;position:relative;top:-.3rem}.tfrom i:after{content:"";position:absolute;right:0;bottom:-7px;border:5px solid transparent;border-left:9px solid #b9483e;border-right:0}.tfor{overflow-wrap:anywhere;font-family:"Klee One",cursive;font-size:1.1rem}
+.tstub b{display:block;font:600 2.7rem/1.1 "Shippori Mincho",serif}.tstub small{display:block;margin-top:.45rem;font-size:.9rem}
+.tstamp{position:absolute;right:10.4rem;top:.9rem;border:3px solid #b5382e;color:#b5382e;border-radius:8px;padding:.05rem .7rem;font:600 1.15rem "Shippori Mincho",serif;transform:rotate(-11deg);animation:stampt .45s 2.5s both cubic-bezier(.5,0,.8,.6)}@keyframes stampt{from{opacity:0;transform:rotate(-24deg) scale(2.6)}}
+.tsay{margin:.4rem 0 0;font-size:1.1rem;background:#33251f;color:#fff8e6;padding:.4rem 1rem;border-radius:10px}.ticketwrap .btns{justify-content:center}.ticketwrap button{background:#33251f;color:#fff8e6;border-color:#8d6e58}.ticketwrap .main{background:#f0cb74;color:#33251f;border-color:#f0cb74}
+.riding.awake #toast,.riding.waiting #toast{bottom:8rem}
+#line{border:0;padding:0;border-radius:18px;width:min(1080px,94vw);max-height:92vh;overflow:auto;background:var(--sheet);color:var(--ink)}#line[open]{animation:railin .4s}#line::backdrop{background:rgba(16,10,26,.6)}
+.linebox{padding:1.2rem 1.4rem 1.4rem}.linebox .bar{align-items:center}.linebox svg{display:block;width:100%;height:auto;border-radius:12px;margin:.6rem 0 1rem;color:#2f2620}.linebox svg text{fill:#2f2620;paint-order:stroke;stroke:rgba(255,252,240,.85);stroke-width:4px;stroke-linejoin:round}
+.trav{stroke-dasharray:1;animation:trav 1.8s .2s both ease-in-out}@keyframes trav{from{stroke-dashoffset:1}}.stn.on circle{transform-box:fill-box;transform-origin:center;animation:stn .5s calc(.25s + var(--i)*.13s) both}@keyframes stn{from{transform:scale(.4)}}.minit>g{animation:minib 1.1s infinite alternate ease-in-out}@keyframes minib{to{transform:translateY(-2px)}}
+.fromR,.fromL{animation:railin .5s both}
+@media(max-width:560px){.rbtns button{padding:.4rem .7rem;font-size:.92rem}.tmain{padding:1rem}.tstub{width:6.6rem;padding:1rem .5rem}.tfrom{font-size:1.2rem}.tstamp{right:7.4rem}.linebox svg{min-width:640px}.linebox{overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -854,6 +888,7 @@ dialog.wood.bye{opacity:0;transition:opacity .45s .12s}
   <button id="cat" data-a="cat" aria-label="Stroke the cat"><svg viewBox="0 0 92 104" aria-hidden="true"><path class="tl" d="M62 94q24 2 21-20-2-11-9-9 5 15-14 17Z" fill="#d07c36"/><g class="bd"><path d="M22 100Q14 60 34 48h22q22 13 15 52Z" fill="#e2954c"/><path d="M33 58q12 6 25 0M29 70q17 7 34 0M28 83q18 7 38 0" stroke="#b96a2c" stroke-width="4" fill="none" stroke-linecap="round"/></g><path class="er" d="M23 28 22 9l15 9Z" fill="#d07c36"/><path d="M68 28 69 9 54 18Z" fill="#d07c36"/><ellipse cx="45.500" cy="33" rx="24" ry="20" fill="#e99e55"/><path d="M45 14v11M37 16l2 9M54 16l-2 9" stroke="#b96a2c" stroke-width="3.500" stroke-linecap="round"/><path d="M22 36l-10-2M22 40l-10 2M69 36l10-2M69 40l10 2" stroke="#a5622c" stroke-width="1.200" opacity=".7"/><g fill="#e8697f"><path class="ht" style="--i:0" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/><path class="ht" style="--i:1" transform="translate(22 6) scale(.7)" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/><path class="ht" style="--i:2" transform="translate(-2 8) scale(.6)" d="M44 6q-6-8-10-2 0 6 10 11 10-5 10-11-4-6-10 2Z"/></g></svg></button>
   <button class="view" data-a="nextScene">Change view</button>
 </div>
+<canvas id="rail" aria-hidden="true"></canvas>
 <div class="sheet"><nav id="nav" aria-label="Rooms"></nav><main id="main"></main></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="warm"><stop stop-color="#ffe08a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient></svg><div id="reader"></div><div id="pop"></div><dialog id="card" aria-label="Book"></dialog><dialog id="links" aria-label="Links"></dialog><dialog id="find" class="finder" aria-label="Search"></dialog><dialog id="ask"></dialog>
 <div id="tip" role="tooltip"></div>
@@ -1029,8 +1064,8 @@ const VIEW = {
       <label class="field">Minutes<input type="number" data-c="flen" min="1" max="180" value="${timer.len}"></label>`}
       <div class="btns"><button class="main" data-a="run" data-k="run">${timer.end ? 'Pause' : busy ? 'Resume' : 'Start'}</button>
       ${busy ? '<button data-a="finish">Finish early</button>' : ''}<button data-a="sound" data-k="sound" aria-pressed="${!!noise}">${noise ? 'Stop sound' : 'Play sound'}</button>
-      <button class="plain" data-a="go" data-v="today">Leave room</button></div>
-      <div class="soundbox"><label class="field">Sound<select data-c="soundkind" data-k="soundkind">${Object.entries(SOUNDS).map(([v, l]) => `<option value="${v}" ${soundKind() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="field">Volume<input type="range" min="0" max="1" step="0.05" data-c="volume" data-k="volume" value="${loud()}"></label></div>`;
+      <button data-a="lineMap" data-k="linemap">My map</button><button class="plain" data-a="go" data-v="today">Leave room</button></div>
+      <div class="soundbox"><label class="field">While you focus<select data-c="ride" data-k="ride">${[['out', 'Watch the train'], ['in', 'Sit by the window'], ['off', 'Plain timer']].map(([v, l]) => `<option value="${v}" ${rideView() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div><div class="soundbox"><label class="field">Sound<select data-c="soundkind" data-k="soundkind">${Object.entries(SOUNDS).map(([v, l]) => `<option value="${v}" ${soundKind() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="field">Volume<input type="range" min="0" max="1" step="0.05" data-c="volume" data-k="volume" value="${loud()}"></label></div>`;
   },
   settings() {
     const s = settings();
@@ -1072,7 +1107,7 @@ function render() {
   hello(); showRoom(); remember();
   const again = k && document.querySelector(`[data-k="${CSS.escape(k)}"]`);
   if (again) { again.focus({ preventScroll: true }); if (caret) again.setSelectionRange(...caret); }
-  applyScene();
+  applyScene(); railSync();
 }
 
 /* ---------- focus timer ---------- */
@@ -1086,8 +1121,9 @@ let noise = null;
 const clock = () => { const s = Math.ceil(timer.left); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const prog = () => 1 - timer.left / (timer.len * 60);
 function endSession() {
-  const minutes = Math.round((timer.len * 60 - timer.left) / 60);
-  if (minutes > 0) put({ id: 'focus:' + timer.sid, type: 'focus', date: key(new Date(Math.min(Date.now(), timer.end || Infinity))), minutes, taskId: timer.taskId });
+  const early = timer.left > .5, taskId = timer.taskId, minutes = Math.round((timer.len * 60 - timer.left) / 60);
+  if (minutes > 0) put({ id: 'focus:' + timer.sid, type: 'focus', date: key(new Date(Math.min(Date.now(), timer.end || Infinity))), minutes, taskId: timer.taskId, ...(early ? { halt: true } : {}) });
+  rideEnded(minutes, early, taskId);
   toast(minutes > 0 ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} of focus saved.` : 'Session ended. Under a minute, so nothing was saved.');
   timer.end = null; timer.left = timer.len * 60; timer.sid = null; document.title = 'Life OS'; saveTimer();
   if (page === 'focus') render(); else if ($('mins')) $('mins').textContent = focusLine();
@@ -1247,7 +1283,7 @@ document.addEventListener('submit', e => {
   f.reset();
   render(); document.querySelector(`[data-k="${k}"]`)?.focus();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && page === 'focus' && !reader.id) ACT.go({ v: 'today' }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && page === 'focus' && !reader.id && !document.querySelector('dialog[open]')) ACT.go({ v: 'today' }); });
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- library: books, shelves and the yearly reading record ---------- */
@@ -1571,7 +1607,7 @@ async function openReader(id) {
   const m = mem.get(reader.want); reader.want = null; // opened from the vault or a search: show that spot, but keep my place
   if (m?.bookId === id) { reader.visit = !!at; reader.p = m.page - 1; reader.f = Math.max(0, (m.rects?.[0]?.[1] || 0) - .12); }
   const box = $('reader');
-  box.className = 'on ' + (settings().paper || 'white'); box.dataset.mode = mode;
+  box.className = 'on ' + (PAPER.includes(settings().paper) ? settings().paper : 'white'); box.dataset.mode = mode;
   box.innerHTML = `<div class="rbar"><button data-a="closeReader" aria-label="Back to my home" title="Close the book">${ico('<path d="M15 5l-7 7 7 7"/>')}</button><strong>${esc(b.title)}</strong>
     <button data-a="turn" data-v="-1" aria-label="Previous page">${ico('<path d="M6 15l6-6 6 6"/>')}</button><input id="rpage" data-c="rpage" inputmode="numeric" aria-label="Page" value="${reader.p + 1}"><span class="soft">/ ${b.pages}</span><button data-a="turn" data-v="1" aria-label="Next page">${ico('<path d="M6 9l6 6 6-6"/>')}</button>
     <button data-a="zoom" data-v="-1" aria-label="Smaller">${ico('<path d="M5 12h14"/>')}</button><button data-a="zoom" data-v="0" id="rzoom" title="Fit to width">100%</button><button data-a="zoom" data-v="1" aria-label="Larger">${ico('<path d="M5 12h14M12 5v14"/>')}</button>
@@ -1791,7 +1827,7 @@ Object.assign(ACT, {
   zoom({ v }) { const z = +v ? reader.zoom * (+v > 0 ? 1.2 : 1 / 1.2) : 1; measure(); reader.zoom = Math.min(4, Math.max(.4, z)); layout(); savePlace(); },
   bookmark() { const m = marksOf(reader.id).find(m => m.type === 'bookmark' && (m.page === reader.now || isBook() && spreadOf(reader.p).includes(m.page - 1))); if (m) drop(m.id); else put({ id: uid(), type: 'bookmark', bookId: reader.id, page: reader.now, f: reader.p + 1 === reader.now ? reader.f : 0 }); redraw(); },
   async pageNote() { const n = reader.now, id = reader.id, text = await askText(`Note for page ${n}`); if (text) { put({ id: uid(), type: 'booknote', bookId: id, page: n, text }); redraw(); } },
-  paper() { const p = PAPER[(PAPER.indexOf(settings().paper || 'white') + 1) % 3]; put({ ...settings(), paper: p }); $('reader').className = 'on ' + p; toast(`${p[0].toUpperCase() + p.slice(1)} paper`); },
+  paper() { const p = PAPER[(Math.max(0, PAPER.indexOf(settings().paper)) + 1) % 3]; put({ ...settings(), news: wantPaper(), paper: p }); $('reader').className = 'on ' + p; toast(`${p[0].toUpperCase() + p.slice(1)} paper`); },
   side() { const s = $('rside'); s.hidden = !s.hidden; $('rlist').setAttribute('aria-pressed', !s.hidden); showMarks(); },
   jump({ id }) { const m = mem.get(id); if (!m) return; goTo(m.page, m.f ?? Math.max(0, (m.rects?.[0]?.[1] || 0) - .12)); if (innerWidth <= 860) ACT.side(); },
   async editMark({ id }) { const m = mem.get(id), k = m.type === 'booknote' ? 'text' : 'note', v = await askText(`Note on page ${m.page}`, m[k]); if (v === null) return; if (!v && k === 'text') return toast('The note was left as it was. Use Delete to remove it.'); put({ ...mem.get(id), [k]: v }); redraw(); },
@@ -2672,6 +2708,7 @@ function animate(now) {
   const d = new Date(), party = night && (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 20 || d.getMonth() === 0 && d.getDate() === 1 && d.getHours() < 2); // New Year's night
   if (party && Math.random() < .012 * dt && rockets.length < 4) rockets.push({ x: W * (.15 + Math.random() * .7), y: H * (.12 + Math.random() * .25), t: now, c: ['255,214,120', '255,150,150', '150,210,255', '190,255,180', '225,170,255'][Math.floor(Math.random() * 5)] }); rockets = rockets.filter(r => now - r.t < 2300);
   for (const r of rockets) { const a = (now - r.t) / 2300, z = (1 - (1 - a) ** 3) * 13 * u; k.fillStyle = `rgba(${r.c},${(1 - a) * .9})`; for (let i = 0; i < 34; i++) { const q = i * 2.4, m = z * (.55 + (i % 5) * .11); k.beginPath(); k.arc(r.x + Math.cos(q) * m, r.y + Math.sin(q) * m + a * a * 5 * u, 1.5 * (1 - a * .5), 0, 7); k.fill(); } }
+  if (rail.on) return; // the train has its own rain and leaves
   const [sx, sy, z] = chimney; for (let i = 0; i < 9; i++) { const a = (now / 8000 + i / 9) % 1; c.fillStyle = `rgba(${night ? '185,190,225' : '255,252,246'},${.3 * Math.sin(a * 3.14)})`; c.beginPath(); c.arc(sx + Math.sin(a * 5 + i) * z * .18 + a * a * z * 1.7 * wind, sy - a * z * 2.7, z * (.09 + a * .34), 0, 7); c.fill(); }
   { const [hx, hy, s] = houseAt, a = (.5 + .5 * Math.sin(now / 1600)) * (night ? .2 : .07); const g = c.createRadialGradient(hx, hy - s * .5, 0, hx, hy - s * .5, s * 2.4); g.addColorStop(0, `rgba(255,205,115,${a})`); g.addColorStop(1, 'rgba(255,205,115,0)'); c.fillStyle = g; c.fillRect(hx - s * 2.4, hy - s * 3, s * 4.8, s * 4.8); }
   if (river) { c.lineWidth = 1.3; for (let i = 0; i < 26; i++) { const t = (i / 26 + now / 26000) % 1, r = river(t), q = Math.sin(now / 700 + i * 1.9), x = r.x + Math.sin(i * 7.3) * r.w * .7, w = r.w * .22 * (1 + q * .3); c.strokeStyle = `rgba(255,255,255,${.16 + .3 * Math.max(0, q)})`; c.beginPath(); c.moveTo(x - w, r.y); c.quadraticCurveTo(x, r.y - 1.5, x + w, r.y); c.stroke(); } }
@@ -2739,11 +2776,12 @@ function strip(k) {
 }
 
 /* ---------- calm sounds, made by the browser itself ---------- */
-const SOUNDS = { rain: 'Soft rain', stream: 'Small stream', wind: 'Wind in the trees', night: 'Summer night', fire: 'Fireplace' };
+const SOUNDS = { train: 'On the train', rain: 'Soft rain', stream: 'Small stream', wind: 'Wind in the trees', night: 'Summer night', fire: 'Fireplace' };
 function makeSound(kind, rate, secs = 16) { // returns two channels that loop without a seam
   const n = Math.floor(rate * secs), over = Math.floor(rate * 1.5), N = n + over, chan = side => {
     let s = hash(kind + side); const R = () => (s = Math.imul(s, 1664525) + 1013904223 >>> 0) / 4294967296 * 2 - 1, a = new Float32Array(N); let l1 = 0, l2 = 0, l3 = 0, b = 0; const lp = f => 1 - Math.exp(-2 * Math.PI * f / rate), slow = (t, f, p) => .5 + .5 * Math.sin(2 * Math.PI * f * t + p);
-    if (kind === 'rain') { const k = lp(1900), q = lp(320); for (let i = 0; i < N; i++) { const w = R(); l1 += k * (w - l1); l2 += q * (l1 - l2); a[i] = (l1 - l2) * .55; } for (let d = 0; d < secs * 22; d++) { const at = Math.floor((R() * .5 + .5) * (N - 3000)), f = 900 + (R() + 1) * 1500, g = .05 + (R() + 1) * .06; for (let i = 0; i < 1400; i++) a[at + i] += Math.sin(i / rate * 2 * Math.PI * f * (1 + i / 9000)) * Math.exp(-i / 190) * g; } }
+    if (kind === 'train') { const k = lp(150), q = lp(620); for (let i = 0; i < N; i++) { const t = i / rate, w = R(); l1 += k * (w - l1); l2 += k * (l1 - l2); l3 += q * (w - l3); a[i] = l2 * (2.6 + .7 * slow(t, .25, side)) + l3 * .13; } for (let d = 0; d < secs + 1; d += 1.6) for (const [t, g] of [[0, 1], [.17, .8], [.62, .55], [.79, .45]]) { const at = Math.floor((d + t) * rate); for (let i = 0; i < 5200 && at + i < N; i++) a[at + i] += (Math.sin(i / rate * 2 * Math.PI * (92 - i / 160)) * Math.exp(-i / 1300) * .15 + R() * Math.exp(-i / 170) * .05) * g; } }
+    else if (kind === 'rain') { const k = lp(1900), q = lp(320); for (let i = 0; i < N; i++) { const w = R(); l1 += k * (w - l1); l2 += q * (l1 - l2); a[i] = (l1 - l2) * .55; } for (let d = 0; d < secs * 22; d++) { const at = Math.floor((R() * .5 + .5) * (N - 3000)), f = 900 + (R() + 1) * 1500, g = .05 + (R() + 1) * .06; for (let i = 0; i < 1400; i++) a[at + i] += Math.sin(i / rate * 2 * Math.PI * f * (1 + i / 9000)) * Math.exp(-i / 190) * g; } }
     else if (kind === 'stream') { const k = lp(1300), q = lp(420); for (let i = 0; i < N; i++) { const t = i / rate; l1 += k * (R() - l1); l2 += q * (l1 - l2); a[i] = (l1 - l2) * (.45 + .25 * slow(t, .31, side) + .2 * slow(t, .83, side * 2)); } for (let d = 0; d < secs * 9; d++) { const at = Math.floor((R() * .5 + .5) * (N - 6000)), f = 380 + (R() + 1) * 420, g = .035 + (R() + 1) * .035; for (let i = 0; i < 4200; i++) a[at + i] += Math.sin(i / rate * 2 * Math.PI * f * (1 + i / 14000)) * Math.sin(i / 4200 * Math.PI) ** 2 * g; } }
     else if (kind === 'wind') for (let i = 0; i < N; i++) { const t = i / rate, g = slow(t, .073, side) * .6 + slow(t, .19, 2 + side) * .4, k = 1 - Math.exp(-2 * Math.PI * (160 + g * 620) / rate); l1 += k * (R() - l1); l2 += k * (l1 - l2); a[i] = l2 * (1.1 + g * 2.6); }
     else if (kind === 'night') { const k = lp(420); for (let i = 0; i < N; i++) { const t = i / rate; l1 += k * (R() - l1); a[i] = l1 * .22; for (const [f, r, p, g] of [[4180, 1.55, 0, .055], [3920, 1.18, 2.2 + side, .038], [4460, .83, 4, .022]]) { const c = (t * r + p) % 1; if (c < .34) a[i] += Math.sin(2 * Math.PI * f * t) * Math.sin(c / .34 * Math.PI) * Math.max(0, Math.sin(2 * Math.PI * 27 * t)) * g; } } }
@@ -3054,8 +3092,8 @@ const updateNote = () => newer ? '<div class="note">A new version of Life OS is 
 ACT.updateNow = () => location.reload();
 /* ---------- the Sunday newspaper: written by the app from the week before, Sunday to Saturday ---------- */
 /* It waits on Today until it is opened, then it lies in the stack in Journey. Until then it is printed again on opening, so late ticks count. */
-document.body.insertAdjacentHTML('beforeend', '<dialog id="paper" class="wood" aria-label="Sunday newspaper"></dialog><dialog id="album" class="wood" aria-label="Memory album"><div id="albumin"></div></dialog>');
-const sundayOf = d => add(d, -parse(d).getDay()), wantPaper = () => settings().paper !== false, papers = () => all('paper').sort((a, b) => a.date.localeCompare(b.date));
+document.body.insertAdjacentHTML('beforeend', '<div id="ride" tabindex="-1" role="region" aria-label="Focus ride" hidden></div><dialog id="line" aria-label="Map of your rides"></dialog><dialog id="paper" class="wood" aria-label="Sunday newspaper"></dialog><dialog id="album" class="wood" aria-label="Memory album"><div id="albumin"></div></dialog>');
+const sundayOf = d => add(d, -parse(d).getDay()), wantPaper = () => (settings().news ?? settings().paper) !== false, papers = () => all('paper').sort((a, b) => a.date.localeCompare(b.date));
 const dayName = d => nice(d, { weekday: 'long' }), listed = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1), spell = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] || n.toLocaleString(), capital = s => s[0].toUpperCase() + s.slice(1);
 function weekOf(from, to) { // everything the paper needs, copied, so an old paper never changes
   const days = [...Array(7)].map((_, i) => add(from, i)), inside = d => d >= from && d <= to, n = Object.fromEntries(days.map(d => [d, 0])), bump = d => { if (d in n && d <= to) n[d]++; }, T = today();
@@ -3163,7 +3201,7 @@ Object.assign(ACT, {
   earlyPaper(d, el) { const w = weekOf(sundayOf(today()), today()); if (!w.total) return toast('Nothing is written down this week yet. Tick a habit or read a page, then look again.', 7000); showPaper({ ...w, date: today(), no: 0 }, true, el?.getBoundingClientRect()); },
   closePaper: putAway, morePapers() { pileCap += 20; render(); }
 });
-Object.assign(CHANGE, { paperon(e) { put({ ...settings(), paper: e.checked }); if (e.checked) bringPaper(); render(); }, paperline(e) { put({ ...settings(), paperLine: e.checked }); } });
+Object.assign(CHANGE, { paperon(e) { const { paper, ...s } = settings(); put({ ...s, ...(typeof paper === 'string' ? { paper } : {}), news: e.checked }); if (e.checked) bringPaper(); render(); }, paperline(e) { put({ ...settings(), paperLine: e.checked }); } });
 
 /* ---------- the memory album: photos on pages that bend and turn like a book ---------- */
 /* item: photo { date, text, w, h }. The picture itself lies in the files store under "@photo:" + id, never in memory all at once. */
@@ -3291,6 +3329,341 @@ TYPE.ptext = (e, id) => { const x = mem.get(id); if (x) put({ ...x, text: e.valu
 THINGS.photo = { many: 'Photos', label: () => 'Photo', name: x => x.text || 'Photo from ' + nice(x.date, FULL), body: x => x.text, more: x => nice(x.date, FULL), go: () => { page = 'journal'; }, then: x => { albumSize(); alb.at = spreadWith(x.id); openAlbum(); }, icon: '<path d="M4 5h16v15H4ZM4 15l5-5 4 4 3-3 4 4M15 9h.01"/>' };
 const journalRoom = VIEW.journal; VIEW.journal = () => { const h = journalRoom(), i = h.indexOf('</section>') + 10; return h.slice(0, i) + journalAlbum() + h.slice(i); };
 
+/* ---------- the focus train: painted scenery that rolls by while the timer runs ---------- */
+/* Everything is painted in a world 820 units high. rail.d is how far the train has gone, in units. */
+const RV = 820, TRACK = 652, CELL = 512, SPEED = 250, KIND = { // what stands far away (mid) and near the line: [thing, how many, smallest, largest]
+  town: { mid: [['house', 5, 24, 36], ['tree', 8, 20, 36]], near: [['house', 1.7, 78, 104], ['tree', 3, 70, 112], ['bush', 5, 18, 32], ['fence', 1, 1, 1], ['lamp', .8, 76, 84]] },
+  fields: { mid: [['patch', 6, 60, 120], ['tree', 3, 18, 30], ['house', .7, 20, 28]], near: [['patch', 3, 150, 230], ['hay', 2, 20, 28], ['cow', 1.3, 24, 30], ['tree', .7, 80, 110], ['mill', .35, 120, 150], ['fence', .7, 1, 1]] },
+  forest: { peak: .8, mid: [['pine', 13, 32, 54], ['tree', 11, 26, 46]], near: [['pine', 4, 110, 170], ['tree', 4, 96, 150], ['bush', 5, 20, 38], ['deer', .5, 36, 42]] },
+  lake: { wet: 1, mid: [['boat', 1.3, 20, 34], ['isle', .5, 60, 100]], near: [] },
+  meadow: { mid: [['tree', 4, 20, 36], ['mill', .7, 42, 60], ['patch', 2, 50, 90]], near: [['sheep', 3, 19, 25], ['tree', 1.1, 80, 124], ['bloom', 16, 5, 9], ['bush', 2, 18, 28], ['fence', .5, 1, 1]] },
+  mountain: { peak: 1.9, mid: [['pine', 14, 28, 48], ['rock', 3, 16, 30]], near: [['pine', 4, 90, 150], ['rock', 3, 26, 54], ['bush', 2, 16, 26], ['cabin', .3, 74, 86]] },
+  tunnel: { peak: 1.9, cave: 1, mid: [['pine', 12, 28, 48]], near: [] },
+  sea: { sea: 1, wet: 1, dry: 1, mid: [['boat', 1.6, 18, 32], ['light', .3, 80, 100], ['isle', .5, 50, 90]], near: [['reed', 9, 20, 36], ['pine', .9, 90, 130], ['rock', 1.4, 16, 28], ['hut', .4, 56, 66]] },
+  orchard: { mid: [['tree', 9, 18, 28], ['house', .8, 20, 28]], near: [['fruit', 5, 64, 82], ['basket', 1.2, 16, 20], ['fence', .6, 1, 1], ['bloom', 6, 4, 7]] }
+};
+const LAYERS = [['far', .02, 250], ['hill', .06, 380], ['mid', .18, 330], ['near', .45, 340], ['cut', 1, 0], ['bed', 1, 600]]; // name, how fast it passes, where its picture starts
+const rail = { on: false, d: 0, v: 0, brake: null, legs: [], stops: [], seed: 'a', cells: new Map(), steam: [], S: 1, Wu: 1360, key: '', tone: null, train: null, cabin: null, last: 0, done: null, pics: new Map() };
+const rng = s => { s = hash(String(s)) >>> 0; const f = (a = 0, b = 1) => { s = Math.imul(s, 1664525) + 1013904223 >>> 0; return a + s / 4294967296 * (b - a); }; f(); f(); return f; };
+const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+
+function toneOf(l) { // the colours of this hour, season and weather
+  const S = LAND[l.season], grey = { clear: 0, partly: .08, cloudy: .62, fog: .72, drizzle: .7, rain: .8, storm: .95, snow: .62 }[l.sky], dark = clamp((-l.alt - 1) / 9), sky = tones.sky;
+  let tint = mix(mix('#ffffff', l.alt < 8 ? '#ffdcb4' : '#ffffff', clamp((9 - l.alt) / 8) * .8), '#46558f', clamp((3 - l.alt) / 11)); tint = mix(tint, mix('#aebbc4', '#39456c', dark), grey * .62); const b = hex(tint);
+  const memo = new Map(), T = x => memo.get(x) || (memo.set(x, toHex(hex(x).map((v, i) => v * b[i] / 255))), memo.get(x));
+  return { S, T, haze: (x, t) => mix(T(x), sky[2], t), dark, grey, sky, winter: l.season === 'winter' || l.sky === 'snow', season: l.season, lit: dark > .25 || grey > .75 };
+}
+/* the route: legs of about a minute each, always the same for one ride */
+function wayAhead(d) {
+  const L = rail.legs; if (!L.length) L.push({ k: 'town', a: -1e7, b: 7000 });
+  while (L.at(-1).b < d + 160000) {
+    const p = L.at(-1), R = rng(rail.seed + L.length), open = ['fields', 'forest', 'lake', 'meadow', 'mountain', 'sea', 'orchard', 'town'].filter(k => !L.slice(-5).some(x => x.k === k)), k = p.k === 'mountain' ? 'tunnel' : open[Math.floor(R(0, open.length))];
+    L.push({ k, a: p.b, b: p.b + (k === 'tunnel' ? Math.max(3000, rail.Wu + 1300) : R(13500, 20000)) });
+  }
+  return L;
+}
+function legAt(d) { const L = wayAhead(d); let i = L.length - 1; while (i > 0 && L[i].a > d) i--; return i; }
+const val = (l, n) => KIND[l.k][n] ?? (n === 'peak' ? 1 : 0);
+function blend(d, n, p) { // a property of the land, changing gently from leg to leg
+  const i = legAt(d), L = rail.legs, l = L[i], v = val(l, n), w = Math.min(230 / p, .45 * Math.min(l.b - l.a, 13000)), q = L[i - 1], r = L[i + 1];
+  if (q && d - l.a < w) return val(q, n) + (v - val(q, n)) * smooth(.5 + (d - l.a) / w / 2); if (r && l.b - d < w) return v + (val(r, n) - v) * smooth(.5 - (l.b - d) / w / 2); return v;
+}
+const wave = (x, a, f, s) => a * (Math.sin(x / f + s) + .45 * Math.sin(x / f * 2.7 + s * 2.3)); // hills without a seam
+const LAND_Y = { hill: x => 478 + wave(x, 13, 210, 1), mid: x => 532 + wave(x, 11, 170, 3), near: x => 600 + wave(x, 8, 230, 5) };
+const WATER = 505, SEA = 474;
+
+/* ---------- things beside the line ---------- */
+const oval = (c, x, y, a, b, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill(); };
+const poly = (c, col, ...p) => { c.fillStyle = col; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); };
+const box = (c, col, x, y, w, h, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+function halo(c, x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb(col)},${a})`); g.addColorStop(1, `rgba(${rgb(col)},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+const SIGHT = {
+  tree(c, x, y, s, R, o, F, alt) {
+    const { T, S, winter } = o; c.strokeStyle = F(T(winter ? '#5b4a44' : '#5a3b25')); c.lineCap = 'round';
+    if (winter) { const arm = (x, y, a, z, w) => { if (z < s * .06) return; const X = x + Math.cos(a) * z, Y = y + Math.sin(a) * z; c.strokeStyle = F(T('#5d4c48')); c.lineWidth = Math.max(.6, w); c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); if (w > 1) { c.strokeStyle = F(T('#f7fbfd')); c.lineWidth = w * .4; c.beginPath(); c.moveTo(x, y - w * .35); c.lineTo(X, Y - w * .35); c.stroke(); } arm(X, Y, a - R(.25, .6), z * R(.62, .76), w * .62); arm(X, Y, a + R(.25, .6), z * R(.62, .76), w * .62); }; return arm(x, y, -Math.PI / 2 + R(-.06, .06), s * .32, s * .07); }
+    c.lineWidth = s * .085; c.beginPath(); c.moveTo(x, y + 2); c.quadraticCurveTo(x - s * .03, y - s * .3, x, y - s * .55); c.moveTo(x, y - s * .36); c.lineTo(x + s * .17, y - s * .58); c.moveTo(x, y - s * .32); c.lineTo(x - s * .16, y - s * .54); c.stroke();
+    const C = (alt ?? R() > .68) ? S.alt : S.tree, n = Math.round(clamp(s, 20, 130) * 1.1); for (let i = 0; i < n; i++) { const a = R(0, 6.28), r = Math.sqrt(R()) * s * .42, dx = Math.cos(a) * r, dy = Math.sin(a) * r * .86, q = i / n; c.globalAlpha = .86; c.fillStyle = F(T(C[q < .4 ? 0 : q < .72 || dy > s * .06 ? 1 : 2])); oval(c, x + dx, y - s * .74 + dy, s * R(.055, .125), s * R(.045, .09), a); } c.globalAlpha = 1;
+  },
+  pine(c, x, y, s, R, o, F) {
+    const { T, winter, season } = o, C = LAND[winter ? 'winter' : season === 'autumn' ? 'summer' : season].tree; c.fillStyle = F(T('#4b3425')); c.fillRect(x - s * .025, y - s * .1, s * .05, s * .12);
+    for (let i = 0; i < 6; i++) { const w = s * (.25 - i * .035) * R(.9, 1.1), t = y - s * (.06 + i * .15); c.fillStyle = F(T(C[i % 2])); c.beginPath(); c.moveTo(x - w, t); c.quadraticCurveTo(x - w * .35, t - s * .1, x, t - s * .3); c.quadraticCurveTo(x + w * .35, t - s * .1, x + w, t); c.quadraticCurveTo(x, t + s * .05, x - w, t); c.fill(); c.fillStyle = F(T(winter ? '#f7fbfd' : C[2])); c.globalAlpha = winter ? 1 : .28; c.beginPath(); c.moveTo(x - w * .8, t - s * .02); c.quadraticCurveTo(x - w * .3, t - s * .12, x, t - s * .3); c.quadraticCurveTo(x - w * .05, t - s * .1, x - w * .8, t - s * .02); c.fill(); c.globalAlpha = 1; }
+  },
+  bush(c, x, y, s, R, o, F) { const C = o.winter ? ['#8ba2ad', '#c9d9e2', '#f7fbfd'] : o.S.tree; for (let i = 0; i < 22; i++) { const a = R(0, 3.14); c.fillStyle = F(o.T(C[i < 9 ? 0 : i < 17 ? 1 : 2])); oval(c, x + Math.cos(a) * s * R(.1, .8), y - Math.sin(a) * s * R(.05, .55) + 2, s * R(.14, .26), s * R(.1, .2)); } },
+  house(c, x, y, s, R, o, F) {
+    const { T, winter, lit } = o, w = s * R(1.05, 1.4), h = s * .62, wall = ['#f6ead0', '#ecd9c0', '#e6e1d4', '#f0dcc4'][Math.floor(R(0, 4))], roof = ['#b0523d', '#5f7690', '#8a5a44', '#6d7f5a'][Math.floor(R(0, 4))], L = x - w / 2;
+    box(c, F(T(wall)), L, y - h, w, h + 5); c.fillStyle = 'rgba(40,25,30,.13)'; c.fillRect(L + w * .7, y - h, w * .3, h + 5);
+    if (s > 50) { box(c, F(T('#7a4a34')), L + w * .73, y - h - s * .45, s * .13, s * .34); }
+    poly(c, F(T(winter ? '#f4f8fb' : roof)), [L - s * .1, y - h + 2], [L + w * .14, y - h - s * .4], [L + w * .86, y - h - s * .4], [L + w + s * .1, y - h + 2]); c.fillStyle = F(T(roof)); c.fillRect(L - s * .1, y - h, w + s * .2, s * .05);
+    if (s > 50 && !winter) { c.strokeStyle = 'rgba(30,15,15,.16)'; c.lineWidth = 1.5; for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(L - s * .1 + i * w * .03, y - h - i * s * .08); c.lineTo(L + w + s * .1 - i * w * .03, y - h - i * s * .08); c.stroke(); } }
+    const n = s > 50 ? 3 : 2; for (let i = 0; i < n; i++) { const wx = L + w * (.14 + i * .8 / n), on = lit && R() > .25, z = s * .17; if (on && s > 50) halo(c, wx + z / 2, y - h * .6, z * 2.4, '#ffcf6e', .4 * o.dark + .1); box(c, on ? '#ffd277' : F(T('#6d8fa3')), wx, y - h * .78, z, z * 1.2); if (s > 50) { c.strokeStyle = F(T('#7b5237')); c.lineWidth = 2; c.strokeRect(wx, y - h * .78, z, z * 1.2); c.beginPath(); c.moveTo(wx + z / 2, y - h * .78); c.lineTo(wx + z / 2, y - h * .78 + z * 1.2); c.stroke(); box(c, F(T('#9a6242')), wx - 3, y - h * .78 + z * 1.2, z + 6, 5); if (!winter) for (let k = 0; k < 5; k++) { c.fillStyle = F(T(['#e8697f', '#f4b84a', '#fff'][k % 3])); oval(c, wx + k * z / 4, y - h * .78 + z * 1.2 - 2, 2.6, 2.6); } } }
+  },
+  cabin(c, x, y, s, R, o, F) { SIGHT.house(c, x, y, s, R, o, F); }, hut(c, x, y, s, R, o, F) { SIGHT.house(c, x, y, s, R, o, F); },
+  mill(c, x, y, s, R, o, F) { const { T } = o; poly(c, F(T('#efe3cb')), [x - s * .17, y + 3], [x - s * .1, y - s * .62], [x + s * .1, y - s * .62], [x + s * .17, y + 3]); poly(c, F(T('#a8543f')), [x - s * .13, y - s * .6], [x, y - s * .78], [x + s * .13, y - s * .6]); box(c, o.lit ? '#ffd277' : F(T('#6d8fa3')), x - s * .03, y - s * .42, s * .06, s * .09); const a = R(0, 1.5); for (let i = 0; i < 4; i++) { c.save(); c.translate(x, y - s * .6); c.rotate(a + i * Math.PI / 2); c.fillStyle = F(T('#7b5237')); c.fillRect(-s * .012, 0, s * .024, s * .42); c.fillStyle = F(T('#fbf3df')); c.fillRect(s * .012, s * .1, s * .09, s * .31); c.restore(); } },
+  patch(c, x, y, s, R, o, F) { const { T, S, winter, season } = o, h = s * .13, col = winter ? ['#eef4f8', '#dfe9f0'] : season === 'autumn' ? ['#dcae4c', '#c98f3a', '#e4c06a'] : season === 'spring' ? ['#b6d67c', '#9ccf8a', '#f2dd7e'] : ['#9cc75a', '#7fb552', '#d9cf6a'], k = R(-.5, .5) * s; poly(c, F(T(col[Math.floor(R(0, col.length))])), [x - s / 2, y + h], [x - s / 2 + k * .4 + s * .1, y - h * .2], [x + s / 2 + k * .4 - s * .1, y - h * .2], [x + s / 2, y + h]); c.strokeStyle = 'rgba(40,60,20,.16)'; c.lineWidth = Math.max(1, s / 90); for (let i = 1; i < 7; i++) { const t = i / 7; c.beginPath(); c.moveTo(x - s / 2 + t * s, y + h); c.lineTo(x - s / 2 + k * .4 + s * .1 + t * s * .8, y - h * .2); c.stroke(); } },
+  hay(c, x, y, s, R, o, F) { const T = o.T; c.fillStyle = F(T('#c99a45')); oval(c, x, y - s * .42, s * .62, s * .5); c.fillStyle = F(T('#e6c067')); oval(c, x - s * .1, y - s * .5, s * .46, s * .37); c.strokeStyle = F(T('#b1823a')); c.lineWidth = 1.4; for (let i = 1; i < 4; i++) { c.beginPath(); c.ellipse(x - s * .1, y - s * .5, s * .46 * i / 4, s * .37 * i / 4, 0, 0, 7); c.stroke(); } if (o.winter) { c.fillStyle = F(T('#f7fbfd')); oval(c, x - s * .05, y - s * .82, s * .4, s * .13); } },
+  cow(c, x, y, s, R, o, F) { const T = o.T, d = R() > .5 ? 1 : -1, b = F(T(R() > .5 ? '#f5efe4' : '#a86f4a')), k = F(T('#4a352c')); c.fillStyle = k; for (const q of [-.42, -.3, .28, .4]) c.fillRect(x + q * s, y - s * .32, s * .07, s * .34); c.fillStyle = b; oval(c, x, y - s * .5, s * .52, s * .26); c.fillStyle = k; oval(c, x - s * .14, y - s * .56, s * .15, s * .12); oval(c, x + s * .2, y - s * .46, s * .12, s * .09); c.fillStyle = b; oval(c, x + d * s * .62, y - s * .38, s * .15, s * .13, d * .7); c.fillStyle = k; oval(c, x + d * s * .7, y - s * .31, s * .07, s * .055); },
+  sheep(c, x, y, s, R, o, F) { const T = o.T, d = R() > .5 ? 1 : -1; c.fillStyle = F(T('#4a3f3f')); for (const q of [-.3, .22]) c.fillRect(x + q * s, y - s * .25, s * .09, s * .27); c.fillStyle = F(T('#fbf6ea')); for (let i = 0; i < 9; i++) oval(c, x + Math.cos(i * .7) * s * .33, y - s * .45 + Math.sin(i * .7) * s * .16, s * .19, s * .17); oval(c, x, y - s * .45, s * .36, s * .22); c.fillStyle = F(T('#4a3f3f')); oval(c, x + d * s * .52, y - s * .42, s * .13, s * .16, d * .4); },
+  deer(c, x, y, s, R, o, F) { const T = o.T, d = R() > .5 ? 1 : -1, b = F(T('#b27a4c')); c.fillStyle = b; for (const q of [-.26, -.18, .16, .24]) c.fillRect(x + q * s, y - s * .42, s * .05, s * .44); oval(c, x, y - s * .52, s * .34, s * .17); c.strokeStyle = b; c.lineWidth = s * .13; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + d * s * .24, y - s * .56); c.lineTo(x + d * s * .38, y - s * .86); c.stroke(); oval(c, x + d * s * .45, y - s * .9, s * .13, s * .075, d * .3); c.strokeStyle = F(T('#6b4630')); c.lineWidth = 1.7; c.beginPath(); for (const q of [-.06, .06]) { c.moveTo(x + d * s * .4, y - s * .95); c.lineTo(x + d * s * (.36 + q), y - s * 1.18); c.lineTo(x + d * s * (.46 + q), y - s * 1.27); } c.stroke(); c.fillStyle = F(T('#fdf3e2')); for (let i = 0; i < 5; i++) oval(c, x - s * .2 + i * s * .1, y - s * (.55 + i % 2 * .05), 1.4, 1.4); },
+  rock(c, x, y, s, R, o, F) { const T = o.T; poly(c, F(T('#8b8f98')), [x - s * .6, y + 3], [x - s * .45, y - s * .4], [x - s * .05, y - s * .68], [x + s * .4, y - s * .42], [x + s * .62, y + 3]); poly(c, F(T(o.winter ? '#f7fbfd' : '#adb1b8')), [x - s * .45, y - s * .4], [x - s * .05, y - s * .68], [x + s * .4, y - s * .42], [x + s * .02, y - s * .34]); },
+  bloom(c, x, y, s, R, o, F) { if (o.winter) return; const col = F(o.T({ spring: ['#f3a7bd', '#fdf3c0', '#c7b3ef'], summer: ['#f4c542', '#ef6f5e', '#fdfaf0'], autumn: ['#b57ad0', '#f0a040', '#f7e2b0'] }[o.season][Math.floor(R(0, 3))])); c.strokeStyle = F(o.T('#4f8a4a')); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + 2); c.lineTo(x, y - s * 1.7); c.stroke(); c.fillStyle = col; for (let i = 0; i < 5; i++) oval(c, x + Math.cos(i * 1.257) * s * .45, y - s * 1.8 + Math.sin(i * 1.257) * s * .45, s * .34, s * .34); c.fillStyle = F(o.T('#f6c945')); oval(c, x, y - s * 1.8, s * .24, s * .24); },
+  fruit(c, x, y, s, R, o, F) { SIGHT.tree(c, x, y, s, R, o, F, o.season === 'spring'); if (!o.winter && o.season !== 'spring') for (let i = 0; i < 9; i++) { c.fillStyle = F(o.T(o.season === 'autumn' ? '#d8432f' : '#f0a13a')); oval(c, x + R(-.34, .34) * s, y - s * .74 + R(-.26, .28) * s, s * .038, s * .038); } },
+  basket(c, x, y, s, R, o, F) { if (o.winter) return; const T = o.T; for (let i = 0; i < 6; i++) { c.fillStyle = F(T(i % 2 ? '#d8432f' : '#f0a13a')); oval(c, x - s * .4 + i * s * .16, y - s * .62, s * .14, s * .14); } poly(c, F(T('#b98246')), [x - s * .6, y - s * .6], [x + s * .6, y - s * .6], [x + s * .45, y + 2], [x - s * .45, y + 2]); },
+  reed(c, x, y, s, R, o, F) { c.lineWidth = 1.7; for (let i = 0; i < 7; i++) { c.strokeStyle = F(o.T(o.winter ? '#c8bb98' : ['#8fa85c', '#b3b56a'][i % 2])); c.beginPath(); c.moveTo(x + i * 3 - 9, y + 3); c.quadraticCurveTo(x + i * 3 - 9, y - s * .6, x + i * 5 - 16 + R(-4, 4), y - s * R(.7, 1.1)); c.stroke(); } },
+  fence(c, x, y, s, R, o, F, alt, up) { c.strokeStyle = F(o.T(o.winter ? '#b9b3ad' : '#a4774f')); c.lineWidth = 3.2; const n = 6; c.beginPath(); for (let i = 0; i <= n; i++) { const X = x - 90 + i * 30, Y = up(X); c.moveTo(X, Y + 3); c.lineTo(X, Y - 19); } for (const h of [15, 8]) for (let i = 0; i <= n; i++) { const X = x - 90 + i * 30; c[i ? 'lineTo' : 'moveTo'](X, up(X) - h); } c.stroke(); },
+  lamp(c, x, y, s, R, o, F) { c.strokeStyle = F(o.T('#3c4048')); c.lineWidth = 3.5; c.beginPath(); c.moveTo(x, y + 2); c.lineTo(x, y - s); c.stroke(); if (o.lit) halo(c, x, y - s - 6, 40, '#ffd98a', .7); box(c, o.lit ? '#ffe6a6' : F(o.T('#e9e2c8')), x - 5, y - s - 12, 10, 13, 3); },
+  boat(c, x, y, s, R, o, F) { const T = o.T; y = WATER + (rail.paintSea ? 18 : 26) + R(0, 34); poly(c, F(T('#fbf4e4')), [x + 1, y - s * .16], [x + 1, y - s * 1.25], [x + s * .52, y - s * .2]); poly(c, F(T(['#e8846b', '#f0c060', '#7fb0c8'][Math.floor(R(0, 3))])), [x - 2, y - s * .16], [x - 2, y - s * 1.1], [x - s * .42, y - s * .2]); poly(c, F(T('#7b4a34')), [x - s * .5, y - s * .14], [x + s * .58, y - s * .14], [x + s * .4, y + s * .08], [x - s * .36, y + s * .08]); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - s * .5, y + s * .1, s * 1.1, 1.8); if (o.lit) { halo(c, x, y - s * .3, 13, '#ffd98a', .8); } },
+  isle(c, x, y, s, R, o, F) { y = WATER + 14; c.fillStyle = F(o.T(o.winter ? '#e6eef3' : o.S.h[2])); c.beginPath(); c.ellipse(x, y, s, s * .3, 0, Math.PI, 0); c.fill(); for (let i = 0; i < 5; i++) SIGHT.pine(c, x + (i - 2) * s * .28, y - s * (.24 - Math.abs(i - 2) * .06), s * R(.32, .5), R, o, F); },
+  light(c, x, y, s, R, o, F) { const T = o.T; y = WATER + 14; c.fillStyle = F(T('#7f858f')); c.beginPath(); c.ellipse(x, y, s * .55, s * .2, 0, Math.PI, 0); c.fill(); const w = t => s * (.13 - t * .045); for (let i = 0; i < 5; i++) { const a = i / 5, b = (i + 1) / 5; poly(c, F(T(i % 2 ? '#c9483c' : '#fbf6ea')), [x - w(a), y - s * (.1 + a * .85)], [x + w(a), y - s * (.1 + a * .85)], [x + w(b), y - s * (.1 + b * .85)], [x - w(b), y - s * (.1 + b * .85)]); } if (o.lit) halo(c, x, y - s * 1.02, s * .7, '#ffe6a0', .75); box(c, o.lit ? '#fff1bf' : F(T('#9fc3d4')), x - s * .06, y - s * 1.08, s * .12, s * .13); poly(c, F(T('#c9483c')), [x - s * .1, y - s * 1.08], [x, y - s * 1.2], [x + s * .1, y - s * 1.08]); }
+};
+const cellThings = (n, p, i) => { // what stands in one stretch, the same every time it is painted
+  const R = rng(rail.seed + n + i), l = rail.legs[legAt((i + .5) * CELL / p)], out = []; for (const [t, many, a, b] of KIND[l.k][n]) for (let k = Math.floor(many + R()); k > 0; k--) out.push({ t, x: (i + R()) * CELL, s: R(a, b), dy: R(), sd: rail.seed + n + i + t + k, sea: !!val(l, 'sea') });
+  return out;
+};
+function paintCell(n, p, top, i) {
+  const o = rail.tone, { T, S, haze, winter, dark } = o, z = rail.S * rail.dpr, e = document.createElement('canvas'), h = RV - top; if (n === 'cut') { const a = rail.legs[legAt(i * CELL - 400)], b = rail.legs[legAt((i + 1) * CELL + 400)]; if (a.k !== 'tunnel' && b.k !== 'tunnel') return null; }
+  e.width = Math.ceil((CELL + 1) * z); e.height = Math.ceil(h * z); const c = e.getContext('2d'), X0 = i * CELL, R = rng(rail.seed + 'g' + n + i); c.setTransform(z, 0, 0, z, 0, -top * z); c.translate(-X0, 0);
+  const at = (x, k) => blend(x / p, k, p), shape = (y, col, foot = RV + 4) => { c.fillStyle = col; c.beginPath(); c.moveTo(X0 - 2, foot); for (let x = X0 - 2; x <= X0 + CELL + 4; x += 6) c.lineTo(x, y(x)); c.lineTo(X0 + CELL + 4, foot); c.fill(); };
+  const down = (a, b, y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+  const fadeIn = (col, k) => { const g = c.createLinearGradient(X0, 0, X0 + CELL, 0); for (let j = 0; j <= 8; j++) g.addColorStop(j / 8, `rgba(${rgb(col)},${at(X0 + j / 8 * CELL, 'sea') * k})`); return g; }, beach = Math.max(at(X0, 'sea'), at(X0 + CELL, 'sea')) > .01;
+  const waterCol = () => { const g = c.createLinearGradient(0, SEA, 0, 760); g.addColorStop(0, mix(o.sky[2], T('#5b9db4'), .3)); g.addColorStop(.25, mix(o.sky[1], T('#4f95b0'), .55)); g.addColorStop(1, T('#2f6f8c')); return g; };
+  const dabs = (y, deep, cols, m, a, len) => { for (let k = 0; k < m; k++) { const x = X0 + R(0, CELL); c.fillStyle = `rgba(${rgb(cols[Math.floor(R(0, cols.length))])},${a})`; oval(c, x, y(x) + 3 + R() ** 1.4 * deep, R(.5, 1) * len, R(.12, .3) * len); } };
+  if (n === 'far') {
+    const tops = []; for (let k = Math.floor((X0 - 260) / 86); k * 86 < X0 + CELL + 260; k++) { const Q = rng('m' + k), up = k % 2 === 0, x = k * 86 + Q(-22, 22), pk = at(x, 'peak') * (1 - at(x, 'sea')); tops.push([x, 474 - (up ? Q(48, 104) : Q(8, 28)) * pk]); }
+    const line = () => { c.beginPath(); c.moveTo(tops[0][0], RV); tops.forEach(([x, y], k) => { if (k) { const [a, b] = tops[k - 1]; c.lineTo(a + (x - a) * .35, b + (y - b) * .42); c.lineTo(a + (x - a) * .6, b + (y - b) * .55); } c.lineTo(x, y); }); c.lineTo(tops.at(-1)[0], RV); c.closePath(); };
+    c.fillStyle = haze(S.far, .42); line(); c.fill(); c.save(); line(); c.clip(); const snow = rgb(mix(T('#ffffff'), o.sky[2], .25));
+    tops.forEach(([x, y], k) => { if (y > 432) return; const Q = rng('s' + x), q = (446 - y) * (winter ? .95 : .5); c.fillStyle = `rgba(${snow},.88)`; c.beginPath(); c.moveTo(x, y - 2); for (let j = 0; j <= 8; j++) c.lineTo(x + (j / 4 - 1) * q * 1.2, y + q * (j % 2 ? .62 : 1) * Q(.85, 1.1)); c.fill(); c.fillStyle = `rgba(${rgb(haze('#5f7690', .4))},.24)`; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 62, 480); c.lineTo(x + 6, 480); c.lineTo(x - 5, y + 30); c.fill(); }); c.restore();
+  }
+  if (n === 'hill') {
+    if (at(X0, 'sea') > .01 || at(X0 + CELL, 'sea') > .01) { c.fillStyle = waterCol(); c.fillRect(X0 - 1, SEA, CELL + 3, RV); }
+    const y = x => LAND_Y.hill(x) + smooth(at(x, 'sea') * 1.1) * 60; shape(y, haze(S.h[0], .32)); const m = rng('w' + i); c.save(); c.beginPath(); c.moveTo(X0, RV); for (let x = X0; x <= X0 + CELL; x += 8) c.lineTo(x, y(x) - 9); c.lineTo(X0 + CELL, RV); c.restore();
+    for (let k = 0; k < 34; k++) { const x = X0 + m(0, CELL); if (at(x, 'sea') > .1) continue; c.fillStyle = haze(o.winter ? S.tree[k % 2] : S.tree[1], .45); const s = m(4, 11); if (x - s < X0 || x + s > X0 + CELL) continue; oval(c, x, y(x) - s * .3, s, s * .8); }
+  }
+  if (n === 'mid') {
+    if (at(X0, 'wet') > .01 || at(X0 + CELL, 'wet') > .01) { const sea = at(X0 + CELL / 2, 'sea') > .5, y = sea ? SEA : WATER; c.fillStyle = waterCol(); c.fillRect(X0 - 1, y, CELL + 3, RV); for (let k = 0; k < 46; k++) { const q = R() ** 1.3; c.fillStyle = `rgba(255,255,255,${R(.08, .3) * (1 - dark * .5)})`; const w = R(8, 46) * (.4 + q), x = X0 + R(0, CELL - w); c.fillRect(x, y + 5 + q * 210, w, 1.2 + q * 1.6); } }
+    const y = x => LAND_Y.mid(x) + at(x, 'wet') * 320; shape(y, down(haze(S.h[1], .14), T(S.h[1]), 510, 620)); dabs(y, 46, [T(S.h[0]), T(S.h[2])], 90, .3, 26);
+  }
+  if (n === 'near') { const y = x => LAND_Y.near(x) + Math.max(at(x, 'cave'), at(x, 'wet') * (1 - at(x, 'dry'))) * 260; shape(y, down(T(S.h[2]), T(mix(S.h[2], S.h[3], .6)), 590, 670)); const sand = at(X0 + CELL / 2, 'sea'); if (beach) shape(y, fadeIn(T(winter ? '#eceae2' : '#ead9ac'), .85)); dabs(y, 50, [T(S.h[1]), T(S.h[3])], sand > .5 ? 14 : 70, .28, 30); }
+  if (n === 'mid' || n === 'near') {
+    const F = n === 'mid' ? x => mix(x, o.sky[2], .16) : x => x, things = [-1, 0, 1].flatMap(k => cellThings(n, p, i + k)).filter(q => q.x > X0 - 170 && q.x < X0 + CELL + 170);
+    const up = x => LAND_Y[n](x) + (n === 'mid' ? at(x, 'wet') * 320 : Math.max(at(x, 'cave'), at(x, 'wet') * (1 - at(x, 'dry'))) * 260), low = n === 'mid' ? 26 : 22;
+    for (const q of things) q.y = up(q.x) + (['house', 'mill', 'cabin', 'hut', 'fence'].includes(q.t) ? 3 : q.dy * low); things.sort((a, b) => (b.t === 'patch') - (a.t === 'patch') || a.y - b.y);
+    for (const q of things) { const afloat = ['boat', 'isle', 'light'].includes(q.t), w = at(q.x, 'wet'); if (afloat ? w < .97 : q.y > 700) continue; rail.paintSea = q.sea; SIGHT[q.t](c, q.x, q.y, q.s, rng(q.sd), o, F, undefined, up); }
+  }
+  if (n === 'cut') {
+    const M = rail.legs.filter(l => l.k === 'tunnel' && l.b > X0 - 700 && l.a < X0 + CELL + 700)[0]; if (!M) return null;
+    const inn = x => Math.min(smooth((x - M.a + 420) / 900), smooth((M.b + 420 - x) / 900)), y = x => 690 - inn(x) * 760 + wave(x, 7 * (1 - inn(x)), 60, 2); // the hill, cut open so the train can be seen
+    shape(x => y(x), T(S.h[2])); c.save(); c.beginPath(); c.moveTo(X0 - 2, RV); for (let x = X0 - 2; x <= X0 + CELL + 4; x += 6) c.lineTo(x, y(x) + 20); c.lineTo(X0 + CELL + 4, RV); c.clip(); c.fillStyle = down(T('#8a6247'), T('#4a342c'), 100, 800); c.fillRect(X0 - 2, 0, CELL + 6, RV);
+    [['#9b7152', 190], ['#7d5a48', 330], ['#6b4c40', 720], ['#5b4138', 770]].forEach(([col, Y], k) => { c.fillStyle = T(col); c.globalAlpha = .55; c.beginPath(); c.moveTo(X0 - 2, Y); for (let x = X0 - 2; x <= X0 + CELL + 8; x += 10) c.lineTo(x, Y + wave(x, 12, 130, k * 2)); for (let x = X0 + CELL + 8; x >= X0 - 2; x -= 10) c.lineTo(x, Y + 34 + wave(x, 9, 90, k * 3)); c.fill(); }); c.globalAlpha = 1;
+    const Q = rng('earth' + i); for (let k = 0; k < 34; k++) { c.fillStyle = T(k % 3 ? '#a98a70' : '#6d5346'); const s = Q(3, 13), x = X0 + Q(16, CELL - 16); oval(c, x, Q(150, 810), s, s * .7, Q(0, 3)); }
+    for (let k = 0; k < 2; k++) { const x = X0 + Q(70, CELL - 70), Y = Q() > .5 ? Q(200, 400) : Q(730, 780), kind = Q() < .22 ? 2 : Q() < .6 ? 0 : 1; // small secrets in the earth
+      if (kind === 0) for (let j = 0; j < 5; j++) { const h = Q(16, 36), a = -.9 + j * .45, col = ['#8fe0e8', '#c7a6f2', '#f4b6d2'][Math.floor(Q(0, 3))]; halo(c, x, Y - 10, 46, col, .12); c.save(); c.translate(x, Y); c.rotate(a); poly(c, col, [-5, 0], [-5, -h * .75], [0, -h], [5, -h * .75], [5, 0]); poly(c, 'rgba(255,255,255,.45)', [-5, 0], [-5, -h * .75], [0, -h], [-1, 0]); c.restore(); }
+      else if (kind === 1) { c.strokeStyle = T('#e8d9bd'); c.lineWidth = 4; c.beginPath(); for (let a = 0; a < 15; a += .25) c.lineTo(x + Math.cos(a) * (2 + a * 1.5), Y + Math.sin(a) * (2 + a * 1.5)); c.stroke(); }
+      else { c.fillStyle = T('#33231f'); oval(c, x, Y, 50, 25); c.fillStyle = '#c98f58'; oval(c, x, Y + 7, 26, 13); oval(c, x - 21, Y + 5, 10, 9); poly(c, '#c98f58', [x - 29, Y], [x - 25, Y - 12], [x - 19, Y - 3]); c.strokeStyle = '#5a3524'; c.lineWidth = 1.5; c.beginPath(); c.arc(x - 24, Y + 5, 3, .2, 2.6); c.stroke(); } }
+    c.restore(); const a = M.a + 90, b = M.b - 90; // the tunnel itself
+    if (b > X0 && a < X0 + CELL) { const l = Math.max(a, X0 - 9), r = Math.min(b, X0 + CELL + 9); c.fillStyle = down('#17131b', '#2a2127', 470, 700); c.beginPath(); c.moveTo(l, 700); if (l === a) c.quadraticCurveTo(a - 2, 484, a + 60, 468); else c.lineTo(l, 468); if (r === b) { c.lineTo(b - 60, 468); c.quadraticCurveTo(b + 2, 484, b, 700); } else { c.lineTo(r, 468); c.lineTo(r, 700); } c.fill();
+      c.fillStyle = 'rgba(255,220,180,.05)'; for (let x = Math.ceil(l / 64) * 64; x < r - 6; x += 64) for (let k = 0; k < 6; k++) if (x > a + 40 && x < b - 40) c.fillRect(x + (k % 2 ? 32 : 0) - 32, 482 + k * 30, 58, 24);
+      for (let x = Math.ceil((a + 100) / 256) * 256 + 128 - 256; x < b - 90; x += 256) if (x > a + 90 && x > X0 - 120 && x < X0 + CELL + 120) { halo(c, x, 500, 108, '#ffc46b', .5); box(c, '#ffe7b0', x - 6, 494, 12, 15, 4); } }
+    for (const [x, d] of [[a, 1], [b, -1]]) if (x > X0 - 60 && x < X0 + CELL + 60) for (let k = 0; k < 8; k++) box(c, T(k % 2 ? '#a39a92' : '#8b827c'), x - 17 + (k > 5 ? d * (k - 5) * 10 : 0), 666 - k * 27, 34, 26, 4); // stones around the mouth
+  }
+  if (n === 'bed') {
+    const cave = x => at(x, 'cave'), lakeAt = x => at(x, 'wet') * (1 - at(x, 'dry')), drop = x => Math.max(cave(x), lakeAt(x)) * 185;
+    if (lakeAt(X0) > .01 || lakeAt(X0 + CELL) > .01) { // a stone bridge over the water
+      const stone = down(T('#c9bca8'), T('#857a70'), 660, 800); c.fillStyle = stone; for (let k = 0; k < 2; k++) { const x = X0 + k * 256; c.beginPath(); c.moveTo(x - 1, 660); c.lineTo(x + 257, 660); c.lineTo(x + 257, 806); c.lineTo(x + 232, 806); c.lineTo(x + 232, 742); c.arc(x + 128, 772, 104, -.29, Math.PI + .29, true); c.lineTo(x + 24, 806); c.lineTo(x - 1, 806); c.fill(); }
+      c.strokeStyle = 'rgba(60,45,40,.28)'; c.lineWidth = 1.4; for (let k = 0; k < 2; k++) { const x = X0 + k * 256; for (const r of [109, 121]) { c.beginPath(); c.arc(x + 128, 772, r, -.4, Math.PI + .4, true); c.stroke(); } for (let j = 0; j < 11; j++) { const a = Math.PI * j / 10; c.beginPath(); c.moveTo(x + 128 - Math.cos(a) * 109, 772 - Math.sin(a) * 109); c.lineTo(x + 128 - Math.cos(a) * 121, 772 - Math.sin(a) * 121); c.stroke(); } for (let j = 0; j < 4; j++) { c.beginPath(); c.moveTo(x - 22, 700 + j * 26); c.lineTo(x + 22, 700 + j * 26); c.stroke(); } }
+      box(c, T('#ded2bd'), X0 - 2, 656, CELL + 5, 9); c.fillStyle = waterCol(); c.fillRect(X0 - 2, 796, CELL + 5, 30); c.fillStyle = 'rgba(255,255,255,.28)'; for (let k = 0; k < 14; k++) c.fillRect(X0 + R(0, CELL - 50), R(799, 818), R(14, 48), 1.6);
+    }
+    const y = x => 664 + wave(x, 2.4, 80, 1) + drop(x), g2 = x => 700 + wave(x, 7, 150, 4) + drop(x), sand = at(X0 + CELL / 2, 'sea'); shape(y, down(T(S.h[2]), T(S.h[3]), 660, 790)); if (beach && !winter) shape(y, fadeIn(T('#d8c68f'), .6)); dabs(y, 60, [T(S.h[1]), T(S.h[3])], 70, .28, 24); shape(g2, down(T(mix(S.h[3], '#1d3a26', winter ? .04 : .12)), T(mix(S.h[3], '#14261c', winter ? .12 : .5)), 700, 820));
+    if (Math.max(drop(X0), drop(X0 + CELL)) < 150) for (let k = 0; k < 78; k++) { const x = X0 + R(16, CELL - 16), f = R(), Y = (f < .3 ? y(x) + 9 : g2(x) + R(2, 100)); if (drop(x) > 40) continue; const q = f < .3 ? .7 : .8 + (Y - 700) / 110; c.strokeStyle = T(winter ? ['#c9c2a5', '#e8eff4'][k % 2] : [S.tree[2], S.h[1], S.tree[1]][k % 3]); c.lineWidth = 1.3 * q; c.beginPath(); for (let j = -2; j < 3; j++) { c.moveTo(x + j * 2 * q, Y + 2); c.quadraticCurveTo(x + j * 2.4 * q, Y - 8 * q, x + j * 5 * q + 2, Y - R(9, 17) * q); } c.stroke(); if (k % 4 === 0 && sand < .5) SIGHT.bloom(c, x + 7, Y, 4.4 * q, R, o, v => v); }
+    box(c, T(winter ? '#cdd2d6' : '#a3968a'), X0 - 2, 657, CELL + 5, 9); for (let k = 0; k < 60; k++) { c.fillStyle = T(['#8a7d73', '#b9ada0', '#756a63'][k % 3]); const x = X0 + R(3, CELL - 3); oval(c, x, R(659, 666), 2.6, 1.8); }
+    for (let x = X0; x < X0 + CELL; x += 32) box(c, T('#5b3f30'), x + 5, 654.5, 19, 5.5, 1); c.fillStyle = T('#6a6a72'); c.fillRect(X0 - 1, 651, CELL + 3, 4); c.fillStyle = T('#d9dde4'); c.fillRect(X0 - 1, 651, CELL + 3, 1.3);
+  }
+  return e;
+}
+/* ---------- the station ---------- */
+function paintStation(stop) {
+  const o = rail.tone, { T, lit, winter, S } = o, k = stop.name + stop.small + rail.key; if (rail.pics.get(stop)?.k === k) return rail.pics.get(stop).e;
+  const z = rail.S * rail.dpr, e = document.createElement('canvas'), w = 1000, R = rng(stop.name); e.width = w * z; e.height = 420 * z; const c = e.getContext('2d'); c.setTransform(z, 0, 0, z, 0, -260 * z); const half = stop.small ? 270 : 440, L = 500 - half, r = 500 + half, F = x => x;
+  SIGHT.tree(c, L + 46, 632, 170, R, o, F); SIGHT.tree(c, r - 42, 632, 150, R, o, F);
+  if (!stop.small) { // the station house with its clock
+    box(c, T('#f3e4c6'), 330, 470, 340, 165); box(c, T('#b9805a'), 330, 594, 340, 41); poly(c, T(winter ? '#f4f8fb' : '#a5503d'), [306, 472], [352, 398], [648, 398], [694, 472]); box(c, T('#7d3a2f'), 306, 468, 388, 8); box(c, T('#f3e4c6'), 466, 330, 68, 82); poly(c, T(winter ? '#f4f8fb' : '#a5503d'), [454, 334], [500, 282], [546, 334]); c.fillStyle = T('#7d3a2f'); c.fillRect(452, 332, 96, 6);
+    if (lit) halo(c, 500, 370, 50, '#ffe1a0', .55); c.fillStyle = lit ? '#fff3cf' : T('#fffaf0'); oval(c, 500, 370, 22, 22); c.strokeStyle = T('#5a3524'); c.lineWidth = 3; c.beginPath(); c.arc(500, 370, 22, 0, 7); c.stroke(); const d = new Date(), a = d.getMinutes() / 30 * Math.PI, b = (d.getHours() % 12 + d.getMinutes() / 60) / 6 * Math.PI; c.lineWidth = 2.4; c.beginPath(); c.moveTo(500, 370); c.lineTo(500 + Math.sin(a) * 16, 370 - Math.cos(a) * 16); c.moveTo(500, 370); c.lineTo(500 + Math.sin(b) * 10, 370 - Math.cos(b) * 10); c.stroke();
+  }
+  const roof = 486; c.fillStyle = T('#6b4630'); for (let x = L + 50; x <= r - 50; x += (half * 2 - 100) / (stop.small ? 3 : 6)) { c.fillRect(x - 4, roof, 8, 636 - roof); c.beginPath(); c.moveTo(x - 24, roof + 7); c.quadraticCurveTo(x, roof + 8, x, roof + 32); c.quadraticCurveTo(x, roof + 8, x + 24, roof + 7); c.lineTo(x + 24, roof); c.lineTo(x - 24, roof); c.fill(); }
+  poly(c, T(winter ? '#f4f8fb' : '#5f7f8c'), [L + 6, roof + 4], [L + 40, roof - 26], [r - 40, roof - 26], [r - 6, roof + 4]); if (!winter) { c.strokeStyle = 'rgba(20,30,40,.18)'; c.lineWidth = 2; for (let x = L + 44; x < r - 30; x += 22) { c.beginPath(); c.moveTo(x, roof - 26); c.lineTo(x + (x - 500) * .04, roof + 3); c.stroke(); } } box(c, T('#40565f'), L + 4, roof + 2, half * 2 - 8, 6);
+  for (const x of stop.small ? [330, 670] : [150, 850, 300, 700]) { if (lit) halo(c, x, roof + 24, 74, '#ffd98a', .6); c.fillStyle = T('#3c4048'); c.fillRect(x - 1.5, roof + 6, 3, 8); box(c, lit ? '#ffedbd' : T('#f1ead2'), x - 8, roof + 13, 16, 14, 6); }
+  const tw = 270, up = roof - 62; c.fillStyle = T('#3c4048'); c.fillRect(420, up + 30, 5, 34); c.fillRect(575, up + 30, 5, 34); if (lit) halo(c, 500, up + 20, 150, '#ffe1a0', .35); box(c, T('#fffaf0'), 500 - tw / 2, up, tw, 44, 6); c.strokeStyle = T('#33557d'); c.lineWidth = 4; c.strokeRect(500 - tw / 2 + 5, up + 5, tw - 10, 34); if (lit) { c.fillStyle = '#ffeec4'; c.fillRect(500 - tw / 2 + 7, up + 7, tw - 14, 30); }
+  c.fillStyle = lit ? '#2b2430' : T('#2b2430'); let fs = 25; do c.font = `600 ${fs--}px "Zen Maru Gothic", sans-serif`; while (c.measureText(stop.name).width > tw - 34 && fs > 12); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(stop.name, 500, up + 23);
+  box(c, T(winter ? '#eef4f8' : '#d8cbb6'), L, 630, half * 2, 12); box(c, T('#9b8c7c'), L, 641, half * 2, 24); c.strokeStyle = T('#f0c75e'); c.lineWidth = 3; c.beginPath(); c.moveTo(L + 4, 639); c.lineTo(r - 4, 639); c.stroke();
+  return rail.pics.set(stop, { k, e }), e;
+}
+/* ---------- the train ---------- */
+const TL = 572, TH = 108, WHEELS = [...[4, 130, 256].flatMap(x => [18, 34, 84, 100].map(a => [x + a, 8])), [396, 7.5], [412, 7.5], [428, 7.5], [464, 13], [491, 13], [518, 13], [545, 6.5], [558, 6.5]];
+const trainScale = () => Math.min(rail.Wu * .76, 1040) / TL;
+function paintTrain(lit) {
+  const o = rail.tone, { T, winter } = o, q = trainScale() * rail.S * rail.dpr, e = document.createElement('canvas'); e.width = TL * q; e.height = TH * q; const c = e.getContext('2d'); c.setTransform(q, 0, 0, q, 0, 104 * q); // y = 0 is the rail
+  const shade = (x, y, w, h, r, col, up = .2, low = .28) => { box(c, T(col), x, y, w, h, r); const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, `rgba(255,255,255,${up})`); g.addColorStop(.4, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(20,10,20,${low})`); c.fillStyle = g; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+  const pane = (x, y, w, h) => { box(c, T('#5a3726'), x - 1.6, y - 1.6, w + 3.2, h + 3.2, 3); box(c, lit ? '#ffdc8e' : T('#bfe0ea'), x, y, w, h, 2); if (lit) { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,250,220,.6)'); g.addColorStop(1, 'rgba(240,150,60,.25)'); c.fillStyle = g; c.fillRect(x, y, w, h); } else poly(c, 'rgba(255,255,255,.35)', [x + 2, y + h], [x + w * .55, y], [x + w * .8, y], [x + w * .3, y + h]); };
+  const who = (k, x, y) => { c.fillStyle = lit ? '#5b3428' : T('#4c4250'); if (k === 'cat') { oval(c, x, y - 4, 4.6, 5); poly(c, c.fillStyle, [x - 4.4, y - 6], [x - 4, y - 12.5], [x - .6, y - 8]); poly(c, c.fillStyle, [x + 4.4, y - 6], [x + 4, y - 12.5], [x + .6, y - 8]); } else if (k === 'rabbit') { oval(c, x, y - 4, 4.4, 5); oval(c, x - 2, y - 11, 1.5, 5); oval(c, x + 2, y - 11, 1.5, 5); } else { oval(c, x, y - 8.5, 3.7, 4.2); c.beginPath(); c.ellipse(x, y, 6.5, 5.5, 0, Math.PI, 0); c.fill(); if (k === 'hat') { c.fillRect(x - 6, y - 11.5, 12, 1.7); box(c, c.fillStyle, x - 3.6, y - 15.5, 7.2, 5, 1.5); } if (k === 'read') { poly(c, lit ? '#fff6dc' : T('#fffaf0'), [x + 3, y - 5], [x + 7, y - 6.5], [x + 11, y - 5], [x + 11, y], [x + 7, y - 1.5], [x + 3, y]); } } };
+  [[4, '#4f8463', ['', 'rabbit', '', 'hat', '']], [130, '#d9a03f', ['cat', '', 'hat', '', 'rabbit']], [256, '#b9483e', ['', 'read', '', 'cat', '']]].forEach(([x, col, seats]) => {
+    box(c, T('#2d2a35'), x + 6, -17, 106, 7, 2); shade(x, -64, 118, 50, 5, col); box(c, T('#f3e2b8'), x, -31, 118, 2.4); box(c, T('#f3e2b8'), x, -24.5, 118, 1.2);
+    seats.forEach((s, i) => { const wx = x + 9 + i * 21.2; pane(wx, -57, 15.5, 21); if (s) { c.save(); c.beginPath(); c.rect(wx, -57, 15.5, 21); c.clip(); who(s, wx + 7, -36); c.restore(); } c.fillStyle = lit ? 'rgba(200,80,60,.75)' : T('#e9c9a8'); c.fillRect(wx, -57, 15.5, 3.2); });
+    shade(x - 3, -72, 124, 9, [6, 6, 2, 2], winter ? '#f1f6fa' : '#6b5c58', .3, .2); if (winter) box(c, T('#6b5c58'), x - 3, -65, 124, 2.5); for (const v of [30, 86]) box(c, T('#4a4048'), x + v, -76, 10, 5, 2); box(c, T('#2d2a35'), x + 117, -20, 10, 3);
+  });
+  box(c, T('#2d2a35'), 386, -17, 58, 7, 2); shade(386, -49, 56, 35, 3, '#2f5f7d'); box(c, T('#e3b75c'), 386, -22, 56, 2); c.fillStyle = T('#221f28'); c.beginPath(); c.moveTo(389, -48); for (let i = 0; i <= 10; i++) c.lineTo(389 + i * 5, -50 - Math.sin(i * .62) * 5 - i % 3); c.lineTo(439, -48); c.fill(); box(c, T('#2d2a35'), 440, -20, 10, 3); // the coal wagon
+  box(c, T('#2d2a35'), 450, -19, 112, 9, 2); shade(484, -52, 66, 30, 9, '#3a7596'); for (const x of [500, 520]) box(c, T('#e3b75c'), x, -52, 2.4, 30); // boiler
+  shade(546, -54, 14, 34, 4, '#26303c'); c.fillStyle = T('#4b5866'); oval(c, 559, -37, 3, 11); shade(537, -79, 11, 28, 2, '#26303c'); box(c, T('#e3b75c'), 534, -82, 17, 5, 2); shade(505, -62, 14, 12, [7, 7, 1, 1], '#e0b050', .45); // chimney and dome
+  shade(449, -68, 37, 50, 3, '#2f6684'); pane(454, -61, 11, 17); pane(469, -61, 11, 17); c.save(); c.beginPath(); c.rect(469, -61, 11, 17); c.clip(); who('hat', 475, -43); c.restore(); box(c, T('#e3b75c'), 449, -34, 37, 2); shade(444, -76, 47, 8, [5, 5, 1, 1], winter ? '#f1f6fa' : '#26303c', .3); if (winter) box(c, T('#26303c'), 444, -70, 47, 2);
+  c.strokeStyle = T('#e3b75c'); c.lineWidth = 1.3; c.beginPath(); c.moveTo(488, -44); c.lineTo(545, -44); c.stroke(); box(c, lit ? '#fff1bf' : T('#f6ecd0'), 556, -61, 8, 9, 3); poly(c, T('#a8433a'), [553, -13], [565, -13], [571, -2], [553, -2]); return e;
+}
+/* ---------- a seat by the window ---------- */
+const PANE = () => ({ x: rail.Wu * .13, y: 78, w: rail.Wu * .74, h: 478 });
+function paintCabin() {
+  const o = rail.tone, W = rail.Wu, z = rail.S * rail.dpr, e = document.createElement('canvas'), P = PANE(), warm = o.lit, T = x => warm ? toHex(hex(x).map((v, i) => v * [.92, .81, .72][i])) : mix(o.T(x), x, .35); e.width = W * z; e.height = RV * z; const c = e.getContext('2d'); c.setTransform(z, 0, 0, z, 0, 0);
+  box(c, T('#a8714a'), 0, 0, W, RV); for (let x = 0; x < W; x += 62) { c.fillStyle = 'rgba(50,24,14,.2)'; c.fillRect(x, 0, 2.5, RV); c.fillStyle = 'rgba(255,230,190,.07)'; c.fillRect(x + 3, 0, 16, RV); } const R = rng('wood'); for (let i = 0; i < 150; i++) { c.fillStyle = 'rgba(60,28,16,.09)'; c.fillRect(R(0, W), R(0, RV), 1.4, R(24, 130)); }
+  box(c, T('#7a4a30'), 0, 0, W, 26); box(c, T('#d2a065'), 0, 24, W, 5); box(c, T('#5f3824'), P.x - 26, P.y - 24, P.w + 52, P.h + 50, 30); box(c, T('#8c5838'), P.x - 20, P.y - 18, P.w + 40, P.h + 38, 26); box(c, T('#e0b27a'), P.x - 6, P.y - 5, P.w + 12, P.h + 10, 20);
+  if (warm) { halo(c, W * .8, 560, 420, '#ffc873', .42); halo(c, W * .1, 60, 260, '#ffc873', .2); } c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.beginPath(); c.roundRect(P.x, P.y, P.w, P.h, 16); c.fill(); c.globalCompositeOperation = 'source-over';
+  poly(c, 'rgba(255,255,255,.07)', [P.x + P.w * .1, P.y + P.h], [P.x + P.w * .36, P.y], [P.x + P.w * .47, P.y], [P.x + P.w * .21, P.y + P.h]); poly(c, 'rgba(255,255,255,.05)', [P.x + P.w * .25, P.y + P.h], [P.x + P.w * .51, P.y], [P.x + P.w * .54, P.y], [P.x + P.w * .28, P.y + P.h]);
+  c.strokeStyle = T('#c99a55'); c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(P.x - 44, 52); c.lineTo(P.x + P.w + 44, 52); c.stroke();
+  for (const d of [1, -1]) { const X = v => d > 0 ? P.x - 34 + v : P.x + P.w + 34 - v; for (let i = 5; i >= 0; i--) { c.fillStyle = T(i % 2 ? '#b0493f' : '#c65a4b'); c.beginPath(); c.moveTo(X(i * 23), 50); c.lineTo(X(i * 23 + 25), 50); c.quadraticCurveTo(X(i * 20 + 22), 250, X(14 + i * 7), 372); c.quadraticCurveTo(X(12 + i * 9), 470, X(4 + i * 15), 600); c.lineTo(X(-12 + i * 15), 600); c.quadraticCurveTo(X(i * 9 - 4), 470, X(4 + i * 7), 372); c.quadraticCurveTo(X(i * 20), 250, X(i * 23), 50); c.fill(); } box(c, T('#e0b25a'), Math.min(X(-4), X(62)), 364, 66, 15, 7); }
+  for (const d of [0, 1]) { const x = d ? W - W * .1 : -W * .06, w = W * .16; box(c, T('#33594e'), x, 560, w, 300, 34); box(c, T('#487566'), x + 9, 569, w - 18, 280, 28); c.fillStyle = T('#33594e'); for (let k = 0; k < 8; k++) oval(c, x + w * (.28 + k % 2 * .44), 612 + (k >> 1) * 52, 4, 4); }
+  const y = 662; c.fillStyle = 'rgba(30,14,10,.3)'; c.fillRect(W * .08, y + 30, W * .84, 20); box(c, T('#c58c58'), W * .07, y, W * .86, 190, 18); box(c, T('#e2b07a'), W * .07, y, W * .86, 9, 9); for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(90,45,20,.12)'; c.fillRect(W * .09, y + 22 + i * 15, W * .82 * R(.4, 1), 2); }
+  const bx = W * .5; c.fillStyle = 'rgba(40,20,10,.25)'; oval(c, bx, 787, 176, 20); poly(c, T('#8a3f38'), [bx - 168, 782], [bx - 140, 700], [bx + 140, 700], [bx + 168, 782]); for (const d of [-1, 1]) { c.fillStyle = T('#fdf6e4'); c.beginPath(); c.moveTo(bx, 706); c.quadraticCurveTo(bx + d * 60, 688, bx + d * 134, 700); c.lineTo(bx + d * 160, 774); c.quadraticCurveTo(bx + d * 74, 762, bx, 780); c.fill(); c.strokeStyle = 'rgba(90,80,90,.34)'; c.lineWidth = 2.2; for (let i = 0; i < 6; i++) { const a = 718 + i * 9; c.beginPath(); c.moveTo(bx + d * 18, a); c.quadraticCurveTo(bx + d * 66, a - 13, bx + d * (118 + i * 3) * (i === 5 ? .7 : 1), a - 7); c.stroke(); } } c.strokeStyle = 'rgba(120,80,50,.4)'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, 706); c.lineTo(bx, 780); c.stroke(); // the open book
+  const lx = W * .8; c.fillStyle = 'rgba(40,20,10,.25)'; oval(c, lx, 722, 46, 9); box(c, T('#b98a3e'), lx - 32, 708, 64, 12, 6); box(c, T('#d9ab58'), lx - 4, 620, 8, 92); if (warm) { halo(c, lx, 640, 240, '#ffd98a', .5); } poly(c, warm ? '#ffdf98' : T('#f0dcae'), [lx - 25, 556], [lx + 25, 556], [lx + 56, 632], [lx - 56, 632]); c.fillStyle = warm ? '#ffeec2' : T('#fbf0d2'); oval(c, lx, 632, 56, 8);
+  const cx = W * .27; c.fillStyle = 'rgba(40,20,10,.22)'; oval(c, cx, 742, 54, 11); c.fillStyle = T('#f2e8d2'); oval(c, cx, 736, 50, 11); c.fillStyle = T('#fffaf0'); c.beginPath(); c.moveTo(cx - 30, 696); c.bezierCurveTo(cx - 29, 744, cx + 29, 744, cx + 30, 696); c.fill(); c.strokeStyle = T('#fffaf0'); c.lineWidth = 6; c.beginPath(); c.arc(cx + 32, 710, 10, -1.3, 1.5); c.stroke(); c.fillStyle = T('#8a5230'); oval(c, cx, 697, 27, 6); c.fillStyle = T('#6f9dc0'); c.fillRect(cx - 28, 712, 56, 3.5);
+  return e;
+}
+const PUFFS = new Map(); function puffOf(col) { let e = PUFFS.get(col); if (!e) { e = document.createElement('canvas'); e.width = e.height = 64; const c = e.getContext('2d'); for (const [x, y, r] of [[32, 34, 28], [22, 28, 16], [42, 26, 17]]) halo(c, x, y, r, col, .62); PUFFS.size > 12 && PUFFS.clear(); PUFFS.set(col, e); } return e; }
+
+/* ---------- driving ---------- */
+const STOPS = 'Lakeside,Fern Hill,Lantern Bridge,Clover Field,Old Mill,Honey Lane,Willow Bend,Larkspur,Hayfield,Swallow Gate,Poppy Hill,Sunny Orchard|Pebble Creek,Heron Point,Reed Water,Mossy Lock,Otter Bridge,Silver Ford,Lily Pond,Rain Bridge,Kingfisher,Misty Weir,Stone Ferry,Blue Lagoon|Pine Hollow,Fox Glade,Mushroom Dell,Owl Wood,Deer Crossing,Birch Row,Whisper Trees,Amber Leaf,Acorn Halt,Firefly Grove,Green Lantern,Quiet Oak|Snow Lamp,Eagle Ridge,Cloud Gate,Echo Valley,High Meadow,Goat Path,Star Lookout,Granite Steps,Winter Peak,Thunder Pass,Crystal Cave,Top of the World|Salt Wind,Gull Rock,Shell Bay,Lighthouse Road,Driftwood,Coral Steps,Moon Tide,Sailmaker,Anchor Street,Whale Song,Far Harbour,End of the Sea'.split('|').map(l => l.split(','));
+const LINES_ = [['Meadow Line', '#7bb05c', 'meadow'], ['River Line', '#4f9ab5', 'lake'], ['Forest Line', '#3f7a52', 'forest'], ['Mountain Line', '#8a7fb0', 'mountain'], ['Sea Line', '#3d78b8', 'sea']], REST = ['Dandelion Halt', 'Tea Stop', 'Cat Corner', 'Breezy Halt', 'Bench by the Oak', 'Sparrow Halt'];
+const rides = () => all('focus').filter(f => !f.halt).sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt || (a.id < b.id ? -1 : 1)), stopName = n => n < 0 ? 'Home' : STOPS[Math.floor(n / 12) % 5][n % 12];
+const rideView = () => { const v = settings().ride; return v === 'in' || v === 'off' ? v : 'out'; }, inSession = () => !!timer.end || timer.left < timer.len * 60 - .001, brakeTime = () => clamp(2 * (rail.Wu / 2 + 460) / SPEED, 7, 18);
+function railStart(moving) { // a fresh platform, or the same place on the line after the page was closed
+  const n = rides().length, gone = Math.max(0, timer.len * 60 - (timer.end ? (timer.end - Date.now()) / 1000 : timer.left)); Object.assign(rail, { seed: 'r' + all('focus').length, legs: [], stops: [{ at: 0, name: stopName(n - 1) }], next: stopName(n), brake: null, done: null, steam: [], d: moving ? gone * SPEED : 0, v: moving && timer.end ? SPEED : 0 });
+  rail.cells.clear(); rail.pics.clear(); planEnd(); if (moving && !timer.end && dryLand(rail.d)) rail.stops.push(rest(rail.d));
+}
+const dryLand = d => !['tunnel', 'lake'].includes(rail.legs[legAt(d - 480)].k) && !['tunnel', 'lake'].includes(rail.legs[legAt(d + 480)].k), rest = at => ({ at, name: REST[Math.floor(rng(rail.seed + at)(0, REST.length))], small: true });
+function planEnd() { // the last station should stand on open land, never in a tunnel or on the bridge
+  if (!timer.end) return; const at = rail.d + SPEED * Math.max(0, (timer.end - Date.now()) / 1000 - 4), far = rail.d + 9000; wayAhead(at + 4000); let hit = false; for (const l of rail.legs) if (['tunnel', 'lake'].includes(l.k) && l.a < at + 2600 && l.b > at - 2600 && l.a > far) { l.k = 'meadow'; hit = true; } if (hit) rail.cells.clear();
+}
+function brake(final) {
+  const fast = rail.v > SPEED * .8, T = final ? Math.max(.4, (timer.end - Date.now()) / 1000) : fast ? brakeTime() : Math.max(1.2, rail.v / SPEED * 6), at = rail.d + rail.v * T / 2; rail.brake = { d: rail.d, v: rail.v, T, t: 0, at, final };
+  if (rail.v > SPEED * .5 && final || fast && dryLand(at)) rail.stops.push(final ? { at, name: rail.next } : rest(at)); rail.stops = rail.stops.slice(-4);
+}
+function drive(dt) {
+  const run = !!timer.end && !rail.done, b = rail.brake;
+  if (b && run && !b.final) rail.brake = null; // on we go
+  if (rail.brake) { b.t = Math.min(b.T, b.t + dt); rail.d = b.d + b.v * (b.t - b.t * b.t / b.T / 2); rail.v = b.v * (1 - b.t / b.T); if (b.t >= b.T) { rail.d = b.at; rail.v = 0; if (!b.final || rail.done || !run) rail.brake = null; } return; }
+  if (!run) { if (rail.v > 0) brake(false); return; }
+  if ((timer.end - Date.now()) / 1000 <= brakeTime()) return brake(true);
+  rail.v = Math.min(SPEED, rail.v + SPEED / 9 * dt); rail.d += rail.v * dt;
+}
+
+/* ---------- drawing one moment ---------- */
+function railSize() {
+  const e = $('rail'), dpr = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight; if (e.width !== Math.round(w * dpr) || e.height !== Math.round(h * dpr)) { e.width = Math.round(w * dpr); e.height = Math.round(h * dpr); rail.key = ''; } rail.dpr = dpr; rail.S = h / RV; rail.Wu = w / rail.S;
+  const k = [lookKey, W, H, tones.sky.join(), e.width, e.height].join(); if (k !== rail.key) { rail.key = k; rail.tone = toneOf(look); rail.train = rail.night = rail.cabin = null; rail.air = null; if (!rail.old || rail.old.w !== e.width || rail.old.h !== e.height) rail.cells.clear(); rail.old = { w: e.width, h: e.height }; } // when only the light changes, pictures are replaced one by one
+}
+function cell(n, p, top, i, must) { const k = n + i, x = rail.cells.get(k); if (x && x.key === rail.key) return x.e; if (!must && rail.busy || x && rail.busy) return x?.e; rail.busy = !!(x || !must); const e = paintCell(n, p, top, i); rail.cells.set(k, { e, key: rail.key }); return e; }
+function railAir() { const l = look, wet = { drizzle: 70, rain: 150, storm: 210 }[l.sky], w = rail.Wu, R = Math.random, V = (n, k) => [...Array(n)].map(() => ({ k, x: R() * w * 1.2, y: R() * RV, z: .5 + R() * .8, p: R() * 6.3 })); rail.air = wet ? V(wet, 'rain') : l.sky === 'snow' ? V(170, 'snow') : l.season === 'autumn' ? V(20, 'leaf') : l.season === 'spring' && l.alt > -5 ? V(24, 'petal') : l.season === 'winter' ? V(16, 'snow') : l.alt < -5 ? V(20, 'fly') : V(12, 'seed'); rail.drops = wet ? V(46, 'drop') : []; }
+function drawRail(now, dt) {
+  const c = $('rail').getContext('2d'), z = rail.S * rail.dpr, Wu = rail.Wu, inside = rideView() === 'in', o = rail.tone, d = rail.d, v = rail.v / SPEED, still = calm.matches; if (!rail.air) railAir(); rail.busy = false; wayAhead(d + Wu * 60);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); const P = PANE(); if (inside) { c.setTransform(z, 0, 0, z, 0, 0); c.save(); c.beginPath(); c.roundRect(P.x - 1, P.y - 1, P.w + 2, P.h + 2, 16); c.clip(); c.setTransform(z * 1.25, 0, 0, z * 1.25, -Wu * .125 * z, -255 * z); } else c.setTransform(z, 0, 0, z, 0, 0);
+  const layer = (n, p, top) => { const l = d * p - Wu / 2, a = Math.floor(l / CELL), b = Math.floor((l + Wu) / CELL); for (let i = a; i <= b; i++) { const e = cell(n, p, top, i, true); if (!e) continue; const x = Math.round((i * CELL - l) * z), w = inside ? e.width : Math.min(e.width, Math.round(((i + 1) * CELL - l) * z) - x); c.drawImage(e, 0, 0, w, e.height, x / z, top, w / z, e.height / z); } if (rail.v > 0) cell(n, p, top, b + 1, false); for (const k of rail.cells.keys()) if (k.startsWith(n)) { const i = +k.slice(n.length); if (i < a - 1 || i > b + 3) rail.cells.delete(k); } };
+  for (const [n, p, top] of LAYERS.slice(0, 4)) layer(n, p, top);
+  if (look.sky === 'fog') { const g = c.createLinearGradient(0, 380, 0, 700); g.addColorStop(0, `rgba(${rgb(o.sky[2])},.2)`); g.addColorStop(.45, `rgba(${rgb(o.sky[2])},.72)`); g.addColorStop(1, `rgba(${rgb(o.sky[2])},.25)`); c.fillStyle = g; c.fillRect(0, 330, Wu, 490); }
+  const cave = blend(d, 'cave', 1), tun = rail.legs.find(l => l.k === 'tunnel' && l.b > d - Wu && l.a < d + Wu);
+  if (!inside) layer('cut', 1, 0); else if (tun) { const X = x => x - d + Wu / 2, a = X(tun.a), b = X(tun.b); box(c, '#17131a', a, 0, b - a, RV); for (let x = Math.floor((d - Wu) / 380) * 380; x < d + Wu; x += 380) if (x > tun.a + 60 && x < tun.b - 60) { halo(c, X(x), 430, 190, '#ffc46b', .55); box(c, '#ffe9b8', X(x) - 8, 420, 16, 20, 5); } for (const x of [a, b]) box(c, o.T('#8b827c'), x - 22, 0, 44, RV); }
+  if (!still || true) { // telegraph poles beside the line
+    const q = inside ? 1.5 : 1, gap = 620, l = d * q - Wu / 2, top = inside ? 268 : 474, ok = x => { const at = (x - (Wu / 2)) / q + d; return blend(at, 'cave', 1) < .02 && (blend(at, 'wet', 1) * (1 - blend(at, 'dry', 1)) < .02) && !rail.stops.some(s => Math.abs(s.at - at) < (s.small ? 330 : 520)); }; c.strokeStyle = o.T('#4e3a30'); let was = null;
+    for (let i = Math.floor(l / gap) - 1; i <= (l + Wu) / gap + 1; i++) { const x = i * gap - l, good = ok(x); if (good) { c.lineWidth = inside ? 13 : 6; c.beginPath(); c.moveTo(x, 672); c.lineTo(x, top); c.stroke(); c.lineWidth = inside ? 7 : 4; c.beginPath(); c.moveTo(x - 20, top + 15); c.lineTo(x + 20, top + 15); c.stroke(); if (was !== null) { c.lineWidth = 1.2; for (const s of [-16, 16]) { c.beginPath(); c.moveTo(was + s, top + 13); c.quadraticCurveTo((was + x) / 2 + s, top + 62, x + s, top + 13); c.stroke(); } } } was = good ? x : null; }
+  }
+  for (const s of rail.stops) { const x = s.at - d + Wu / 2; if (x > -520 && x < Wu + 520) { const e = paintStation(s); c.drawImage(e, x - 500, 260, e.width / z, e.height / z); } }
+  layer('bed', 1, 600);
+  if (inside) { rainy(c, now, dt, v, still, cave, true); c.restore(); c.setTransform(z, 0, 0, z, 0, 0); if (rail.drops.length && !still) glass(c, P, now, dt, v); rail.cabin ||= paintCabin(); c.drawImage(rail.cabin, 0, 0, Wu, RV); for (let i = 0; i < 7 && !still; i++) { const a = (now / 5200 + i / 7) % 1; c.globalAlpha = .34 * Math.sin(a * 3.14); c.drawImage(puffOf('#ffffff'), Wu * .27 - 13 - a * 9 + Math.sin(a * 6 + i) * 8, 672 - a * 92, 26 + a * 20, 26 + a * 20); } c.globalAlpha = 1; napping(c, now, still); return; }
+  /* outside: the train stays in the middle and the world moves */
+  const q = trainScale(), x0 = Wu / 2 - TL * q / 2, bob = still ? 0 : Math.sin(now / 95) * .45 * v, lit = o.lit || cave > .3; const body = lit ? rail.night ||= paintTrain(true) : rail.train ||= paintTrain(false);
+  c.fillStyle = 'rgba(15,12,22,.3)'; oval(c, Wu / 2, TRACK + 4, TL * q * .5, 6);
+  if (lit) { c.globalCompositeOperation = 'lighter'; for (const x of [63, 189, 315]) { const g = c.createRadialGradient(0, 0, 0, 0, 0, 100 * q); g.addColorStop(0, 'rgba(255,190,95,.26)'); g.addColorStop(1, 'rgba(255,190,95,0)'); c.save(); c.translate(x0 + x * q, TRACK + 16); c.scale(1, .34); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 100 * q, 0, 7); c.fill(); c.restore(); } const hx = x0 + 562 * q, hy = TRACK - 56 * q, g = c.createLinearGradient(hx, 0, hx + 420, 0); g.addColorStop(0, 'rgba(255,236,180,.42)'); g.addColorStop(1, 'rgba(255,236,180,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(hx, hy - 4); c.lineTo(hx + 420, hy - 34); c.lineTo(hx + 420, hy + 112); c.lineTo(hx, hy + 5); c.fill(); halo(c, hx, hy, 40, '#ffedb4', .7); c.globalCompositeOperation = 'source-over'; }
+  c.drawImage(body, x0, TRACK - 104 * q + bob, TL * q, TH * q);
+  const T = o.T; for (const [x, r] of WHEELS) { const R = r * q, X = x0 + x * q, Y = TRACK - R; c.fillStyle = T('#2b2833'); oval(c, X, Y, R, R); c.strokeStyle = T(r > 10 ? '#c8493c' : '#8d8a96'); c.lineWidth = R * .16; c.beginPath(); c.arc(X, Y, R * .78, 0, 7); const a = d / R; for (let i = 0; i < (r > 10 ? 5 : 3); i++) { const b = a + i * Math.PI * 2 / (r > 10 ? 5 : 3); c.moveTo(X, Y); c.lineTo(X + Math.cos(b) * R * .76, Y + Math.sin(b) * R * .76); } c.stroke(); c.fillStyle = T('#e3b75c'); oval(c, X, Y, R * .2, R * .2); }
+  { const R = 13 * q, a = d / R, y = TRACK - R + Math.sin(a) * R * .5, dx = Math.cos(a) * R * .5; c.strokeStyle = T('#d5d9e2'); c.lineWidth = 3.1 * q; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0 + 464 * q + dx, y); c.lineTo(x0 + 518 * q + dx, y); c.stroke(); c.lineWidth = 2.2 * q; c.beginPath(); c.moveTo(x0 + 518 * q + dx, y); c.lineTo(x0 + 548 * q, TRACK - 15 * q); c.stroke(); } // the rods
+  if (!still) { // steam: busy puffs while pulling away, a thin breath while waiting
+    rail.puffT = (rail.puffT || 0) - dt; if (rail.puffT <= 0) { rail.puffT = v < .03 ? .55 : .3 - v * .13; rail.steam.push({ x: x0 + 542 * q, y: TRACK - 86 * q, t: 0, r: (v < .03 ? 5 : 9) * q, u: Math.random() }); if (v < .03 && Math.random() < .3) rail.steam.push({ x: x0 + 535 * q, y: TRACK - 8 * q, t: 0, r: 6 * q, u: Math.random(), low: true }); }
+    const spr = puffOf(cave > .5 ? '#b8a698' : mix(T('#ffffff'), o.sky[2], .15)); rail.steam = rail.steam.filter(s => s.t < 1); for (const s of rail.steam) { s.t += dt / (s.low ? 1.8 : 4.2); s.x -= (rail.v * .52 + 14 + s.u * 10) * dt; s.y -= (s.low ? 8 : 40 * (1 - s.t * .6) + s.u * 12) * dt; if (cave > .5) s.y = Math.max(s.y, 496); const r = s.r * (1 + s.t * 4.2); c.globalAlpha = clamp(1 - s.t) * (o.dark > .5 ? .55 : .8) * Math.min(1, s.t * 14); c.drawImage(spr, s.x - r, s.y - r, r * 2, r * 2); } c.globalAlpha = 1;
+  }
+  rainy(c, now, dt, v, still, cave, false);
+  const g = c.createLinearGradient(0, 700, 0, RV); g.addColorStop(0, 'rgba(10,12,28,0)'); g.addColorStop(1, 'rgba(10,12,28,.34)'); c.fillStyle = g; c.fillRect(0, 700, Wu, 120);
+}
+function rainy(c, now, dt, v, still, cave, inside) {
+  if (still || cave > .5) return; const n = dt * 60, night = look.alt < -5, Wu = rail.Wu;
+  for (const b of rail.air) { const back = v * 9 * b.z * n;
+    if (b.k === 'rain') { b.y += 15 * b.z * n; b.x -= back * .8 + .8 * n; c.strokeStyle = `rgba(${night ? '175,190,225' : '228,240,246'},${.16 + b.z * .22})`; c.lineWidth = .6 + b.z * .6; c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(b.x + (v * 7 + 1) * b.z, b.y - 17 * b.z); c.stroke(); }
+    else if (b.k === 'snow') { b.y += (.8 + b.z) * n; b.x -= back * .55 + Math.sin(now / 1000 + b.p) * .4 * n; c.fillStyle = `rgba(255,255,255,${.4 + b.z * .4})`; oval(c, b.x, b.y, .9 + b.z * 1.5, .9 + b.z * 1.5); }
+    else if (b.k === 'fly') { const y = 560 + b.y / RV * 230 + Math.sin(now / 1300 + b.p) * 8, a = clamp(.5 + .6 * Math.sin(now / 800 * b.z + b.p)); b.x -= v * 4.17 * n; halo(c, b.x, y, 9, '#ffe88c', a); }
+    else { b.y += (b.k === 'seed' ? .12 : .75) * b.z * n; b.x -= back * .5 + Math.sin(now / 900 + b.p) * .5 * n; c.save(); c.translate(b.x, b.y); c.rotate(now / 1100 * b.z + b.p); c.scale(1, .45 + .55 * Math.abs(Math.sin(now / 700 + b.p))); c.globalAlpha = night ? .5 : .9; c.fillStyle = b.k === 'leaf' ? ['#c9581a', '#e59b2f', '#a83a22'][Math.floor(b.p) % 3] : b.k === 'petal' ? ['#f8c4d2', '#fde4ea', '#f0a3ba'][Math.floor(b.p) % 3] : '#fffbe8'; oval(c, 0, 0, b.k === 'seed' ? 1.7 : 5, b.k === 'seed' ? 1.7 : 2.9); c.restore(); }
+    if (b.y > RV + 10) { b.y = -14; b.x = Math.random() * Wu * 1.3; } if (b.x < -20) { b.x = Wu + Math.random() * 90; if (b.k !== 'fly') b.y = Math.random() * RV; }
+  }
+}
+function glass(c, P, now, dt, v) { // drops running along the window
+  c.save(); c.beginPath(); c.roundRect(P.x, P.y, P.w, P.h, 16); c.clip(); c.lineCap = 'round'; for (const b of rail.drops) { const s = (.5 + .5 * Math.sin(now / 700 + b.p)) * b.z; b.y += (16 + 46 * s) * dt; b.x -= v * (10 + 120 * s) * dt; const x = P.x + (b.x / (rail.Wu * 1.2)) * P.w * 1.05, y = P.y + b.y / RV * P.h; c.strokeStyle = 'rgba(235,245,252,.2)'; c.lineWidth = 2 * b.z; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (6 + v * 26) * b.z, y - 16 * b.z); c.stroke(); c.fillStyle = 'rgba(240,248,255,.5)'; oval(c, x, y, 2.6 * b.z, 3.3 * b.z); if (b.y > RV) b.y = 0; if (b.x < 0) b.x = rail.Wu * 1.2; } c.restore();
+}
+function napping(c, now, still) { // the house cat came along
+  const o = rail.tone, T = x => o.lit ? toHex(hex(x).map((v, i) => v * [.92, .8, .7][i])) : mix(o.T(x), x, .4), x = rail.Wu * .665, y = 716, b = still ? 0 : Math.sin(now / 1500) * 1.7; c.fillStyle = 'rgba(40,20,10,.25)'; oval(c, x, y + 3, 62, 9); c.fillStyle = T('#d98f4e'); c.beginPath(); c.ellipse(x, y - 17 - b / 2, 56, 23 + b, 0, 0, 7); c.fill(); c.strokeStyle = T('#b56f36'); c.lineWidth = 4; for (const k of [-6, 10, 26]) { c.beginPath(); c.moveTo(x + k, y - 38 - b); c.quadraticCurveTo(x + k + 6, y - 28, x + k + 2, y - 19); c.stroke(); }
+  c.fillStyle = T('#e09a59'); poly(c, T('#d98f4e'), [x - 56, y - 25], [x - 53, y - 45], [x - 39, y - 32]); poly(c, T('#d98f4e'), [x - 32, y - 32], [x - 21, y - 44], [x - 16, y - 24]); c.fillStyle = T('#e09a59'); oval(c, x - 37, y - 16, 23, 17); c.strokeStyle = T('#5a3524'); c.lineWidth = 2; c.beginPath(); c.arc(x - 46, y - 17, 4, .2, 2.9); c.stroke(); c.beginPath(); c.arc(x - 29, y - 17, 4, .2, 2.9); c.stroke(); c.fillStyle = T('#a8505a'); oval(c, x - 37, y - 11, 2.4, 1.7); c.strokeStyle = T('#d98f4e'); c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 48, y - 7); c.quadraticCurveTo(x + 10, y + 7, x - 24, y - 1); c.stroke();
+}
+function railTick(now) {
+  requestAnimationFrame(railTick); if (!rail.on || document.hidden || !look || !W || $('line').open) return void (rail.last = now); const dt = Math.min(.1, Math.max(0, now - rail.last) / 1000); rail.last = now; railSize();
+  if (calm.matches) { const k = [rail.key, rideView(), Math.floor((timer.len * 60 - timer.left) / 60), !!rail.done, inSession()].join(); if (k === rail.quiet) return; rail.quiet = k; rail.d = rail.done ? rail.d : Math.floor((timer.len * 60 - timer.left) / 60) * 60 * SPEED; rail.v = 0; if (rail.done && !rail.stops.some(s => s.at === rail.d)) rail.stops.push(rail.done.early ? rest(rail.d) : { at: rail.d, name: rail.next }); return drawRail(now, 0); } // one still picture a minute
+  drive(dt); drawRail(now, dt); if (noise && soundKind() === 'train' && now - (rail.sndT || 0) > 250) { rail.sndT = now; gain.gain.setTargetAtTime(loud() ** 2 * 1.6 * (inSession() || rail.done ? .12 + .88 * rail.v / SPEED : 1), noise.currentTime, .4); }
+}
+requestAnimationFrame(railTick);
+
+/* ---------- the buttons, the time and the ticket ---------- */
+let wakeT, lamp = null; const awake = () => { document.body.classList.add('awake'); clearTimeout(wakeT); wakeT = setTimeout(() => { if (!$('ride').querySelector('.rbtns')?.matches(':focus-within:has(:focus-visible)')) document.body.classList.remove('awake'); else awake(); }, 2800); };
+for (const n of ['pointermove', 'pointerdown', 'keydown']) document.addEventListener(n, () => { if (rail.on) awake(); }, { passive: true });
+async function keepLit(on) { try { if (on && !lamp && !document.hidden) { lamp = await navigator.wakeLock.request('screen'); lamp.onrelease = () => lamp = null; if (!document.body.classList.contains('riding')) lamp?.release(); } else if (!on) lamp?.release(); } catch {} } // the screen stays on during a ride
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.classList.contains('riding')) keepLit(!!timer.end); });
+function railSync() { // after every change of room, timer or setting
+  const on = page === 'focus' && rideView() !== 'off', ses = inSession(), was = rail.on; if (!on) { if (was) { rail.on = false; rail.done = null; $('rail').getContext('2d').clearRect(0, 0, 1e5, 1e5); } }
+  else { if (!was) { rail.on = true; railStart(ses); rail.last = performance.now(); rail.quiet = ''; awake(); } else if (!ses && !rail.done && (rail.d > 0 || rail.seed !== 'r' + all('focus').length)) railStart(false); }
+  const riding = on && (ses || !!rail.done); document.body.classList.toggle('rail', on); document.body.classList.toggle('riding', riding); document.body.classList.toggle('waiting', riding && !timer.end); $('main').closest('.sheet').inert = riding; $('ride').hidden = !riding; if (!riding && document.fullscreenElement === document.documentElement && rail.full) document.exitFullscreen(); if (!riding) rail.full = false; keepLit(riding && !!timer.end);
+  if (!riding) { $('ride').innerHTML = ''; return; } const el = document.activeElement, lost = !el || el === document.body || !!el.closest?.('.sheet'), k = $('ride').contains(el) || el === document.body || !el ? el?.dataset?.k : null, inside = rideView() === 'in', task = mem.get(rail.done ? rail.done.taskId : timer.taskId)?.title || 'Quiet focus';
+  $('ride').innerHTML = rail.done ? ticketView(task) : `<div class="board ${settings().rideTime === false ? 'gone' : ''}"><b id="rideclock" role="timer" aria-live="off">${clock()}</b><small>${esc(task)}<br>${timer.end ? 'Next stop' : 'Resting. Next stop'}: ${esc(rail.next)}</small></div><div class="rbtns" role="group" aria-label="Your ride"><button class="main" data-a="run" data-k="ridego">${timer.end ? 'Pause' : 'Ride on'}</button><button data-a="finish" data-k="rideend">Finish early</button><button data-a="rideView" data-k="rideview">${inside ? 'See the train' : 'Sit by the window'}</button><button data-a="sound" data-k="ridesound" aria-pressed="${!!noise}">${noise ? 'Stop sound' : 'Play sound'}</button><button data-a="rideTime" data-k="ridetime">${settings().rideTime === false ? 'Show the time' : 'Hide the time'}</button><button data-a="rideFull" data-k="ridefull">Full screen</button><button data-a="go" data-v="today" data-k="rideleave">Leave room</button></div>`;
+  if (k) $('ride').querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); else if (lost) (rail.done ? $('ride').querySelector('.ticket') : $('ride')).focus({ preventScroll: true });
+}
+setInterval(() => { if (!rail.on) return; const e = $('rideclock'); if (e) e.textContent = clock(); }, 250);
+const ticketView = task => { const t = rail.done; return `<div class="ticketwrap"><div class="ticket" role="dialog" aria-label="Your ticket" tabindex="-1"><div class="tmain"><p class="tline">${esc(t.line)}</p><p class="tfrom">${esc(t.from)}<i aria-hidden="true"></i><span hidden> to </span>${esc(t.to)}</p><p class="tfor">${esc(task)}</p></div><div class="tstub"><b>${t.minutes}</b>${t.minutes === 1 ? 'minute' : 'minutes'}<small>${esc(nice(t.date, { month: 'short', day: 'numeric', year: 'numeric' }))}</small></div><span class="tstamp" aria-hidden="true">${t.early ? 'Rested' : 'Arrived'}</span></div><p class="tsay">${t.early ? 'You got off early. Every minute still counts.' : `You have reached ${esc(t.to)}. It is on your map now.`}</p><div class="btns"><button class="main" data-a="rideDone" data-k="ridedone">Done</button>${t.early ? '' : '<button data-a="lineMap">See my map</button>'}</div></div>`; };
+function rideEnded(minutes, early, taskId) { // called when a session ends, before the timer is set back
+  if (!rail.on || !minutes) return; const n = rides().length - (early ? 0 : 1); rail.done = { minutes, early, taskId, date: today(), from: stopName(n - 1), to: early ? 'on the way' : stopName(n), line: LINES_[Math.floor(n / 12) % 5][0] };
+  if (early) { if (rail.v > 0 && !rail.brake) brake(false); const s = rail.stops.at(-1); if (s?.small && Math.abs(s.at - rail.d) < 1500) rail.done.to = s.name; } else if (rail.brake) rail.brake.t = Math.max(rail.brake.t, rail.brake.T - .4); if (noise && !early) bell();
+}
+function bell() { const c = noise; [[784, 0], [1047, .28]].forEach(([f, t]) => { for (const [m, g] of [[1, .13], [2.76, .035]]) { const o = c.createOscillator(), a = c.createGain(); o.frequency.value = f * m; a.gain.setValueAtTime(0, c.currentTime + t); a.gain.linearRampToValueAtTime(g * loud() * 1.6, c.currentTime + t + .012); a.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t + 2.2); o.connect(a).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + 2.3); } }); }
+Object.assign(ACT, {
+  rideView() { put({ ...settings(), ride: rideView() === 'in' ? 'out' : 'in' }); rail.steam = []; render(); },
+  rideTime() { put({ ...settings(), rideTime: settings().rideTime === false }); railSync(); },
+  async rideFull() { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); rail.full = true; } } catch { toast('Full screen is not available here. Try the F11 key.'); } },
+  rideDone() { rail.done = null; railStart(false); render(); $('main').querySelector('[data-k=run]')?.focus({ preventScroll: true }); },
+  lineMap() { lineAt = Math.floor(Math.max(0, rides().length - 1) / 12); drawLine(); if (!$('line').open) $('line').showModal(); $('line').querySelector('[data-k=lineclose]').focus({ preventScroll: true }); },
+  lineMove({ v }) { lineAt = Math.max(0, Math.min(Math.floor(rides().length / 12), lineAt + +v)); drawLine(+v); },
+  lineClose() { $('line').close(); }
+});
+CHANGE.ride = e => { put({ ...settings(), ride: e.value }); render(); };
+
+/* ---------- the map of every station reached ---------- */
+let lineAt = 0;
+function drawLine(dir = 0) {
+  const r = rides(), n = r.length, [name, col, kind] = LINES_[lineAt % 5], got = r.slice(lineAt * 12, lineAt * 12 + 12), W = 1040, H = 440, R = rng('line' + lineAt % 5), at = i => { const row = Math.floor(i / 4), k = i % 4; return [row % 2 ? 890 - k * 236 : 150 + k * 236, 96 + row * 118 + Math.sin(i * 1.9) * 12]; }, pts = [...Array(12)].map((_, i) => at(i));
+  const way = m => pts.slice(0, m).map(([x, y], i) => { if (!i) return `M${lineAt ? x - 110 : x - 96} ${y}L${x} ${y}`; const [a, b] = pts[i - 1]; return Math.floor(i / 4) === Math.floor((i - 1) / 4) ? `C${(a + x) / 2} ${b} ${(a + x) / 2} ${y} ${x} ${y}` : `C${a + (Math.floor(i / 4) % 2 ? 130 : -130)} ${b} ${x + (Math.floor(i / 4) % 2 ? 130 : -130)} ${y} ${x} ${y}`; }).join('');
+  const land = { meadow: ['#cfe3a9', '#b7d48c'], lake: ['#cfe2c0', '#a9d3da'], forest: ['#b7d1a4', '#93b984'], mountain: ['#d8d4c6', '#bcb7b8'], sea: ['#eadfba', '#a5cfe0'] }[kind], far = (x, y) => pts.every(([a, b]) => Math.hypot((x - a) * .62, y - b) > 52);
+  let art = `<rect width="${W}" height="${H}" fill="${land[0]}"/>`; for (let i = 0; i < 11; i++) art += `<ellipse cx="${R(0, W).toFixed()}" cy="${R(0, H).toFixed()}" rx="${R(70, 190).toFixed()}" ry="${R(18, 46).toFixed()}" fill="${land[1]}" opacity=".55"/>`;
+  for (let i = 0; i < 120; i++) { const x = R(10, W - 10), y = R(30, H - 8), s = R(9, 17); if (!far(x, y)) continue; art += kind === 'mountain' && i % 3 ? `<path d="M${x - s * 1.5} ${y}L${x} ${y - s * 2}L${x + s * 1.5} ${y}Z" fill="#8f8ca0"/><path d="M${x - s * .5} ${y - s * 1.3}L${x} ${y - s * 2}L${x + s * .5} ${y - s * 1.3}L${x} ${y - s}Z" fill="#fff"/>` : (kind === 'sea' || kind === 'lake') && i % 2 ? `<path d="M${x - s} ${y}q${s / 2}-5 ${s} 0t${s} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>` : kind === 'forest' || i % 3 === 0 ? `<path d="M${x - s * .6} ${y}L${x} ${y - s * 1.7}L${x + s * .6} ${y}Z" fill="#4f7f58"/>` : `<circle cx="${x}" cy="${y - s * .7}" r="${s * .6}" fill="#79a75c"/><path d="M${x} ${y - s * .4}v${s * .5}" stroke="#6b4630" stroke-width="2.2"/>`; }
+  const last = Math.min(got.length, 12), dots = pts.map(([x, y], i) => { const f = got[i], up = i % 2 && i !== last - 1 ? -26 : 38; return `<g class="stn ${f ? 'on' : ''}" ${f ? `data-tip="${esc(`${nice(f.date, { month: 'short', day: 'numeric', year: 'numeric' })}, ${plural(f.minutes, 'minute')}. ${mem.get(f.taskId)?.title || 'Quiet focus'}`)}"` : ''} style="--i:${i}"><circle cx="${x}" cy="${y}" r="13" fill="${f ? '#fffaf0' : '#e9e4d6'}" stroke="${f ? col : '#a49c8c'}" stroke-width="5"/>${f ? `<circle cx="${x}" cy="${y}" r="5" fill="${col}"/>` : ''}<text x="${x}" y="${y + up}" text-anchor="middle" font-size="16" ${f ? 'font-weight="700"' : 'opacity=".62"'}>${esc(STOPS[lineAt % 5][i])}</text></g>`; }).join('');
+  const [tx, ty] = last ? pts[last - 1] : [pts[0][0] - 74, pts[0][1]], here = lineAt === Math.floor(Math.max(0, n - 1) / 12), mins = all('focus').reduce((s, f) => s + f.minutes, 0);
+  $('line').innerHTML = `<div class="linebox"><div class="bar"><h2>${name}</h2><span class="soft">${n ? `${plural(n, 'station')} reached, ${hours(mins)} of focus` : 'Your first ride goes to Lakeside'}</span><button data-a="lineMove" data-v="-1" data-k="lineprev" ${lineAt ? '' : 'disabled'} aria-label="The line before">←</button><button data-a="lineMove" data-v="1" data-k="linenext" ${lineAt < Math.floor(n / 12) ? '' : 'disabled'} aria-label="The next line">→</button><button data-a="lineClose" data-k="lineclose">Close</button></div><svg class="${dir > 0 ? 'fromR' : dir < 0 ? 'fromL' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}: ${last} of 12 stations reached">${art}<path d="${way(12)}" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linecap="round" opacity=".85"/><path d="${way(12)}" fill="none" stroke="#a49c8c" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>${last ? `<path class="trav" pathLength="1" d="${way(last)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>` : ''}${dots}${here ? `<g class="minit" transform="translate(${tx} ${ty})"><g><path d="M-38-32h30v18h-30Z" fill="#b9483e"/><path d="M-41-36h36v5h-36Z" fill="#6b5c58"/><path d="M-34-29h7v7h-7Zm11 0h7v7h-7Z" fill="#ffe3a0"/><path d="M-3-34h12v20H-3Z" fill="#2f6684"/><path d="M9-28h17v14H9Z" fill="#3a7596"/><path d="M19-38h5v11h-5Z" fill="#26303c"/><path d="M0-31h6v7H0Z" fill="#ffe3a0"/><g fill="#2b2833"><circle cx="-31" cy="-13" r="4"/><circle cx="-15" cy="-13" r="4"/><circle cx="3" cy="-13" r="4.5"/><circle cx="17" cy="-13" r="4.5"/></g></g></g>` : ''}</svg>
+    ${got.length ? `<div class="scrollx"><table><thead><tr><th scope="col">Station</th><th scope="col">Day</th><th scope="col">Minutes</th><th scope="col">Worked on</th></tr></thead><tbody>${got.map((f, i) => `<tr><th scope="row">${STOPS[lineAt % 5][i]}</th><td>${esc(nice(f.date, { month: 'short', day: 'numeric', year: 'numeric' }))}</td><td>${f.minutes}</td><td>${esc(mem.get(f.taskId)?.title || 'Quiet focus')}</td></tr>`).reverse().join('')}</tbody></table></div>` : ''}</div>`;
+}
 /* ---------- undo: the last thing deleted can be brought back ---------- */
 let lastUndo = null;
 function undoable(text, act, pdf = null) {
@@ -3446,7 +3819,7 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.hd) { if (e.tar
   } catch (e) { db = null; if (e?.name === 'VersionError') toast('This is an old copy of Life OS. Your data is safe: open the newest file instead.', 60000); }
   if (db && mem.has('settings') && !settings().living) put({ ...settings(), scene: 'auto', living: true }); // the window now follows the real sky, once, after this update
   if (!location.hash.startsWith('#read=')) fromAddress();
-  quotesReady = true; writing(); bringPaper(); render(); route(); document.fonts?.ready.then(placeQuote); { const o = new ResizeObserver(placeQuote); o.observe($('scene')); o.observe($('greet').parentNode); } lampsLater(); fetchWeather();
+  quotesReady = true; document.fonts?.load('600 20px "Zen Maru Gothic"').then(() => rail.pics.clear(), () => {}); writing(); bringPaper(); render(); route(); document.fonts?.ready.then(placeQuote); { const o = new ResizeObserver(placeQuote); o.observe($('scene')); o.observe($('greet').parentNode); } lampsLater(); fetchWeather();
   new ResizeObserver(paint).observe($('paint'));
   requestAnimationFrame(animate);
   if (canFolder()) loadFolder().then(() => { setTimeout(minutely, 4000); setInterval(minutely, 60000); }).catch(() => {});
