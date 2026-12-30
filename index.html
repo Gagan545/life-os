@@ -713,6 +713,17 @@ textarea[data-c=journal],textarea[data-c=ntext]{line-height:2.1rem;padding:.35re
 .qlist button{flex:none}
 .qlist .love{padding:.45rem .6rem;border-color:transparent}
 @media(max-width:560px){.qlist li{flex-wrap:wrap}.qlist .t{flex-basis:100%}}
+/* ---------- update 10: fewer rooms, and three tabs in the library ---------- */
+@media(min-width:1180px){nav.few{gap:.2rem}nav.few button{padding:.4rem .6rem}}
+.libtabs{display:flex;gap:.3rem;margin:0 0 1.5rem;border-bottom:2px solid var(--line)}
+.libtabs button{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem 1.05rem .55rem .7rem;border:0;border-radius:12px 12px 0 0;background:none;font-size:1.05rem;color:var(--soft);position:relative;transition:color .2s,background .2s}
+.libtabs svg{width:32px;height:32px;flex:none;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.libtabs button:hover svg{transform:translateY(-3px) rotate(-4deg)}
+.libtabs button::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:-2px;height:4px;border-radius:4px;background:var(--accent);transform:scaleX(0);transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.libtabs button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.libtabs button[aria-pressed=true]::after{transform:none}
+.libtabs small{color:var(--soft);font-weight:400;font-size:.9rem}
+@media(max-width:560px){.libtabs{gap:0}.libtabs button{flex:1;flex-direction:column;gap:.15rem;padding:.4rem .2rem .55rem;font-size:.95rem;min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -875,7 +886,7 @@ const VIEW = {
     const stale = Date.now() - (last || first) > 14 * 864e5;
     const calmDay = !late.length && hs.length + now.length > 0 && hs.every(h => isDone(h.id, t)) && now.every(x => x.done);
     return `${stale ? `<div class="note">It has been more than two weeks since your last backup. <button data-a="export">Export backup</button></div>` : ''}
-    ${folderNote()}${dayArc()}
+    ${updateNote()}${folderNote()}${dayArc()}
     ${calmDay ? `<div class="alldone"><svg viewBox="0 0 74 66" aria-hidden="true"><path d="M6 60q31-14 62 0Z" fill="#7fb865"/><path d="M22 54V36h26v18Z" fill="#f8ecd2"/><path d="M16 38 27 21h16l11 17Z" fill="#b0523d"/><path class="glowing" d="M27 40h6v6h-6Zm11 0h6v6h-6Z" fill="#ffcf5e"/><path d="M57 14q-7-9-11-2 0 6 11 12 11-6 11-12-4-7-11 2Z" fill="#e8697f"/></svg><span>Everything for today is done. The rest of the day is yours.</span></div>` : ''}
     ${currentBook() ? `<section><h2>Continue reading</h2>${nowReading(currentBook())}</section>` : ''}
     <section><h2>Habits</h2>${hs.length ? `<div class="blooms">${hs.map(h => bloomCard(h, t)).join('')}</div>` : '<p class="soft">Nothing is scheduled for today.</p><button data-a="go" data-v="habits">Set up a habit</button>'}</section>
@@ -936,7 +947,7 @@ const VIEW = {
       <form data-f="city"><input type="text" name="city" data-k="city" required maxlength="80" placeholder="${p ? 'Another city' : 'Your city'}" aria-label="City" autocomplete="off"><button class="${p ? '' : 'main'}">Find city</button></form><div class="chips" id="cities" role="status"></div>
       ${p ? '<button class="plain" data-a="noCity">Stop using my city</button>' : ''}
       <p class="soft">Weather data by <a class="mt" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>. Only the city and its map position are sent there. Everything else stays in this browser, and the rest of your home works without internet.</p></section>
-      ${quoteSettings()}<section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
+      ${quoteSettings()}${roomSettings()}<section class="group"><h2>Reading</h2><label class="field">Books open as<select data-c="readmode" data-k="readmode"><option value="book" ${s.readMode === 'scroll' ? '' : 'selected'}>An open book with turning pages</option><option value="scroll" ${s.readMode === 'scroll' ? 'selected' : ''}>Scrolling pages</option></select></label><label class="check"><input type="checkbox" data-c="pagesound" ${s.pageSound ? 'checked' : ''}>Play a soft paper sound when a page turns</label></section>
       ${appBox()}<section class="group"><h2>Automatic backup</h2>${folderBox()}</section>
       <section class="group"><h2>Backup by hand</h2><p>Your information lives only in this browser. Export a copy regularly and keep it somewhere else, such as a USB drive.</p>
       <p class="soft">${s.lastBackup ? 'Last export: ' + esc(new Date(s.lastBackup).toLocaleString()) : 'You have not exported a backup yet.'}</p>
@@ -950,13 +961,14 @@ const VIEW = {
 
 let drawn = '', roomT;
 function render() {
+  tidyRoom();
   const el = document.activeElement, k = el?.dataset?.k, caret = el?.matches?.('textarea,[type=text],[type=search],input:not([type])') ? [el.selectionStart, el.selectionEnd] : null;
   // redrawing a room must not throw away a half-typed task or habit
   const form = drawn === page && $('main').querySelector('form'), draft = form && [...$('main').querySelectorAll('form :is(input,textarea,select)')].map(x => [x.value, x.checked]);
   document.body.classList.toggle('focus', page === 'focus'); document.body.classList.toggle('library', page === 'library');
   const GEAR = ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.300"/><circle cx="9" cy="17" r="2.300"/>');
-  const small = ['today', 'planner', 'journal', 'library', 'notes']; // the rooms a phone shows at the bottom; the rest are under More
-  $('nav').innerHTML = Object.entries(PAGES).map(([v, l]) => `<button ${small.includes(v) ? '' : `class="xt${v === 'settings' ? ' icon' : ''}"`} data-a="go" data-v="${v}" data-k="nav${v}" ${v === page ? 'aria-current="page"' : ''}${v === 'settings' ? ` aria-label="Settings" title="Settings">${GEAR}` : `>${l}`}</button>`).join('')
+  const small = ['today', 'planner', 'journal', 'library', oldRooms() ? 'notes' : 'habits']; $('nav').classList.toggle('few', !oldRooms()); // the rooms a phone shows at the bottom; the rest are under More
+  $('nav').innerHTML = rooms().map(([v, l]) => `<button ${small.includes(v) ? '' : `class="xt${v === 'settings' ? ' icon' : ''}"`} data-a="go" data-v="${v}" data-k="nav${v}" ${v === page ? 'aria-current="page"' : ''}${v === 'settings' ? ` aria-label="Settings" title="Settings">${GEAR}` : `>${l}`}</button>`).join('')
     + `<button class="find icon" data-a="search" data-k="navfind" aria-label="Search everything" title="Search everything (Ctrl+K)">${ico('<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>')}</button><button class="more" data-a="rooms" data-k="navmore" ${small.includes(page) ? '' : 'aria-current="page"'}>More</button>`;
   $('main').innerHTML = (db ? '' : '<div class="note">This browser is blocking storage, so nothing you write here will be kept. Try a normal, non-private window.</div>') + VIEW[page]();
   const m = $('main'); if (drawn !== page) { m.classList.remove('arrive'); void m.offsetWidth; m.classList.add('arrive'); clearTimeout(roomT); roomT = setTimeout(() => m.classList.remove('arrive'), 2600); } // a gentle entrance, once per room
@@ -1085,7 +1097,7 @@ async function importAll(file, folderFiles = null) {
 
 /* ---------- actions ---------- */
 const ACT = {
-  go(d) { page = d.v; desk.open = vault.open = garden.open = trip.event = null; desk.fx = vault.fx = garden.fx = trip.fx = 'enter'; if (page === 'library') { lib.at = null; lib.fx = 'enter'; } render(); if (page !== 'focus') scrollTo(0, 0); },
+  go(d) { page = d.v; desk.open = vault.open = garden.open = trip.event = null; desk.fx = vault.fx = garden.fx = trip.fx = 'enter'; if (page === 'library') { lib.at = null; lib.fx = 'enter'; lib.tab = 'shelf'; if (!oldRooms()) vault.q = vault.tag = ''; } render(); if (page !== 'focus') scrollTo(0, 0); },
   habit({ id, d }) { isDone(id, d) ? drop(logId(id, d)) : put({ id: logId(id, d), type: 'habitlog', habitId: id, date: d }); render(); },
   task({ id }) { const t = mem.get(id); put({ ...t, done: !t.done, doneAt: t.done ? null : Date.now() }); render(); },
   toToday({ id }) { put({ ...mem.get(id), date: today() }); render(); },
@@ -1364,7 +1376,7 @@ async function addPdfs(files) {
       } catch (e) { bad.push(`${f.name}: ${why(e)}`); }
     }
   } finally { adding = false; }
-  if (added.length) { lib.filter = 'all'; lib.at = Math.floor(shelfList().findIndex(b => b.id === added.at(-1)) / CASE); added.forEach(id => lib.fresh.add(id)); if (page === 'library') render(); }
+  if (added.length) { lib.tab = 'shelf'; lib.filter = 'all'; lib.at = Math.floor(shelfList().findIndex(b => b.id === added.at(-1)) / CASE); added.forEach(id => lib.fresh.add(id)); if (page === 'library') render(); }
   toast((added.length ? `${plural(added.length, 'book')} added. ` : '') + (bad.length ? 'Not added: ' + bad.join('; ') + '.' : ''), bad.length ? 12000 : 4500);
 }
 async function storePdf(b, file) { // the book and its PDF are saved together, or not at all
@@ -1402,7 +1414,7 @@ Object.assign(ACT, {
   freePdf() { if (!confirm('Remove the PDF from this browser? The book, your page, highlights and reading record stay.')) return; const id = cardId; write((s, f) => f.delete(id), true).then(ok => { if (ok) { pdfs.delete(id); card(); render(); } }); },
   delBook() {
     const id = cardId, b = mem.get(id);
-    if (!confirm(`Delete "${b.title}" with its PDF, page, highlights and page notes? Its highlights will also leave your vault.${b.status === 'finished' ? ' It will also disappear from your yearly count.' : ''} This cannot be undone.`)) return;
+    if (!confirm(`Delete "${b.title}" with its PDF, page, highlights and page notes? Its highlights will be deleted too.${b.status === 'finished' ? ' It will also disappear from your yearly count.' : ''} This cannot be undone.`)) return;
     const gone = [id, ...[...mem.values()].filter(x => x.bookId === id).map(x => x.id)], cut = new Set(gone); all('link').forEach(l => { if (cut.has(l.a) || cut.has(l.b)) gone.push(l.id); });
     gone.forEach(x => mem.delete(x)); pdfs.delete(id); write((s, f) => { gone.forEach(x => s.delete(x)); f.delete(id); }, true); $('card').close(); render();
   }
@@ -1906,7 +1918,7 @@ const THINGS = {
   note: { many: 'Notes', label: () => 'Note', name: x => x.title || first(x.text) || 'Untitled note', body: x => x.text, go: x => { page = 'notes'; desk.open = x.id; }, icon: '<path d="M6 3h9l4 4v14H6ZM9 11h7M9 15h7"/>' },
   idea: { many: 'Vault', label: x => KINDS[x.kind], name: x => first(x.text), body: x => x.text, more: x => x.source, go: x => { page = 'vault'; vault.open = x.id; }, icon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11Z"/>' },
   highlight: { many: 'Highlights', label: () => 'Highlight', name: x => first(x.text), body: x => x.text + (x.note ? '\n' + x.note : ''), more: x => mem.get(x.bookId)?.title, go: x => { page = 'vault'; vault.open = x.id; }, icon: '<path d="M4 20h16M7 15l8-11 4 3-8 11H7Z"/>' },
-  book: { many: 'Books', label: () => 'Book', name: x => x.title, body: x => x.author, go: x => { page = 'library'; lib.filter = 'all'; lib.at = Math.floor(shelfList().indexOf(x) / CASE); }, then: x => openCard(x.id), icon: '<path d="M5 4h11q3 0 3 3v13H8q-3 0-3-3ZM5 17q0-2 3-2h11"/>' },
+  book: { many: 'Books', label: () => 'Book', name: x => x.title, body: x => x.author, go: x => { page = 'library'; lib.tab = 'shelf'; lib.filter = 'all'; lib.at = Math.floor(shelfList().indexOf(x) / CASE); }, then: x => openCard(x.id), icon: '<path d="M5 4h11q3 0 3 3v13H8q-3 0-3-3ZM5 17q0-2 3-2h11"/>' },
   booknote: { many: 'Page notes', label: () => 'Page note', name: x => first(x.text), body: x => x.text, more: x => mem.get(x.bookId)?.title, go: x => { if (!visit(x)) THINGS.book.go(mem.get(x.bookId)); }, then: x => pdfs.has(x.bookId) || openCard(x.bookId), icon: '<path d="M5 19l1-4L16 5l3 3L9 18Z"/>' },
   journal: { many: 'Journal', label: () => 'Journal', name: x => nice(x.date, { year: 'numeric', month: 'long', day: 'numeric' }), body: x => x.text, go: x => { page = 'journal'; journalDay = x.date; }, icon: '<path d="M6 3h12v18H6ZM9 3v18M12 8h3"/>' },
   task: { many: 'Tasks', label: () => 'Task', name: x => x.title, body: () => '', more: x => (x.date ? nice(x.date, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Someday') + (x.done ? ', done' : ''), go: x => { page = 'planner'; if (x.date) { selDay = x.date; month = x.date.slice(0, 7); } }, icon: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>' },
@@ -1970,9 +1982,9 @@ function find() {
   const score = x => (w.length && w.every(k => inside(x).head.includes(k)) ? 1e15 : 0) + (x.updatedAt || 0);
   const groups = new Map(); found.map(x => [score(x), x]).sort((a, b) => b[0] - a[0]).forEach(([, x]) => { const t = x.type; groups.has(t) || groups.set(t, []); groups.get(t).push(x); });
   const cap = w.length ? 8 : 3; // before typing, offer the latest few of each kind
-  $('hits').innerHTML = [...groups].map(([t, l]) => `<h3>${THINGS[t].many}${w.length ? ` <span class="soft">${l.length}</span>` : ''}</h3>${l.slice(0, finder.wide === t ? 200 : cap).map(x => { const s = thing(x), b = s.body(x), show = b && first(b) !== s.name(x) ? marked(b, w) : ''; return `<button class="hit" data-a="${pick ? 'choose' : 'open'}" data-id="${esc(x.id)}">${iconOf(x)}<span>${marked(s.name(x), w)}${show ? `<small>${show}</small>` : ''}${s.more?.(x) ? `<small>${marked(s.more(x), w)}</small>` : ''}</span></button>`; }).join('')}${w.length && l.length > cap && finder.wide !== t ? `<button class="plain" data-a="findMore" data-v="${t}">Show all ${l.length}</button>` : ''}`).join('')
-    || `<p class="soft">${w.length ? 'Nothing found.' : 'Search your notes, vault, highlights, books, journal, tasks, habits, goals and moments.'}</p>`;
-  if (pick && q.trim()) $('hits').insertAdjacentHTML('beforeend', `<button class="hit" data-a="chooseNew">${ico(THINGS[finder.only ? 'task' : 'note'].icon)}<span>Create a new ${finder.only ? 'task for today' : 'note'} called “${esc(first(q, 60))}”</span></button>`);
+  $('hits').innerHTML = [...groups].map(([t, l]) => `<h3>${t === 'idea' && !oldRooms() ? l.every(x => x.kind === 'quote') ? 'Quotes' : 'Quotes and ideas' : THINGS[t].many}${w.length ? ` <span class="soft">${l.length}</span>` : ''}</h3>${l.slice(0, finder.wide === t ? 200 : cap).map(x => { const s = thing(x), b = s.body(x), show = b && first(b) !== s.name(x) ? marked(b, w) : ''; return `<button class="hit" data-a="${pick ? 'choose' : 'open'}" data-id="${esc(x.id)}">${iconOf(x)}<span>${marked(s.name(x), w)}${show ? `<small>${show}</small>` : ''}${s.more?.(x) ? `<small>${marked(s.more(x), w)}</small>` : ''}</span></button>`; }).join('')}${w.length && l.length > cap && finder.wide !== t ? `<button class="plain" data-a="findMore" data-v="${t}">Show all ${l.length}</button>` : ''}`).join('')
+    || `<p class="soft">${w.length ? 'Nothing found.' : (oldRooms() ? 'Search your notes, vault, highlights, books, journal, tasks, habits, goals and moments.' : 'Search your books, quotes, highlights, journal, tasks, habits, goals and moments.')}</p>`;
+  if (pick && q.trim() && (finder.only || oldRooms())) $('hits').insertAdjacentHTML('beforeend', `<button class="hit" data-a="chooseNew">${ico(THINGS[finder.only ? 'task' : 'note'].icon)}<span>Create a new ${finder.only ? 'task for today' : 'note'} called “${esc(first(q, 60))}”</span></button>`);
   finder.at = 0; aim(0);
 }
 function aim(d) { const l = [...$('hits').querySelectorAll('.hit')]; if (!l.length) return; finder.at = (finder.at + d + l.length) % l.length; l.forEach((e, i) => e.classList.toggle('on', i === finder.at)); if (d) l[finder.at].scrollIntoView({ block: 'nearest' }); }
@@ -1991,7 +2003,7 @@ function slips(list, st, room) {
     return `<button class="slip k-${k}${st.fresh === x.id ? ' new' : ''}" style="--i:${i}" data-a="open" data-id="${esc(x.id)}">${x.type === 'note' ? `<strong>${w.length ? marked(nameOf(x), w) : esc(nameOf(x))}</strong>${x.title ? `<p>${marked(x.text, w, 200)}</p>` : ''}` : `<p class="${k === 'quote' || k === 'highlight' ? 'q' : ''}">${marked(x.text, w, 340)}</p>${x.note ? `<p>${marked(x.note, w, 160)}</p>` : ''}`}${foot.map(f => `<small>${w.length ? marked(f, w) : esc(f)}</small>`).join('')}</button>`;
   }).join('');
   st.fresh = null;
-  return l.length ? `<div class="papers ${fx}">${out}</div>${l.length > st.cap ? `<button data-a="moreSlips" data-st="${room}">Show more (${l.length - st.cap} left)</button>` : ''}` : `<p class="soft">${st.q || st.tag ? 'Nothing found.' : room === 'notes' ? 'Your notes will be kept here.' : vault.drawer === 'highlight' ? 'Highlight something in a book and it appears here by itself.' : 'This drawer is empty.'}</p>`;
+  return l.length ? `<div class="papers ${fx}">${out}</div>${l.length > st.cap ? `<button data-a="moreSlips" data-st="${room}">Show more (${l.length - st.cap} left)</button>` : ''}` : `<p class="soft">${st.q || st.tag ? 'Nothing found.' : room === 'notes' ? 'Your notes will be kept here.' : vault.drawer === 'highlight' ? 'Highlight something in a book and it appears here by itself.' : oldRooms() ? 'This drawer is empty.' : 'Your own quotes will be kept here.'}</p>`;
 }
 const noteList = () => slips(all('note').sort((a, b) => !!b.pinned - !!a.pinned || b.updatedAt - a.updatedAt), desk, 'notes');
 const vaultItems = () => [...all('idea'), ...all('highlight')].filter(x => vault.drawer === 'all' || (x.type === 'idea' ? x.kind : x.type) === vault.drawer).sort((a, b) => b.createdAt - a.createdAt);
@@ -2001,7 +2013,7 @@ const when = x => `<p class="soft">Written ${esc(nice(key(new Date(x.createdAt))
 VIEW.notes = () => {
   if (desk.open) {
     const x = mem.get(desk.open) || { id: desk.open, title: '', text: '', tags: [] };
-    return `<section><div class="bar"><button data-a="leave" data-st="notes" data-k="leave">← All notes</button><h2></h2>${mem.has(x.id) ? `<button data-a="pin" data-id="${esc(x.id)}" data-k="pin" aria-pressed="${!!x.pinned}">${x.pinned ? 'Unpin' : 'Pin'}</button><button class="plain" data-a="delThing" data-id="${esc(x.id)}">Delete</button>` : ''}</div>
+    return `<section><div class="bar"><button data-a="leave" data-st="notes" data-k="leave">← ${oldRooms() ? 'All notes' : 'Back to Today'}</button><h2></h2>${mem.has(x.id) ? `<button data-a="pin" data-id="${esc(x.id)}" data-k="pin" aria-pressed="${!!x.pinned}">${x.pinned ? 'Unpin' : 'Pin'}</button><button class="plain" data-a="delThing" data-id="${esc(x.id)}">Delete</button>` : ''}</div>
       <input class="big" data-c="ntitle" data-id="${esc(x.id)}" data-k="ntitle" maxlength="200" placeholder="Title" aria-label="Title" value="${esc(x.title)}">
       <textarea class="writing" rows="12" data-c="ntext" data-id="${esc(x.id)}" data-k="ntext" aria-label="Note" placeholder="Write here">\n${esc(x.text)}</textarea>${x.createdAt ? when(x) : '<p class="soft">Saved as you type.</p>'}
       ${tagField(x)}${linkBox(x.id)}</section>`;
@@ -2014,10 +2026,10 @@ VIEW.vault = () => {
   const x = vault.open && mem.get(vault.open);
   if (x) {
     const hl = x.type === 'highlight', b = hl && mem.get(x.bookId), k = hl ? 'highlight' : x.kind;
-    return `<section class="k-${k}"><div class="bar"><button data-a="leave" data-st="vault" data-k="leave">← Back to the vault</button><h2></h2><button class="plain" data-a="delThing" data-id="${esc(x.id)}">Delete</button></div>
+    return `<section class="k-${k}"><div class="bar"><button data-a="leave" data-st="vault" data-k="leave">← ${oldRooms() ? 'Back to the vault' : has(TABS, k) ? `Back to ${TABS[k][0].toLowerCase()}` : 'Back to the library'}</button><h2></h2><button class="plain" data-a="delThing" data-id="${esc(x.id)}">Delete</button></div>
       ${hl ? `<blockquote class="quoted">${esc(x.text)}</blockquote><p>From <button class="chip" data-a="open" data-id="${esc(x.bookId)}"><span>${esc(b?.title || 'a deleted book')}</span></button>, page ${x.page}</p>${pdfs.has(x.bookId) ? `<p><button class="main" data-a="visit" data-id="${esc(x.id)}">Open page ${x.page} in the book</button></p>` : ''}
         <label class="field" style="max-width:none">My note<textarea rows="4" data-c="hnote" data-id="${esc(x.id)}" data-k="hnote">\n${esc(x.note)}</textarea></label><p><button data-a="hlQuote" data-id="${esc(x.id)}">Add to my quotes</button></p>`
-      : `<label class="field">Drawer<select data-c="kind" data-id="${esc(x.id)}" data-k="kind">${Object.entries(KINDS).map(([v, l]) => `<option value="${v}" ${x.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      : `<label class="field" ${!oldRooms() && x.kind === 'quote' ? 'style="display:none"' : ''}>Drawer<select data-c="kind" data-id="${esc(x.id)}" data-k="kind">${Object.entries(KINDS).map(([v, l]) => `<option value="${v}" ${x.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <textarea class="writing" style="min-height:9rem" rows="6" data-c="itext" data-id="${esc(x.id)}" data-k="itext" aria-label="Text">\n${esc(x.text)}</textarea>
         <label class="field" style="max-width:none;margin-top:.8rem">Who said it, or where it is from<input data-c="isource" data-id="${esc(x.id)}" data-k="isource" maxlength="300" value="${esc(x.source)}"></label>${x.kind === 'quote' ? skyBox(x) : ''}`}
       ${tagField(x)}${linkBox(x.id)}${when(x)}</section>`;
@@ -2066,7 +2078,7 @@ Object.assign(ACT, {
   findMore({ v }) { finder.wide = v; find(); },
   search() { openFinder(); },
   closeDialog(d, el) { el.closest('dialog').close(); },
-  rooms() { $('links').innerHTML = `<div class="rooms">${Object.entries(PAGES).map(([v, l]) => `<button data-a="goRoom" data-v="${v}" ${v === page ? 'class="main"' : ''}>${l}</button>`).join('')}<button data-a="goSearch">Search everything</button></div>`; $('links').showModal(); },
+  rooms() { $('links').innerHTML = `<div class="rooms">${rooms().map(([v, l]) => `<button data-a="goRoom" data-v="${v}" ${v === page ? 'class="main"' : ''}>${l}</button>`).join('')}<button data-a="goSearch">Search everything</button></div>`; $('links').showModal(); },
   goRoom({ v }) { $('links').close(); ACT.go({ v }); },
   goSearch() { $('links').close(); openFinder(); },
   visit({ id }) { visit(mem.get(id)); },
@@ -2260,7 +2272,7 @@ const AWARDS = { // group: [title, icon, colour, unit, [[amount, name], ...]]
   book: ['Books finished', 'book', '#f0b45c', 'book', [[1, 'First book'], [5, 'A small stack'], [18, 'A full bookcase'], [50, 'Fifty books']]],
   pages: ['Pages read', 'book', '#e89a5a', 'page', [[100, 'Hundred pages'], [1000, 'Thousand pages'], [10000, 'Ten thousand pages']]],
   focus: ['Hours of focus', 'note', '#b7a5e8', 'hour', [[1, 'One quiet hour'], [25, 'Deep water'], [100, 'Hundred quiet hours']]],
-  vault: ['Things kept in the vault', 'idea', '#f3d25e', 'thing', [[1, 'First treasure'], [25, 'Full drawers'], [100, 'Hundred treasures']]],
+  vault: ['Quotes, highlights and ideas kept', 'idea', '#f3d25e', 'thing', [[1, 'First treasure'], [25, 'Full drawers'], [100, 'Hundred treasures']]],
   link: ['Links made', 'highlight', '#9ad0d8', 'link', [[1, 'First thread'], [25, 'Woven together']]],
   goal: ['Goals reached', 'goal', '#f29ab8', 'goal', [[1, 'First blossom'], [5, 'Flowering garden'], [12, 'Orchard']]]
 };
@@ -2887,11 +2899,11 @@ function homeQuotes() {
 }
 const quoteShelf = () => { const l = builtIn(), n = f => l.filter(f).length; return `<section><h2>Quotes from your home</h2><p class="soft">${quoteMode() === 'off' ? 'Quotes on Today are switched off in Settings.' : quoteMode() === 'mine' ? 'Settings is on “Only my own”, so these are resting.' : 'One quote a day appears on Today, from these and from your own.'} Loved ones and your own come back more often.</p>
   <div class="tabs" role="group" aria-label="Which quotes">${[['all', 'All', l.length], ['love', 'Loved', n(q => q.love)], ['off', 'Hidden', n(q => q.off)]].map(([v, t, c]) => `<button data-a="quoteTab" data-v="${v}" data-k="qt${v}" aria-pressed="${qv.show === v}">${t} ${c}</button>`).join('')}</div><div id="homequotes">${homeQuotes()}</div></section>`; };
-const skyBox = x => { const long = flat(x.text).length > SKYMAX; return `<label class="check"><input type="checkbox" data-c="qsky" data-id="${esc(x.id)}" data-k="qsky" ${x.sky === false ? '' : 'checked'}>Show this one on Today</label><p class="soft" id="qlong" ${long ? '' : 'hidden'}>It is longer than ${SKYMAX} letters, so it stays here in the vault.</p><p><button class="love" data-a="quoteLove" data-id="${esc(x.id)}" data-k="qlove" aria-pressed="${!!x.love}">${HEART}${x.love ? 'Loved' : 'Love it'}</button></p>`; };
+const skyBox = x => { const long = flat(x.text).length > SKYMAX; return `<label class="check"><input type="checkbox" data-c="qsky" data-id="${esc(x.id)}" data-k="qsky" ${x.sky === false ? '' : 'checked'}>Show this one on Today</label><p class="soft" id="qlong" ${long ? '' : 'hidden'}>It is longer than ${SKYMAX} letters, so it stays here with your quotes.</p><p><button class="love" data-a="quoteLove" data-id="${esc(x.id)}" data-k="qlove" aria-pressed="${!!x.love}">${HEART}${x.love ? 'Loved' : 'Love it'}</button></p>`; };
 const quoteSettings = () => { const m = quoteMode(), n = ownQuotes().filter(q => !q.off).length; return `<section class="group"><h2>Quotes</h2><label class="field">A quote each day on Today<select data-c="quotemode" data-k="quotemode">${[['mix', 'Yes, all of them'], ['mine', 'Only my own'], ['off', 'No quotes']].map(([v, l]) => `<option value="${v}" ${m === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>${m === 'mine' && !n ? '<p>You have no quotes of your own yet, so nothing is shown.</p>' : ''}<button data-a="myQuotes">Open my quotes</button></section>`; };
 function saveQuote(text, source) {
   text = flat(text); if (all('idea').some(x => x.kind === 'quote' && flat(x.text) === text)) return toast('This one is already in your quotes.');
-  put({ id: uid(), type: 'idea', kind: 'quote', text, source: source || '', tags: [] }); toast(text.length > SKYMAX ? 'Kept in your quotes. It is too long for Today, so it stays in the vault.' : 'Added to your quotes.');
+  put({ id: uid(), type: 'idea', kind: 'quote', text, source: source || '', tags: [] }); toast(text.length > SKYMAX ? 'Kept in your quotes. It is too long for Today, so it stays in your Library.' : 'Added to your quotes.');
 }
 const changeQuote = (key, o) => { const id = 'quote:' + key.slice(1), x = { ...(mem.get(id) || { id, type: 'quote', n: +key.slice(1) }), ...o }; for (const k of ['text', 'by']) if (x[k] === undefined) delete x[k]; if (!x.love && !x.off && x.text === undefined && x.by === undefined) return mem.has(id) && drop(id); put(x); };
 Object.assign(ACT, {
@@ -2903,7 +2915,7 @@ Object.assign(ACT, {
   quoteEdit({ id }) { const q = builtIn().find(q => q.key === id); if (!q) return; qv.edit = id; $('links').innerHTML = `<h2>Edit this quote</h2><label class="field" style="max-width:none">Words<textarea id="qtext" rows="3" maxlength="${SKYMAX}" style="min-height:6rem">\n${esc(q.text)}</textarea></label><label class="field" style="max-width:none">Who said it, or where it is from<input id="qby" maxlength="120" value="${esc(q.by)}"></label><div class="btns"><button class="main" data-a="quoteSave">Save</button>${q.changed ? '<button data-a="quoteBack">Use the original again</button>' : ''}<button data-a="closeDialog">Cancel</button></div>`; $('links').showModal(); },
   quoteSave() { const o = LINES.find(l => 'n' + l[0] === qv.edit), t = flat($('qtext').value), by = flat($('qby').value); if (!t) return toast('Please write the words first.'); changeQuote(qv.edit, { text: t === o[1] ? undefined : t, by: by === o[2] ? undefined : by }); $('links').close(); render(); },
   quoteBack() { changeQuote(qv.edit, { text: undefined, by: undefined }); $('links').close(); render(); },
-  myQuotes() { ACT.go({ v: 'vault' }); ACT.drawer({ v: 'quote' }); },
+  myQuotes() { if (!oldRooms()) { ACT.go({ v: 'library' }); return ACT.libTab({ v: 'quote' }); } ACT.go({ v: 'vault' }); ACT.drawer({ v: 'quote' }); },
   markQuote() { const k = reader.pick; if (!k) return; const t = k.id ? mem.get(k.id)?.text : k.got.map(g => g.text).join(' '); if (t) saveQuote(t, mem.get(reader.id)?.title); getSelection().removeAllRanges(); hidePop(); },
   hlQuote({ id }) { const x = mem.get(id); if (x) saveQuote(x.text, mem.get(x.bookId)?.title); }
 });
@@ -2912,6 +2924,35 @@ Object.assign(CHANGE, {
   qsky(e) { const x = mem.get(e.dataset.id); if (x) put({ ...x, sky: e.checked }); }
 });
 
+/* ---------- fewer rooms: Notes and Vault are put away, quotes and highlights live in the library ---------- */
+/* Nothing is deleted. Settings can bring both rooms back; then everything works as before. */
+const oldRooms = () => settings().oldRooms === true, rooms = () => Object.entries(PAGES).filter(([v]) => oldRooms() || v !== 'notes' && v !== 'vault');
+const TABS = { shelf: ['Bookshelf', '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9h7v23H7Z" fill="#c4574a"/><path d="M15 12h6v20h-6Z" fill="#e2ad4c"/><path d="m23 12 6-2 6 21-6 2Z" fill="#5f8f78"/><path d="M7 13h7M7 28h7M15 16h6M15 28h6" stroke="#fff3d6" stroke-width="1.500" opacity=".8"/><path d="M4 33h32v3H4Z" fill="#8a5a38"/></svg>'], quote: ['Quotes', art('quote')], highlight: ['Highlights', art('highlight')] };
+const keptAway = () => all('note').length + all('idea').filter(x => x.kind !== 'quote').length;
+function tidyRoom() { // an old address or an item from a hidden room still opens in a sensible place
+  if (oldRooms()) return;
+  if (page === 'vault') { const x = vault.open && mem.get(vault.open), k = x?.type === 'highlight' ? 'highlight' : x?.kind; page = 'library'; lib.tab = has(TABS, k) ? k : x ? 'shelf' : 'quote'; }
+  if (page === 'notes' && !desk.open) page = 'today';
+}
+const libTabs = () => `<div class="libtabs" role="group" aria-label="Library">${Object.entries(TABS).map(([v, [l, a]]) => { const n = v === 'shelf' ? all('book').length : v === 'quote' ? all('idea').filter(x => x.kind === 'quote').length : all('highlight').length; return `<button data-a="libTab" data-v="${v}" data-k="lt${v}" aria-pressed="${(lib.tab || 'shelf') === v}">${a}<span>${l}${n ? ` <small>${n}</small>` : ''}</span></button>`; }).join('')}</div>`;
+const shelfRoom = VIEW.library;
+VIEW.library = () => {
+  if (oldRooms()) return shelfRoom();
+  if (vault.open && mem.has(vault.open)) return VIEW.vault(); vault.open = null;
+  const t = has(TABS, lib.tab) ? lib.tab : 'shelf'; if (t === 'shelf') return libTabs() + shelfRoom();
+  vault.drawer = t; const l = vaultItems(), q = t === 'quote', many = l.length || q;
+  return `${libTabs()}<section><h2>${q ? 'My quotes' : 'Book highlights'}</h2>
+    ${q ? '<form class="capture" data-f="idea"><textarea name="text" data-k="newidea" maxlength="20000" required placeholder="A quote you love" aria-label="A quote you love"></textarea><input type="hidden" name="kind" value="quote"><input type="text" name="source" maxlength="300" placeholder="Who said it, if you like" aria-label="Who said it"><button class="main">Add quote</button></form>' : ''}
+    ${many ? `<div class="searchrow"><input type="search" data-c="vq" data-k="vq" placeholder="Search ${q ? 'quotes' : 'highlights'}" aria-label="Search ${q ? 'quotes' : 'highlights'}" value="${esc(vault.q)}"></div>${tagRow(l, vault, 'vault')}` : ''}<div id="vaultlist">${vaultList()}</div></section>${q ? quoteShelf() : ''}`;
+};
+const roomSettings = () => { const n = keptAway(); return `<section class="group"><h2>Rooms</h2><label class="check"><input type="checkbox" data-c="oldrooms" data-k="oldrooms" ${oldRooms() ? 'checked' : ''}>Show the Notes and Vault rooms</label>${!oldRooms() && n ? `<p>${plural(n, 'note or idea', 'notes and ideas')} you wrote there ${n === 1 ? 'is' : 'are'} still saved and in your backups.</p>` : ''}</section>`; };
+CHANGE.oldrooms = e => { put({ ...settings(), oldRooms: e.checked }); lib.tab = 'shelf'; render(); };
+ACT.libTab = ({ v }) => { lib.tab = v; lib.at = null; lib.fx = 'enter'; vault.q = vault.tag = ''; vault.cap = 60; vault.fx = 'enter'; render(); };
+
+/* a new version: offered at once, instead of waiting for the next start */
+let newer = false;
+const updateNote = () => newer ? '<div class="note">A new version of Life OS is ready. <button class="main" data-a="updateNow">Update now</button></div>' : '';
+ACT.updateNow = () => location.reload();
 /* ---------- undo: the last thing deleted can be brought back ---------- */
 let lastUndo = null;
 function undoable(text, act, pdf = null) {
@@ -3013,14 +3054,16 @@ let install = null; const online = location.protocol === 'https:' || ['localhost
 if (online) {
   const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); const i = document.createElement('link'); i.rel = 'icon'; i.href = 'icon-192.png'; document.head.append(i);
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (page === 'settings' && !typingNow()) render(); }); addEventListener('appinstalled', () => { install = null; toast('Life OS is installed.'); if (page === 'settings') render(); });
-  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(e => console.warn(e)); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('A new version of Life OS is ready. It opens next time you start the app.', 9000); }); }
+  if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; let seen = Date.now(), touched = false; for (const k of ['pointerdown', 'keydown']) addEventListener(k, () => touched = true, { once: true, capture: true });
+    navigator.serviceWorker.register('sw.js').then(r => { const look = () => { if (Date.now() - seen > 18e5) { seen = Date.now(); r.update().catch(() => {}); } }; setInterval(look, 6e5); document.addEventListener('visibilitychange', () => document.hidden || look()); }).catch(e => console.warn(e)); /* also looks while the app stays open */ navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || newer) return; newer = true; if (!touched && performance.now() < 2e4) return location.reload(); // just opened and nothing begun: show it straight away
+      toast(page === 'today' && !reader.id ? 'A new version of Life OS is ready.' : 'A new version of Life OS is ready. Press Update now on Today.', 9000); if (page === 'today' && !reader.id && !typingNow()) render(); }); }
 }
 const appBox = () => standalone() ? '' : `<section class="group webonly"><h2>Install as an app</h2>${install ? '<p>Life OS can live on this device like any other app, and works without internet.</p><button class="main" data-a="install">Install Life OS</button>' : online ? '<p>Open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>' : '<p>This copy is a file on your computer. To install it as an app, put it on your own web address first. The app package has the steps.</p>'}</section>`;
 /* each room is a step the back button can return to */
-const openState = () => ({ notes: desk, vault, goals: garden })[page], token = () => page + (openState()?.open ? '/' + encodeURIComponent(openState().open) : '');
+const openState = () => ({ notes: desk, vault, goals: garden, library: oldRooms() ? null : vault })[page], token = () => page + (openState()?.open ? '/' + encodeURIComponent(openState().open) : page === 'library' && !oldRooms() && lib.tab && lib.tab !== 'shelf' ? '/' + lib.tab : '');
 let placeNow = null;
 function remember() { if (reader.id || location.hash.startsWith('#read=')) return; const t = token(); if (t === placeNow) return; const start = placeNow === null; placeNow = t; if (location.hash !== '#' + t) history[start ? 'replaceState' : 'pushState'](null, '', '#' + t); }
-function fromAddress() { const [r, id] = location.hash.slice(1).split('/'); if (!Object.hasOwn(PAGES, r)) return false; let x = ''; try { x = decodeURIComponent(id || ''); } catch {} page = r; desk.open = vault.open = garden.open = trip.event = null; const s = openState(); if (s && mem.has(x)) s.open = x; placeNow = token(); return true; }
+function fromAddress() { const [r, id] = location.hash.slice(1).split('/'); if (!Object.hasOwn(PAGES, r)) return false; let x = ''; try { x = decodeURIComponent(id || ''); } catch {} page = r; desk.open = vault.open = garden.open = trip.event = null; const s = openState(); if (s && mem.has(x)) s.open = x; if (r === 'library') { lib.tab = has(TABS, x) ? x : { highlight: 'highlight', idea: 'quote' }[mem.get(x)?.type] || 'shelf'; if (vault.open && !['idea', 'highlight'].includes(mem.get(x)?.type)) vault.open = null; } tidyRoom(); placeNow = token(); return true; }
 addEventListener('popstate', () => { if (location.hash.startsWith('#read=') || location.hash.slice(1) === placeNow) return; for (const d of document.querySelectorAll('dialog[open]')) d.close(); if (fromAddress()) render(); });
 
 Object.assign(ACT, {
@@ -3034,7 +3077,7 @@ Object.assign(ACT, {
   dropMark({ id }) { const x = mem.get(id); if (!x) return; undoable(`${{ bookmark: 'Bookmark', highlight: 'Highlight', booknote: 'Note' }[x.type]} deleted.`, () => drop(id)); redraw(); },
   dropPick() { const id = reader.pick?.id; if (id) { undoable('Highlight deleted.', () => drop(id)); hidePop(); redraw(); } },
   async delBook() {
-    const id = cardId, b = mem.get(id); if (!b || !confirm(`Delete "${b.title}" with its PDF, page, highlights and page notes? Its highlights will also leave your vault.${b.status === 'finished' ? ' It will also disappear from your yearly count.' : ''}`)) return;
+    const id = cardId, b = mem.get(id); if (!b || !confirm(`Delete "${b.title}" with its PDF, page, highlights and page notes? Its highlights will be deleted too.${b.status === 'finished' ? ' It will also disappear from your yearly count.' : ''}`)) return;
     const blob = pdfs.has(id) ? await getFile(id).catch(() => null) : null;
     undoable('Book deleted.', () => { const gone = [id, ...[...mem.values()].filter(x => x.bookId === id).map(x => x.id)], cut = new Set(gone); all('link').forEach(l => { if (cut.has(l.a) || cut.has(l.b)) gone.push(l.id); }); gone.forEach(x => mem.delete(x)); pdfs.delete(id); write((s, f) => { gone.forEach(x => s.delete(x)); f.delete(id); }, true); }, blob && { id, blob }); lampsLater('book'); $('card').close(); render();
   },
