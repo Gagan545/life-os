@@ -47,6 +47,9 @@ GOOD TO KNOW
   automatic backup on.
 - The app works without internet. Only the weather needs it.
 
+Version with quotes
+
+
 
 UPDATING LATER
 Upload the new files over the old ones in the same repository. The app updates
