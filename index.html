@@ -357,34 +357,9 @@ mark{background:#ffe27a;color:#2a220c;border-radius:2px}
   .plate{font-size:.78rem;padding:.1rem .3rem}
 }
 
-/* ---------- goals: a garden that grows ---------- */
+/* ---------- goals ---------- */
 @media(min-width:861px){nav{gap:.1rem}nav button{padding:.4rem .29rem;font-size:.95rem}nav .icon{display:inline-flex;align-items:center;justify-content:center;min-width:30px}}
-.garden{position:relative;display:flex;flex-wrap:wrap;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:1.2rem}
-.plot{position:relative;flex:1 1 158px;display:grid;justify-items:center;align-content:end;height:262px;padding:0 .4rem .7rem;border:0;border-radius:0;color:#2c2013;background:linear-gradient(var(--g1),var(--g2) 60%,transparent 60%),linear-gradient(var(--g3),var(--g4));overflow:hidden}
-.plot::before{content:"";position:absolute;left:-12%;right:-12%;top:50%;height:66px;background:var(--g5);border-radius:50% 50% 0 0/70% 70% 0 0}
-.plot:nth-child(even)::before{top:53%;left:-30%}
-.plot::after{content:"";position:absolute;left:0;right:0;top:60%;bottom:0;background:linear-gradient(var(--g3),var(--g4))}
-.plot>*{position:relative;z-index:1}
-.plot:hover{border:0}
-.plot:focus-visible{outline-offset:-4px;outline-color:#ffd98a}
-.plot .tree{width:150px;height:178px;overflow:visible;transition:transform .4s cubic-bezier(.2,.9,.3,1.3);transform-origin:50% 95%}
-.plot:hover .tree{transform:scale(1.06)}
-.garden.enter .tree>g{animation:growup .95s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:calc(var(--i)*90ms)}
-@keyframes growup{from{transform:scale(.15);opacity:0}}
-.tree>g{transform-origin:75px 168px}
-.crown{animation:leafy 6s ease-in-out infinite alternate;transform-box:view-box;transform-origin:75px 168px}
-.petal{animation:petal 6s linear infinite}
-@keyframes petal{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(-26px,105px) rotate(260deg)}}
-.sign{display:block;width:100%;max-width:220px;text-align:center;background:linear-gradient(#c9925c,#9b6638);border:1px solid #64401f;border-radius:5px;padding:.3rem .5rem .35rem;color:#fff8e8;font-size:.92rem;line-height:1.25;text-shadow:0 1px 2px rgba(50,20,0,.75);box-shadow:0 3px 5px rgba(0,0,0,.3)}
-.sign b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:500;overflow-wrap:anywhere}
-.flutter{position:absolute;z-index:2;left:0;top:34%;width:20px;height:16px;pointer-events:none;animation:roam 19s linear infinite}
-.flutter.b{top:22%;animation-duration:27s;animation-delay:-9s}
-@keyframes roam{0%{transform:translate(-30px,0)}25%{transform:translate(180px,-26px)}50%{transform:translate(360px,18px)}75%{transform:translate(540px,-18px)}100%{transform:translate(800px,8px)}}
-.flutter path{animation:flap .34s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes flap{to{transform:scaleX(.25)}}
 .goalhead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:1.3rem;align-items:start;margin-bottom:1rem}
-.goalhead .garden{margin:0}
-.goalhead .plot{cursor:default}
 .part{border-bottom:1px solid var(--line);padding:.55rem 0}
 .part .row{border:0;padding:0}
 .part .row>.chip{flex:0 1 auto;min-width:0}
@@ -462,7 +437,6 @@ th:first-child,td:first-child{text-align:left}
 @media(max-width:860px){
   .goalhead{grid-template-columns:1fr}
   .year .bar{flex-wrap:wrap}.year .bar h2{flex:1}.year .bar .soft{order:3;flex-basis:100%}
-  .plot{flex-basis:146px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm .line{grid-template-columns:78px minmax(0,1fr) 2.6rem;gap:.35rem}
   .dots{gap:1px}.dots i{border-radius:2px}
@@ -628,7 +602,7 @@ textarea[data-c=journal],textarea[data-c=ntext]{line-height:2.1rem;padding:.35re
 [data-mode=book] .rside,[data-mode=book] .visit{color:var(--ink)}
 [data-mode=book] .rbar,[data-mode=book] .rfoot{transition:opacity .5s}
 #reader.idle[data-mode=book] :is(.rbar,.rfoot):not(:focus-within){opacity:0}
-[data-mode=book] .rscroll{background:none;touch-action:pan-y pinch-zoom}
+[data-mode=book] .rscroll{background:none;touch-action:pan-x pan-y}[data-mode=book] .rscroll.fit{touch-action:pan-y}
 [data-mode=book] .rscroll.fit{overflow:hidden}
 [data-mode=book] .rpages{perspective:2600px;perspective-origin:50% 38%;margin:0}
 [data-mode=book] .pg{box-shadow:none;z-index:3;border-radius:2px;background:none}
@@ -945,7 +919,7 @@ html[data-dark=on][data-scene=autumn]{--sheet:#221812;--ink:#f3e7d8;--soft:#c6ae
 html[data-dark=on][data-scene=spring]{--sheet:#221820;--ink:#f4e7ef;--soft:#c7aebc;--line:#4e3a47;--field:#2e212a;--accent:#f2a8c3;--on:#221820;--nook:linear-gradient(#41303a,#30232b);--min:#a8949f;--sky1:#35222f;--sky2:#543a4a}
 html[data-dark=on][data-scene=winter]{--sheet:#141c28;--ink:#e5edf7;--soft:#a8b8cc;--line:#34445b;--field:#1c2736;--accent:#93c3f2;--on:#141c28;--nook:linear-gradient(#343a42,#262b32);--min:#8b9bb0;--sky1:#1b2a40;--sky2:#334a68}
 html[data-dark=on] .library{--wood1:#54402f;--wood2:#2e221a;--plank1:#846244;--plank2:#543c29}html[data-dark=on] .cabinet{--wood1:#6a5140;--wood2:#453429;border-top-color:#846244}html[data-dark=on] #reader[data-mode=book]{--dk1:#5d4535;--dk2:#281d17}
-html[data-dark=on] #fx{background:rgba(9,13,28,.48);transition:background .4s}html[data-dark=on] .scene,html[data-dark=on] #quote{--sky-ink:#fff!important;--halo:rgba(6,9,22,.8)!important}html[data-dark=on] #cat svg{filter:brightness(.78) saturate(.9)}html[data-dark=on] #nook{filter:brightness(.66)}html[data-dark=on] .garden{filter:brightness(.8)}
+html[data-dark=on] #fx{background:rgba(9,13,28,.48);transition:background .4s}html[data-dark=on] .scene,html[data-dark=on] #quote{--sky-ink:#fff!important;--halo:rgba(6,9,22,.8)!important}html[data-dark=on] #cat svg{filter:brightness(.78) saturate(.9)}html[data-dark=on] #nook{filter:brightness(.66)}
 .dksw{display:flex;align-items:center;gap:.9rem;min-height:44px;cursor:pointer;font-weight:700;width:max-content;max-width:100%}.dksw input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.dksw span{position:relative;flex:none;width:68px;height:36px;border-radius:99px;background:linear-gradient(#8ecbe8,#cfeaf2);transition:background .4s;overflow:hidden}
 .dksw span:before{content:"";position:absolute;left:5px;top:5px;width:26px;height:26px;border-radius:50%;background:#ffd45e;box-shadow:0 0 12px rgba(255,212,94,.9);transition:transform .45s cubic-bezier(.5,1.5,.5,1),background .4s,box-shadow .4s;z-index:1}.dksw span:after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;background:radial-gradient(circle at 14px 11px,#fff 1.3px,transparent 1.8px),radial-gradient(circle at 25px 23px,#fff 1px,transparent 1.5px),radial-gradient(circle at 12px 26px,#fff .9px,transparent 1.4px),radial-gradient(circle at 33px 9px,#fff .8px,transparent 1.3px)}
 .dksw input:checked+span{background:linear-gradient(#1b2452,#3b4a86)}.dksw input:checked+span:before{transform:translateX(32px);background:transparent;box-shadow:inset 8px -3px 0 0 #fbeebf}.dksw input:checked+span:after{opacity:1}.dksw input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
@@ -953,6 +927,86 @@ html[data-dark=on] #fx{background:rgba(9,13,28,.48);transition:background .4s}ht
 html[data-dark=on] .strip{filter:brightness(.66) saturate(.9)}
 html[data-dark=on] .year .band>svg{filter:brightness(.74)}
 #reader.dark .pg.dkpic canvas{filter:brightness(.88)}
+
+/* ---------- update 21: made comfortable for a phone (nothing here touches a laptop) ---------- */
+.ni{display:none}@media(max-width:860px){.phx{display:none}}
+button,a,select,input,label,summary{touch-action:manipulation}
+@media(hover:none){*{-webkit-tap-highlight-color:transparent}html{overscroll-behavior-y:contain}button:not(.tick):active{transform:scale(.965);transition:transform .08s}}
+@media(max-width:860px){
+  :root{--side:1rem;--sky:clamp(270px,37svh,330px);--strip:calc(100px + env(safe-area-inset-top));--bar:calc(62px + env(safe-area-inset-bottom))}
+  /* the whole window is on Today; other rooms keep a slice of it */
+  .scene,.library .scene{height:var(--sky);min-height:0}.scene canvas{height:calc(var(--sky)*1.04);top:-2%}
+  .sheet,.library .sheet,.money .sheet{padding:calc(var(--sky) + 1.1rem) 1rem calc(var(--bar) + 1.6rem)}
+  body:not(.home):not(.focus) .scene{height:var(--strip)}body:not(.home):not(.focus) .scene canvas{top:calc(var(--sky)*-.44)}
+  body:not(.home):not(.focus) .sheet{padding-top:calc(var(--strip) + 1.1rem)}
+  body:not(.home) .scene :is(#greet,#sum,#wx,#cat,.view){display:none}
+  body:not(.home) .hello{position:absolute;inset:auto 0 0;padding:0 1rem .55rem}body:not(.home) .clockrow{margin:0;display:flex;justify-content:space-between;align-items:baseline;max-width:none}body:not(.home) .scene::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--sheet) 90%,transparent) 62%,var(--sheet));pointer-events:none}body:not(.home) .hello{z-index:1;color:var(--ink)}.focus .scene::after{display:none}
+  .focus .scene{height:100vh}.focus .scene canvas{height:104%}.focus .sheet{padding:1.2rem}
+  .hello{padding:1rem 1rem 0}.hello h1{font-size:1.8rem}.view{left:1rem;bottom:.8rem;min-height:38px;padding:.25rem .8rem;font-size:.95rem}
+  section{margin-bottom:2.1rem}main h2{font-size:1.5rem}
+  /* rooms at the bottom, under the thumb */
+  #nav{padding:.3rem .3rem max(.3rem,env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 22px rgba(0,0,0,.07)}
+  #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:52px;font-size:.78rem;line-height:1.2;color:var(--soft);border-radius:14px;padding:.2rem 0}#nav .xt,#nav .find{display:none}
+  #nav .ni{display:grid;place-items:center;width:52px;height:28px;border-radius:14px;transition:background .25s}.ni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #nav button[aria-current=page]{background:none;color:var(--accent);font-weight:700}#nav button[aria-current=page] .ni{background:var(--accent);color:var(--on)}
+  /* messages sit just above them, not in the middle of the page */
+  #toast{left:12px;right:12px;bottom:calc(var(--bar) + 10px);transform:none;max-width:none;width:auto;text-align:center;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.25)}
+  /* small windows come up from the bottom */
+  #links,#ask{margin:auto 0 0;width:100%;max-width:none;max-height:86dvh;border-radius:22px 22px 0 0;border-width:1px 0 0;padding:1.5rem 1rem max(1.1rem,env(safe-area-inset-bottom))}
+  #links[open],#ask[open]{animation:phup .28s cubic-bezier(.2,.8,.3,1)}#links::before,#ask::before{content:"";position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:var(--line)}
+  .rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;min-width:0}.rooms button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:78px;padding:.4rem .2rem;border-radius:16px;font-size:.98rem;line-height:1.2}.rooms .ni{display:block;height:26px}.rooms .ni svg{width:26px;height:26px}
+  #find{margin-top:10px;max-height:calc(100dvh - 20px);width:calc(100% - 20px);max-width:none}#card{width:calc(100% - 16px);max-width:none;max-height:calc(100dvh - 16px);margin:auto;border-radius:20px}
+  /* headings with buttons */
+  .bar{gap:.5rem;flex-wrap:nowrap}.bar:has(button:nth-of-type(4)){flex-wrap:wrap}.bar h2{min-width:0;flex:1 1 auto;font-size:1.42rem}.bar h2:empty{flex:1;min-width:0}.bar:has(button:nth-of-type(4)) h2{flex-basis:100%}.libhead{display:flex;gap:.5rem}.libhead h2{display:none}.libhead button{flex:1;padding-left:.4rem;padding-right:.4rem}.bar button{padding-left:.8rem;padding-right:.8rem}
+  /* things to tap */
+  .week .tick{width:40px;height:40px;max-width:100%}.tick{position:relative}.tick::after{content:"";position:absolute;inset:-7px}.week .tick::after{inset:-4px 0}
+  .row .lk,.row [data-a=delTask]{min-width:40px;min-height:42px}.row .lk{font-size:.95rem}
+  .row.phlong{flex-wrap:wrap;justify-content:flex-end;gap:0 .2rem;align-items:flex-start}.row.phlong .tick{margin-top:.35rem}.row.phlong textarea.grow{flex:0 0 calc(100% - 2.9rem);width:calc(100% - 2.9rem);min-width:0;margin-left:.4rem;field-sizing:content;resize:none;min-height:42px;border-color:transparent;background:none;line-height:1.45;padding:.45rem .5rem;overflow:hidden}.row.phlong textarea.grow:focus{background:var(--field);border-color:var(--line)}
+  .habit{padding:.9rem 0 1rem;align-items:start}.habit .pot{align-self:start}.habit .row{gap:0 .4rem}.habit .row input.grow{font-size:1.1rem;font-weight:700;padding-left:0}.habit .week{margin-left:-54px;gap:2px}.habit details{margin-left:-54px}.week>div{min-width:0}
+  .days label{min-height:38px}.row textarea.done{text-decoration:line-through;color:var(--soft)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--side)*-1);margin-right:calc(var(--side)*-1);padding:2px var(--side)}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+  .chart:not(:has(.col[data-tip])),.chart.none{min-height:0}.chart.none .cols,.chart.none .ticks{display:none}.chart.none{margin-bottom:.4rem}
+  .goalhead>svg,.goalhead .bed{max-height:230px}
+  /* focus: the sheet of choices, and the buttons over the train */
+  .rbtns{width:calc(100vw - 16px);max-width:none;gap:.35rem;padding:.5rem;bottom:max(10px,env(safe-area-inset-bottom))}.rbtns button{padding:.35rem .55rem;font-size:.86rem;min-height:42px;flex:1 1 auto}
+  .riding.awake #toast,.riding.waiting #toast{bottom:8.5rem}
+  /* the bucket list book */
+  #bucket .bkbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;position:sticky;top:0;z-index:30;background:#3d2618!important;border:0}#bucket .bkbar #bkinfo{grid-column:1/4;align-self:center}#bucket .bkbar button{font-size:.88rem;min-height:42px;padding:.2rem .2rem;line-height:1.15;border-radius:10px}#bucket .bkbar #bkclose{grid-row:1;grid-column:4;font-size:0}#bucket .bkbar #bkclose::after{content:"Close";font-size:.92rem}#bucket .bkbar #bklist{grid-column:3/5}
+  .bkthumbs{justify-content:center;gap:.5em}.bkthumbs img{height:4.3em;max-width:6.2em}.bkpick{min-width:0}#bucket .bkpick .bkrem,#bucket .bkpick .bkset{min-height:34px;padding:.3em .2em}
+  #bucket .bknote{flex:none;min-height:calc(var(--lh)*5);overflow:visible;padding-bottom:6.5em}#bucket .bknote u{display:none}
+  .deliver .roll{width:104px}
+}
+@media(max-width:380px){:root{--side:.8rem}.bar h2{font-size:1.28rem}.sheet,.library .sheet,.money .sheet{padding-left:.8rem;padding-right:.8rem}.hello h1{font-size:1.62rem}#nav button{font-size:.72rem}.habit .week{gap:1px}}
+@keyframes phup{from{transform:translateY(60%);opacity:.4}}
+@container (max-width:560px){
+  .mn-top{display:grid;grid-template-columns:1fr auto}.mn-top .mn-month{grid-column:1/3;grid-row:2;justify-content:space-between}.mn-top .mn-month button{width:46px;min-height:42px}
+  .mn-card:not(.mn-save){padding:14px 14px}.mn-row{grid-template-columns:28px 1fr auto auto;gap:8px}.mn-row button{grid-column:auto;min-height:40px;font-size:.84rem;padding:.1rem .5rem}.mn-list{max-height:none;overflow:visible}
+  .mn-syms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.mn-syms button{width:auto}.mn-chips button,.mn-pays button{min-height:40px}.mn button.mn-payin{min-height:32px}
+}
+
+/* ---------- update 22: goals are star pictures ---------- */
+.heavens{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 0;padding:1.1rem .6rem 92px;border-radius:16px;overflow:hidden;margin-bottom:1.2rem;background:#101a4c;isolation:isolate}
+star-sky{position:absolute;inset:0;z-index:-1;display:block;pointer-events:none}star-sky canvas{display:block;width:100%;height:100%}
+.sk-goal{position:relative;flex:1 1 max(205px,31%);min-width:0;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem;margin:0;border:0;border-radius:14px;background:none;color:#f4f1ff;font:inherit;text-align:center}
+button.sk-goal:hover,button.sk-goal:active{background:none;border:0}.sk-goal:focus-visible{outline:2px solid #ffd98a;outline-offset:-3px}
+.sk-art{width:min(100%,238px);height:auto;overflow:visible;transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .4s}button.sk-goal:hover .sk-art{transform:scale(1.05);filter:brightness(1.2)}
+.sk-name{display:block;max-width:100%;text-shadow:0 1px 3px #070a22,0 0 10px rgba(7,10,34,.9)}.sk-name b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.sk-name i{font-style:normal;font-size:.95rem;color:#ffdc8c}
+.sk-on.tw>path{animation:sktw 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.9s)}@keyframes sktw{from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.12)}}
+.sk-tip{animation:skpulse 1.8s ease-in-out infinite alternate}@keyframes skpulse{from{opacity:.55}}
+.heavens.enter .sk-lit path{stroke-dasharray:1 1;animation:skdraw 1.5s cubic-bezier(.4,.1,.3,1) both;animation-delay:calc(var(--i)*140ms)}@keyframes skdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.heavens.enter .sk-goal{animation:skin .7s both;animation-delay:calc(var(--i)*110ms)}@keyframes skin{from{opacity:0}}
+.sk-tw{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px rgba(190,210,255,.7);pointer-events:none;animation:skblink 3.7s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.83s)}@keyframes skblink{from{opacity:.08}to{opacity:.95}}
+.sk-shoot,.sk-fall i{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;opacity:0}
+.sk-shoot{z-index:-1;left:8%;top:9%;animation:skshoot 15s linear 3s infinite}@keyframes skshoot{0%{opacity:0;transform:rotate(18deg) translateX(0)}.8%{opacity:.95}6%{opacity:0;transform:rotate(18deg) translateX(420px)}100%{opacity:0;transform:rotate(18deg) translateX(420px)}}
+.sk-lamp{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(rgba(255,196,105,.6),rgba(255,180,90,.2) 38%,transparent 70%);animation:sklamp 2.6s ease-in-out infinite alternate}@keyframes sklamp{0%{opacity:.75}35%{opacity:1}60%{opacity:.82}100%{opacity:.96}}
+.sk-fall{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.sk-fall i{width:190px;height:3px;background:linear-gradient(90deg,transparent,#ffe08a 70%,#fff);filter:drop-shadow(0 0 6px #ffc95c);animation:skfall 1.5s ease-in both}@keyframes skfall{0%{opacity:0;transform:rotate(24deg) translateX(-60px)}15%{opacity:1}100%{opacity:0;transform:rotate(24deg) translateX(620px)}}
+.heavens.small{padding:1rem .4rem 42px;margin:0}.heavens.small .sk-art{width:100%}.sk-hold{width:100%}
+.goalhead{grid-template-columns:minmax(200px,262px) minmax(0,1fr)}
+.sk-choose{margin:1rem 0 0}.sk-choose>p{margin:0 0 .4rem}.sk-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:.4rem}.sk-pick button{display:grid;place-items:center;min-height:50px;padding:.25rem;border-radius:10px;background:#141d52;border:2px solid transparent}.sk-pick svg{width:min(50px,100%);height:36px;overflow:visible}.sk-pick path{fill:none;stroke:#b9c6f7;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sk-pick button:hover{border-color:#8fa2e8}.sk-pick button[aria-pressed=true]{border-color:#f2c55c;background:#232d70}.sk-pick button[aria-pressed=true] path{stroke:#ffe08a;stroke-width:7}
+@media(min-width:861px){.heavens>.sk-goal{max-width:33.3%}}
+@media(max-width:860px){.heavens{padding-bottom:80px}.goalhead{grid-template-columns:1fr}.heavens.small .sk-art{width:min(100%,250px)}}
+body:has(dialog[open]) .heavens *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sk-goal,.sk-art *,.sk-tw,.sk-shoot,.sk-lamp{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -1096,8 +1150,8 @@ let page = 'today', selDay = today(), month = today().slice(0, 7), journalDay = 
 
 const tick = (a, id, d, on, label) =>
   `<button class="tick" data-a="${a}" data-id="${esc(id)}" data-d="${esc(d)}" data-k="${esc(a + id + d)}" aria-pressed="${on}" aria-label="${esc(label)}">${on ? '✓' : ''}</button>`;
-const taskRow = (t, late) => `<div class="row ${late ? 'late' : ''}${justNow === t.id ? ' now' : ''}">${tick('task', t.id, '', !!t.done, 'Done: ' + t.title)}
-  <input class="grow ${t.done ? 'done' : ''}" data-c="title" data-id="${esc(t.id)}" value="${esc(t.title)}" aria-label="Task name">
+const taskRow = (t, late) => `<div class="row ${longTitle(t) ? 'phlong ' : ''}${late ? 'late' : ''}${justNow === t.id ? ' now' : ''}">${tick('task', t.id, '', !!t.done, 'Done: ' + t.title)}
+  ${longTitle(t) ? `<textarea rows="1" class="grow ${t.done ? 'done' : ''}" data-c="title" data-id="${esc(t.id)}" aria-label="Task name">${esc(t.title)}</textarea>` : `<input class="grow ${t.done ? 'done' : ''}" data-c="title" data-id="${esc(t.id)}" value="${esc(t.title)}" aria-label="Task name">`}
   ${repeats(t) ? `<span class="rep">${REPEAT[t.repeat]}</span>` : ''}${late ? `<span class="soft">${esc(nice(t.date, { month: 'short', day: 'numeric' }))}</span><button data-a="toToday" data-id="${esc(t.id)}">Move to today</button>` : ''}
   <button class="lk" data-a="taskOpts" data-id="${esc(t.id)}" data-k="to${esc(t.id)}" aria-label="Day and repeat of ${esc(t.title)}" title="Day and repeat">${ico('<path d="M5 6h14v14H5ZM5 10h14M9 3v4M15 3v4"/>')}</button>${linkButton(t)}<button class="plain" data-a="delTask" data-id="${esc(t.id)}" aria-label="Delete ${esc(t.title)}">Delete</button></div>`;
 const taskForm = d => `<form data-f="task" data-d="${esc(d)}"><input type="text" name="title" data-k="newtask" required maxlength="200" placeholder="Add a task" aria-label="New task"><button class="main">Add task</button></form>`;
@@ -1150,7 +1204,7 @@ const VIEW = {
   },
   journal() {
     const es = written(), past = es.filter(e => e.date.slice(5) === journalDay.slice(5) && e.date < journalDay), full = FULL;
-    return `<section><div class="bar"><h2>${esc(nice(journalDay, { weekday: 'long', ...full }))}</h2>
+    return `<section><div class="bar"><h2>${esc(nice(journalDay, onPhone() ? { weekday: 'short', month: 'long', day: 'numeric', ...(journalDay.slice(0, 4) === today().slice(0, 4) ? {} : { year: 'numeric' }) } : { weekday: 'long', ...full }))}</h2>
       <button data-a="jday" data-v="-1" data-k="jprev" aria-label="Previous day">←</button><button data-a="jday" data-v="1" data-k="jnext" aria-label="Next day" ${journalDay >= today() ? 'disabled' : ''}>→</button></div>${strip(journalDay.slice(0, 7))}
       ${journalBox(journalDay).replace('<textarea', '<textarea rows="14"')}<p class="soft">Saved as you type.</p>${moodRow(journalDay)}${linkBox('journal:' + journalDay)}</section>
       ${past.length ? `<section><h2>On this day</h2>${past.map(e => entryRow(e)).join('')}</section>` : ''}
@@ -1195,11 +1249,11 @@ function render() {
   const el = document.activeElement, k = el?.dataset?.k, caret = el?.matches?.('textarea,[type=text],[type=search],input:not([type])') ? [el.selectionStart, el.selectionEnd] : null;
   // redrawing a room must not throw away a half-typed task or habit
   const form = drawn === page && $('main').querySelector('form'), draft = form && [...$('main').querySelectorAll('form :is(input,textarea,select)')].map(x => [x.value, x.checked]);
-  document.body.classList.toggle('focus', page === 'focus'); document.body.classList.toggle('library', page === 'library'); document.body.classList.toggle('money', page === 'money');
+  document.body.classList.toggle('home', page === 'today'); document.body.classList.toggle('focus', page === 'focus'); document.body.classList.toggle('library', page === 'library'); document.body.classList.toggle('money', page === 'money');
   const GEAR = ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.300"/><circle cx="9" cy="17" r="2.300"/>');
   const small = ['today', 'planner', 'journal', 'library', oldRooms() ? 'notes' : 'habits']; $('nav').classList.toggle('few', !oldRooms()); // the rooms a phone shows at the bottom; the rest are under More
-  $('nav').innerHTML = rooms().map(([v, l]) => `<button ${small.includes(v) ? '' : `class="xt${v === 'settings' ? ' icon' : ''}"`} data-a="go" data-v="${v}" data-k="nav${v}" ${v === page ? 'aria-current="page"' : ''}${v === 'settings' ? ` aria-label="Settings" title="Settings">${GEAR}` : `>${l}`}</button>`).join('')
-    + `<button class="find icon" data-a="search" data-k="navfind" aria-label="Search everything" title="Search everything (Ctrl+K)">${ico('<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>')}</button><button class="more" data-a="rooms" data-k="navmore" ${small.includes(page) ? '' : 'aria-current="page"'}>More</button>`;
+  $('nav').innerHTML = rooms().map(([v, l]) => `<button ${small.includes(v) ? '' : `class="xt${v === 'settings' ? ' icon' : ''}"`} data-a="go" data-v="${v}" data-k="nav${v}" ${v === page ? 'aria-current="page"' : ''}${v === 'settings' ? ` aria-label="Settings" title="Settings">${GEAR}` : `>${roomArt(v)}${l}`}</button>`).join('')
+    + `<button class="find icon" data-a="search" data-k="navfind" aria-label="Search everything" title="Search everything (Ctrl+K)">${ico('<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>')}</button><button class="more" data-a="rooms" data-k="navmore" ${small.includes(page) ? '' : 'aria-current="page"'}>${roomArt('more')}More</button>`;
   $('main').innerHTML = (db ? '' : '<div class="note">This browser is blocking storage, so nothing you write here will be kept. Try a normal, non-private window.</div>') + VIEW[page]();
   const m = $('main'); if (drawn !== page) { m.classList.remove('arrive'); void m.offsetWidth; m.classList.add('arrive'); clearTimeout(roomT); roomT = setTimeout(() => m.classList.remove('arrive'), 2600); } // a gentle entrance, once per room
   drawn = page;
@@ -1293,7 +1347,7 @@ const CHECK = { // an item that does not pass is skipped, so a damaged file cann
   bookpos: x => (x.bz === undefined || num(x.bz)) && x.id === 'pos:' + x.bookId && num(x.page) && (x.at === undefined || num(x.at) && x.at >= 0 && num(x.f) && num(x.zoom) && x.zoom > 0),
   readlog: x => isDate(x.date) && num(x.pages), bookmark: x => num(x.page), booknote: x => num(x.page) && str(x.text),
   highlight: x => num(x.page) && str(x.text) && Array.isArray(x.rects) && x.rects.every(r => Array.isArray(r) && r.length === 4 && r.every(num)) && tagList(x), timer: () => false, weather: () => false,
-  note: x => str(x.title) && str(x.text) && tagList(x), idea: x => str(x.text) && Object.hasOwn(KINDS, x.kind) && tagList(x), goal: x => str(x.title) && Array.isArray(x.milestones) && x.milestones.every(m => m && str(m.id) && str(m.text) && (!m.doneAt || num(m.doneAt))) && (!x.doneAt || num(x.doneAt)) && (!x.start || isDate(x.start)) && (!x.due || isDate(x.due)) && [x.targets, x.counts].every(o => !o || Object.values(o).every(n => num(n) && n > 0)),
+  note: x => str(x.title) && str(x.text) && tagList(x), idea: x => str(x.text) && Object.hasOwn(KINDS, x.kind) && tagList(x), goal: x => str(x.title) && Array.isArray(x.milestones) && x.milestones.every(m => m && str(m.id) && str(m.text) && (!m.doneAt || num(m.doneAt))) && (!x.doneAt || num(x.doneAt)) && (!x.start || isDate(x.start)) && (!x.due || isDate(x.due)) && (!x.shape || str(x.shape)) && [x.targets, x.counts].every(o => !o || Object.values(o).every(n => num(n) && n > 0)),
   quote: x => x.id === 'quote:' + x.n && num(x.n) && (x.text === undefined || str(x.text)) && (x.by === undefined || str(x.by)), photo: x => isDate(x.date) && str(x.text) && num(x.w) && num(x.h) && x.w > 0 && x.h > 0,
   paper: x => [x.date, x.from, x.to].every(isDate) && x.id === 'paper:' + x.date && str(x.name) && num(x.no) && str(x.deck) && (x.best === null || isDate(x.best)) && Array.isArray(x.bars) && x.bars.length === 7 && x.bars.every(num) && Array.isArray(x.stories) && x.stories.length > 0 && x.stories.every(s => s && str(s.head) && s.head && str(s.text)) && Array.isArray(x.habits) && x.habits.every(h => h && str(h.name) && Array.isArray(h.marks) && h.marks.length === 7 && h.marks.every(m => ['y', 'n', ''].includes(m))) && !!x.nums && ['pages', 'minutes', 'tasks', 'wrote', 'kept', 'planned'].every(k => num(x.nums[k])) && (x.mood === null || Object.hasOwn(MOODS, x.mood)) && (!x.line || isDate(x.line.d) && str(x.line.t)) && (!x.words || Array.isArray(x.words) && x.words.every(str)),
   quoteday: x => isDate(x.date) && str(x.key) && !!x.seen && typeof x.seen === 'object' && Object.values(x.seen).every(isDate),
@@ -1350,7 +1404,7 @@ const ACT = {
   nextScene() { const l = ['day', 'rain', 'night', 'autumn']; put({ ...settings(), scene: l[(l.indexOf(scene) + 1) % 4] }); render(); }
 };
 const CHANGE = {
-  title(e) { const t = mem.get(e.dataset.id), v = e.value.trim(); if (t && v) put({ ...t, title: v }); else if (t) e.value = t.title; },
+  title(e) { const t = mem.get(e.dataset.id), v = e.value.replace(/\s+/g, ' ').trim(); if (t && v) put({ ...t, title: v }); else if (t) e.value = t.title; },
   name(e) { const h = mem.get(e.dataset.id), v = e.value.trim(); if (h && v) put({ ...h, name: v }); else if (h) e.value = h.name; },
   ftask(e) { timer.taskId = e.value; },
   flen(e) { timer.len = Math.min(180, Math.max(1, Math.round(+e.value) || 25)); timer.left = timer.len * 60; e.value = timer.len; $('clock').textContent = clock(); setProg(); },
@@ -1711,7 +1765,7 @@ async function openReader(id) {
   box.className = 'on ' + paperNow(); box.dataset.mode = mode;
   box.innerHTML = `<div class="rbar"><button data-a="closeReader" aria-label="Back to my home" title="Close the book">${ico('<path d="M15 5l-7 7 7 7"/>')}</button><strong>${esc(b.title)}</strong>
     <button data-a="turn" data-v="-1" aria-label="Previous page">${ico('<path d="M6 15l6-6 6 6"/>')}</button><input id="rpage" data-c="rpage" inputmode="numeric" aria-label="Page" value="${reader.p + 1}"><span class="soft">/ ${b.pages}</span><button data-a="turn" data-v="1" aria-label="Next page">${ico('<path d="M6 9l6 6 6-6"/>')}</button>
-    <button data-a="zoom" data-v="-1" aria-label="Smaller">${ico('<path d="M5 12h14"/>')}</button><button data-a="zoom" data-v="0" id="rzoom" title="Fit to width">100%</button><button data-a="zoom" data-v="1" aria-label="Larger">${ico('<path d="M5 12h14M12 5v14"/>')}</button>
+    <button data-a="zoom" data-v="-1" aria-label="Smaller" title="Smaller (Ctrl and scroll)">${ico('<path d="M5 12h14"/>')}</button><button data-a="zoom" data-v="0" id="rzoom" title="Fit to width">100%</button><button data-a="zoom" data-v="1" aria-label="Larger" title="Larger (Ctrl and scroll)">${ico('<path d="M5 12h14M12 5v14"/>')}</button>
     <button data-a="bookmark" id="rmark" aria-label="Bookmark this page" title="Bookmark this page" aria-pressed="false"><svg class="fillable" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg></button>
     <button data-a="pageNote" aria-label="Add a note to this page" title="Add a note to this page">${ico('<path d="M5 19l1-4L16 5l3 3L9 18Z"/>')}</button>
     <button data-a="view" aria-label="Open book or scrolling pages" title="Open book or scrolling pages">${ico('<path d="M12 6.500C9 4.500 6 4.500 3 5.500v13c3-1 6-1 9 1 3-2 6-2 9-1v-13c-3-1-6-1-9 1ZM12 6.500v13"/>')}</button>
@@ -1827,7 +1881,7 @@ function draw() {
   if (z === reader.sizes.length - 1 && !$('rpages').querySelector('.rend')) $('rpages').insertAdjacentHTML('beforeend', `<div class="rend" style="top:${reader.end}px"></div>`);
   const end = $('rpages').querySelector('.rend');
   if (end) { end.style.top = reader.end + 'px'; const h = b.status === 'finished' ? '<p>You have finished this book.</p>' : '<p>You reached the end.</p><button class="main" data-a="finishBook">Mark as finished</button>'; if (end.dataset.s !== b.status) { end.dataset.s = b.status; end.innerHTML = h; } }
-  clearTimeout(reader.drawT); reader.drawT = setTimeout(() => reader.live.forEach((v, i) => { if (v.stale) paintPage(v, i); }), 60);
+  clearTimeout(reader.drawT); reader.drawT = setTimeout(() => reader.live.forEach((v, i) => { if (v.stale) paintPage(v, i); }), reader.wheeling ? 170 : 60);
 }
 async function paintPage(v, i) {
   v.stale = false; v.task?.cancel(); v.text?.cancel(); const tok = reader.tok, run = v.run = (v.run || 0) + 1;
@@ -1965,7 +2019,7 @@ function propsArt() { // small things around the book, seen from above
 const fitPage = i => { const [w, h] = reader.cell, [a, b] = reader.sizes[i], k = Math.min(w / a, h / b); return [a * k, b * k]; };
 function bookLayout() {
   const sc = $('rscroll'); if (!sc || !reader.doc) return; dropTurn(); reader.cw = sc.clientWidth; reader.ch = sc.clientHeight;
-  const phone = innerWidth <= 860, aw = sc.clientWidth - (phone ? 38 : 130), ah = sc.clientHeight - (phone ? 22 : 46), r = reader.ar, h2 = Math.min(ah, aw / 2 / r), h1 = Math.min(ah, aw / r);
+  const phone = innerWidth <= 860, aw = sc.clientWidth - (phone ? 26 : 130), ah = sc.clientHeight - (phone ? 22 : 46), r = reader.ar, h2 = Math.min(ah, aw / 2 / r), h1 = Math.min(ah, aw / r);
   reader.two = r < 1.15 && aw > 640 && h2 > h1 * .72; const h = Math.floor((reader.two ? h2 : h1) * reader.zoom), w = Math.floor(h * r), all1 = w * (reader.two ? 2 : 1);
   const big = reader.zoom > 1.001, W = big ? Math.max(sc.clientWidth, all1 + 50) : sc.clientWidth, H = big ? Math.max(sc.clientHeight, h + 44) : sc.clientHeight; reader.cell = [w, h]; reader.sx = Math.round(reader.two ? W / 2 : (W - w) / 2); reader.sy = Math.round((H - h) / 2);
   const pg = $('rpages'); pg.style.width = W + 'px'; pg.style.height = H + 'px'; sc.classList.toggle('fit', reader.zoom <= 1.001); if (reader.zoom > 1.001) sc.scrollLeft = (W - sc.clientWidth) / 2;
@@ -2004,7 +2058,7 @@ function bookDraw() {
   }
   const e = $('rpages').querySelector('.endp'); if (e) endLeaf(e); if (!reader.turn) showSpread();
   clearTimeout(reader.drawT); const paint = near => reader.live.forEach((v, i) => { if (v.stale && (near || i === l || i === r)) paintPage(v, i); });
-  reader.drawT = setTimeout(() => { paint(false); const later = () => { reader.drawT = setTimeout(() => reader.turn ? later() : paint(true), 90); }; later(); }, 10); // first what is on the desk, then its neighbours
+  reader.drawT = setTimeout(() => { paint(false); const later = () => { reader.drawT = setTimeout(() => reader.turn ? later() : paint(true), 90); }; later(); }, reader.wheeling ? 170 : 10); // first what is on the desk, then its neighbours
 }
 
 /* one turning leaf, made of narrow strips so the paper can bend */
@@ -2052,7 +2106,7 @@ function bookGo(n, plain) {
   if (plain || calm.matches || document.hidden) { reader.p = t; reader.f = 0; bookTurned(); savePlace(); bookDraw(); showSpread(); return; }
   commitTurn(prepare(t));
 }
-const step = v => { const t = v > 0 ? nextOf() : prevOf(); if (t !== null) bookGo(t + 1); };
+const step = v => { const t = v > 0 ? nextOf() : prevOf(); if (t !== null) { bookGo(t + 1); if (onPhone() && reader.zoom > 1.001) $('rscroll').scrollTop = 0; } };
 function letGo() { const T = reader.turn; if (T) runTurn(T, 0, 260, () => { dropTurn(); showSpread(); }); }
 
 /* opening and closing the cover */
@@ -2314,7 +2368,7 @@ Object.assign(ACT, {
   findMore({ v }) { finder.wide = v; find(); },
   search() { openFinder(); },
   closeDialog(d, el) { el.closest('dialog').close(); },
-  rooms() { $('links').innerHTML = `<div class="rooms">${rooms().map(([v, l]) => `<button data-a="goRoom" data-v="${v}" ${v === page ? 'class="main"' : ''}>${l}</button>`).join('')}<button data-a="goSearch">Search everything</button></div>`; $('links').showModal(); },
+  rooms() { $('links').innerHTML = `<div class="rooms">${rooms().map(([v, l]) => `<button data-a="goRoom" data-v="${v}" ${v === page ? 'class="main"' : ''}>${roomArt(v)}${l}</button>`).join('')}<button data-a="goSearch">${roomArt('find')}<span>Search<span class="phx"> everything</span></span></button></div>`; $('links').showModal(); },
   goRoom({ v }) { $('links').close(); ACT.go({ v }); },
   goSearch() { $('links').close(); openFinder(); },
   visit({ id }) { visit(mem.get(id)); },
@@ -2373,29 +2427,61 @@ function dueLine(g) {
   const n = Math.round((parse(g.due) - parse(today())) / 864e5);
   return n > 1 ? `${plural(n, 'day')} left.` : n === 1 ? 'Due tomorrow.' : n === 0 ? 'Due today.' : `The date passed ${plural(-n, 'day')} ago.`;
 }
-/* the plant of a goal: seed, sprout, sapling, tree, and blossom once the goal is reached */
-function plant(g, share) {
-  const h = hash(g.id), done = !!g.doneAt, K = [['#2f6b3c', '#4f9448', '#93c763', '#f3a9b8'], ['#36705a', '#5a9b7c', '#a3cfa0', '#fff3cf'], ['#8a5a1e', '#d08a2c', '#f0c052', '#e8674a'], ['#4d6b2f', '#7a9b45', '#bfd070', '#f0b4d0']][h % 4], r = n => ((h >>> n) % 89) / 89;
-  const miles = (g.milestones || []).filter(m => m.done).length; let s = '';
-  const mound = '<ellipse cx="75" cy="169" rx="34" ry="7" fill="#5d3b22"/><ellipse cx="75" cy="167" rx="27" ry="4.500" fill="#7a5130"/>';
-  const leaf = (x, y, a, z, c) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${z})" d="M0 0q-9-10 0-24 9 14 0 24Z" fill="${c}"/>`;
-  if (!done && share < .02) s = '<path d="M69 164q6-10 12 0-6 5-12 0Z" fill="#c99a5c"/><path d="M75 160v-9" stroke="#8dbf62" stroke-width="2.500" stroke-linecap="round"/>';
-  else if (!done && share < .25) { const y = 150 - share * 110; s = `<path d="M75 166Q72 ${y + 14} 75 ${y}" stroke="${K[1]}" stroke-width="4" fill="none" stroke-linecap="round"/>${leaf(75, y + 4, -48, 1, K[1])}${leaf(75, y + 4, 46, 1.05, K[2])}${share > .12 ? leaf(74, y + 18, -76, .8, K[2]) + leaf(75, y + 20, 74, .8, K[1]) : ''}`; }
-  else {
-    const v = done ? 1 : (share - .25) / .75, top = 116 - v * 50, R = 17 + v * 24, w = 4 + v * 6;
-    s = `<path d="M${75 - w} 168Q${76 - w * .6} ${top + 30} ${75 - w * .3} ${top}h${w * .6}Q${74 + w * .6} ${top + 30} ${75 + w} 168Z" fill="#6b4526"/>${v > .35 ? `<path d="M75 ${top + 28}q-15-6-20-18M75 ${top + 22}q14-5 19-17" stroke="#6b4526" stroke-width="${w * .5}" fill="none"/>` : ''}`;
-    const blobs = [[0, 0, 1], [-.72, .24, .7], [.74, .2, .68], [-.36, -.58, .68], [.4, -.55, .66], [0, .42, .66]];
-    s += '<g class="crown">' + blobs.map(([x, y, z]) => `<circle cx="${75 + x * R}" cy="${top + y * R}" r="${R * z * .84}" fill="${K[0]}"/>`).join('') + blobs.map(([x, y, z], i) => `<circle cx="${75 + x * R - R * .1}" cy="${top + y * R - R * .12}" r="${R * z * .62}" fill="${K[1]}"/>`).join('');
-    for (let i = 0; i < 9 + v * 12; i++) { const a = r(i % 20) * 6.28 + i * 2.4, d = Math.sqrt((i + 1) / 22) * R * 1.05; s += `<circle cx="${(75 + Math.cos(a) * d - 2).toFixed(1)}" cy="${(top + Math.sin(a) * d * .86 - 3).toFixed(1)}" r="${(R * .15).toFixed(1)}" fill="${K[2]}" opacity=".75"/>`; }
-    if (done) for (let i = 0; i < 26; i++) { const a = i * 2.4, d = Math.sqrt((i + .5) / 26) * R * 1.32; s += `<circle cx="${(75 + Math.cos(a) * d).toFixed(1)}" cy="${(top + Math.sin(a) * d * .88).toFixed(1)}" r="3.600" fill="${K[3]}"/><circle cx="${(75 + Math.cos(a) * d).toFixed(1)}" cy="${(top + Math.sin(a) * d * .88).toFixed(1)}" r="1.200" fill="#fff8d8"/>`; }
-    for (let i = 0; i < Math.min(6, miles); i++) { const x = 75 + [-.95, .95, -.4, .5, -1.25, 1.25][i] * R, y = top + [.7, .66, 1.02, .98, .2, .2][i] * R; s += `<path d="M${x} ${y - 7}v7" stroke="#5a3a1d"/><circle class="glowing" cx="${x}" cy="${y + 6}" r="17" fill="url(#warm)"/><path d="M${x - 5} ${y}h10l1 11h-12Z" fill="#f7c84c"/><path d="M${x - 4} ${y}h8v-2h-8ZM${x - 6} ${y + 11}h12v2h-12Z" fill="#7a4a24"/>`; } // one lantern for each milestone reached
-    s += '</g>' + (done ? [0, 1, 2].map(i => `<path class="petal" style="animation-delay:${-i * 2}s" d="M${60 + i * 17} ${top + 10}q5-5 7 1-4 5-7-1Z" fill="${K[3]}"/>`).join('') : '');
-  }
-  return `<svg class="tree" viewBox="0 0 150 178" aria-hidden="true">${mound}<g>${s}</g></svg>`;
+/* ---------- goals: pictures made of stars ---------- */
+const STARS = { // every picture is one or more lines; the light walks along them
+  star: ['Star', '0,-70 18,-22 68,-20 28,10 42,60 0,32 -42,60 -28,10 -68,-20 -18,-22 0,-70'],
+  book: ['Book', '-100,40 -100,-38 -70,-52 -34,-54 0,-34 0,46 -34,28 -68,26 -100,40|0,-34 34,-54 70,-52 100,-38 100,40 68,26 34,28 0,46', /\b(read|book|language|novel|pages?|english|french|library)/i],
+  dumbbell: ['Dumbbell', '-40,0 -40,-44 -66,-44 -66,44 -40,44 -40,0 40,0 40,-44 66,-44 66,44 40,44 40,0|-66,-24 -90,-24 -90,24 -66,24|66,-24 90,-24 90,24 66,24|-90,0 -108,0|90,0 108,0', /\b(gym|work ?outs?|exercis|muscle|fit(ness)?\b|strong|strength|lift|train(ing)?\b|run(ning)?\b|sport|badminton|football|swim|yoga|push.?ups?)/i],
+  lotus: ['Lotus', '0,48 -58,32 -92,-2 -50,-6 -58,-46 -22,-34 0,-74 22,-34 58,-46 50,-6 92,-2 58,32 0,48|0,48 0,6 -22,-34|0,6 22,-34|-50,-6 0,6 50,-6', /\b(my ?self|self|mind|calm|meditat|peace|journal|breath|patien|quiet|know me|inner)/i],
+  heart: ['Heart', '0,66 -46,28 -74,-8 -68,-42 -38,-58 -10,-46 0,-26 10,-46 38,-58 68,-42 74,-8 46,28 0,66', /\b(love|famil|friend|health|sleep|kind|mother|father|mom|dad|wedding|marri|help)/i],
+  mountain: ['Mountain', '-104,56 -60,-6 -44,8 -2,-66 30,-14 44,-30 104,56 -104,56|-24,-27 -8,-14 4,-30 14,-14 24,-24', /\b(hik|climb|mountain|trek|challenge|camp)/i],
+  plane: ['Paper plane', '96,-56 -96,-4 -26,18 96,-56 44,54 4,30 96,-56|-26,18 -18,60 4,30', /\b(travel|trips?\b|visit|fly|flight|abroad|japan|country|countries|world|vacation|holiday)/i],
+  house: ['House', '-62,60 -62,-6 -84,-6 0,-70 84,-6 62,-6 62,60 -62,60|-16,60 -16,18 16,18 16,60|36,-43 36,-64 52,-64 52,-30', /\b(house|home|apartment|rent|move|room|clean|renovat)/i],
+  music: ['Music', '-30,44 -30,-44 50,-62 50,28|-30,-20 50,-38|-30,44 -44,32 -64,38 -66,54 -50,62 -34,56 -30,44|50,28 36,16 16,22 14,38 30,46 46,40 50,28', /\b(music|guitar|piano|sing|songs?\b|drum|violin|danc)/i],
+  cap: ['Graduation cap', '0,-50 96,-14 0,24 -96,-14 0,-50|-52,4 -52,42 0,60 52,42 52,4|96,-14 96,32 86,54 106,54 96,32', /\b(graduat|degree|exam|certif|course|school|college|universit|diploma|grades?\b|gpa)/i],
+  brush: ['Paintbrush', '96,-58 82,-72 -14,14 4,32 96,-58|-14,14 -40,20 -54,44 -86,58 -44,68 -12,56 4,32', /\b(draw|paint|arts?\b|design|creat|write|writing|build|photo|craft|apps?\b|code|coding|website)/i],
+  coin: ['Coin', '0,-68 40,-55 65,-21 65,21 40,55 0,68 -40,55 -65,21 -65,-21 -40,-55 0,-68|20,-24 -6,-32 -20,-16 0,0 20,16 6,32 -20,24|0,-44 0,44', /\b(sav(e|ing)|money|debt|earn|salary|pay|jobs?\b|career|invest|business|budget|dollars?)|[$€£]/i],
+  tree: ['Tree', '-10,70 -10,28 -48,30 -72,4 -58,-28 -34,-38 -18,-66 18,-66 34,-38 58,-28 72,4 48,30 10,28 10,70 -10,70|0,28 0,-4 -24,-18|0,-4 24,-18', /\b(garden|plants?\b|nature|grow|habit|tree|flower|vegetable)/i]
+};
+const starGuess = t => { let best = 'star', at = 1e9; for (const [k, [, , re]] of Object.entries(STARS)) { const i = re ? (t || '').search(re) : -1; if (i >= 0 && i < at) { at = i; best = k; } } return best === 'star' && /\b(learn|stud(y|ies))/i.test(t || '') ? 'book' : best; }; // the first word that fits wins
+const starOf = g => has(STARS, g.shape) ? g.shape : starGuess(g.title);
+const starMap = {}, starLines = k => starMap[k] ||= (() => { const pts = new Map(), legs = []; let all = 0; STARS[k][1].split('|').forEach(l => { const a = l.split(' ').map(p => p.split(',').map(Number)); a.forEach((p, i) => { pts.set(p + '', p); if (!i) return; const q = a[i - 1], n = Math.hypot(p[0] - q[0], p[1] - q[1]); legs.push([q, p, all, n]); all += n; }); }); return { pts: [...pts.values()], legs, all, d: 'M' + STARS[k][1].replaceAll('|', 'M').replaceAll(' ', 'L') }; })();
+function starArt(g, share) {
+  const k = starOf(g), { pts, legs, all: whole, d } = starLines(k), done = !!g.doneAt, v = done ? 1 : share > 0 ? Math.max(.01, Math.min(1, share)) : 0, far = v * whole, lit = new Set([legs[0][0] + '']); let path = '', last = '', tip = null;
+  for (const [a, b, from, n] of legs) { const f = Math.min(1, (far - from) / n); if (f <= 0) break; const e = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f].map(x => +x.toFixed(1)); lit.add(a + ''); if (f >= .999) lit.add(b + ''); path += (last === a + '' ? '' : 'M' + a) + 'L' + e; last = b + ''; tip = f < .999 ? e : null; }
+  const h = hash(g.id || 'x'), miles = (g.milestones || []).filter(m => m.done).length; let gold = '';
+  for (let i = 0; i < Math.min(8, miles); i++) { const a = h % 6 + i * 2.4, x = Math.cos(a) * 112, y = Math.sin(a) * 78; gold += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="11" fill="url(#skg)"/><path d="M0-6 1.300-1.300 6 0 1.300 1.300 0 6-1.300 1.300-6 0-1.300-1.300Z" fill="#ffe08a"/></g>`; } // one small gold star for each milestone
+  const one = ([x, y], i) => lit.has(x + ',' + y) ? `<g class="sk-on${i % 4 ? '' : ' tw'}" style="--d:${i % 7}" transform="translate(${x} ${y})"><circle r="20" fill="url(#${done ? 'skg' : 'skb'})"/><path d="M0-9.500.9-.9 9.500 0 .9.9 0 9.500-.9.9-9.500 0-.9-.9Z" fill="#fff"/><circle r="3.100" fill="#fff"/></g>` : `<circle cx="${x}" cy="${y}" r="2" fill="#b4c0f2" opacity=".65"/>`;
+  return `<svg class="sk-art" viewBox="-126 -92 252 184" aria-hidden="true">${done ? `<path d="${d}" fill="#ffe6a8" opacity=".13"/>` : ''}<path d="${d}" fill="none" stroke="#c3ceff" stroke-opacity=".52" stroke-width="1.200" stroke-dasharray="2 6"/>${path ? `<g class="sk-lit" fill="none" stroke="${done ? '#ffdf94' : '#cfdcff'}" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="${path}" stroke-width="7" stroke-opacity=".2"/><path pathLength="1" d="${path}" stroke-width="2.100"/></g>` : ''}${tip ? `<g class="sk-tip" transform="translate(${tip})"><circle r="12" fill="url(#skb)"/><circle r="2.300" fill="#fff"/></g>` : ''}${pts.map(one).join('')}${gold}</svg>`;
 }
-const gardenSky = () => { const { sky, hill } = tones; return `--g1:${sky[scene === 'night' ? 0 : 1]};--g2:${sky[scene === 'night' ? 1 : 2]};--g5:${hill[1]};--g3:${hill[2]};--g4:${hill[3]}`; };
-const FLY = c => `<svg class="flutter ${c}" viewBox="0 0 20 16" aria-hidden="true"><path d="M10 8Q3-2 1 4t9 5q-7 0-6 4t6-4q1 7 5 4t-4-4q9 1 9-5t-10 4Z" fill="${c ? '#fff' : '#f7d25a'}" stroke="rgba(60,40,10,.5)" stroke-width=".6"/></svg>`;
-const plot = (g, i, still) => { const v = goalShare(g), t = `<span class="sign"><b>${esc(g.title || 'Untitled goal')}</b>${g.doneAt ? 'Reached' : percent(v)}</span>`; return still ? `<div class="plot" style="--i:0">${plant(g, v)}${t}</div>` : `<button class="plot" style="--i:${i}" data-a="open" data-id="${esc(g.id)}" data-k="pl${esc(g.id)}">${plant(g, v)}${t}</button>`; };
+const plot = (g, i, still) => { const v = goalShare(g), t = `<span class="sk-name"><b>${esc(g.title || 'Untitled goal')}</b><i>${g.doneAt ? 'Reached' : percent(v)}</i></span>`, c = `class="sk-goal${g.doneAt ? ' gold' : ''}" style="--i:${i}"`; return still ? `<div ${c}>${starArt(g, v)}${t}</div>` : `<button ${c} data-a="open" data-id="${esc(g.id)}" data-k="pl${esc(g.id)}">${starArt(g, v)}${t}</button>`; };
+const SKDEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + [['skb', '170,200,255'], ['skg', '255,212,120']].map(([id, c]) => `<radialGradient id="${id}"><stop offset="0" stop-color="rgb(${c})" stop-opacity=".85"/><stop offset=".35" stop-color="rgb(${c})" stop-opacity=".3"/><stop offset="1" stop-color="rgb(${c})" stop-opacity="0"/></radialGradient>`).join('') + '</defs></svg>';
+const TWINKLES = Array.from({ length: 8 }, (_, i) => `<i class="sk-tw" style="left:${(i * 61.8 + 4) % 97}%;top:${(i * 38.2 + 5) % 72}%;--d:${i}"></i>`).join('');
+const heavens = (inside, fx = '', small = false) => `<div class="heavens ${fx} ${small ? 'small' : ''}" ${small ? 'id="gplant"' : ''}>${SKDEFS}<star-sky${small ? ' small' : ''}></star-sky>${small ? '' : TWINKLES + '<i class="sk-shoot"></i>'}${small ? `<div class="sk-hold">${inside}</div>` : inside}</div>`;
+const shapePick = g => `<div class="sk-pick" role="group" aria-label="Star picture">${Object.entries(STARS).map(([k, [name]]) => `<button data-a="shape" data-id="${esc(g.id)}" data-v="${k}" data-k="sh${k}" aria-pressed="${starOf(g) === k}" aria-label="${name}" title="${name}"><svg viewBox="-116 -84 232 168" aria-hidden="true"><path d="${starLines(k).d}"/></svg></button>`).join('')}</div>`;
+const skyCache = new Map();
+function skyPaint(w, h, small, dpr) { // painted once for each size, then reused
+  const id = [w, h, small, dpr].join(); if (skyCache.has(id)) return skyCache.get(id);
+  const cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = w * dpr; cv.height = h * dpr; c.scale(dpr, dpr);
+  let sd = 12; const R = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R(), el = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }, glow = (x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.4, `rgba(${col},${a * .35})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  const g = c.createLinearGradient(0, 0, 0, h); ['#070a22', '#101a4c', '#2b3680', '#5f549a'].forEach((x, i) => g.addColorStop(i / 3, x)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const band = t => h * (.74 - t * .6), area = w * h / 490000; c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 60 + 110 * area; i++) { const t = R(); glow(t * w, band(t) + rr(-.12, .12) * h, rr(.07, .2) * Math.min(h, 460) + 14, ['90,90,190', '150,90,170', '70,110,200'][i % 3], .05); } c.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < 900 * area; i++) { const t = R(); c.globalAlpha = rr(.15, .7); el(t * w, band(t) + (R() + R() - 1) * h * .2, .7, '#dfe4ff'); }
+  for (let i = 0; i < 60 + 210 * area; i++) { const x = rr(0, w), y = rr(0, h * .86), r = rr(.4, 1.4); c.globalAlpha = rr(.3, .95); el(x, y, r, i % 8 ? '#fff' : '#ffe9b8'); if (r > 1.3) glow(x, y, 7, '200,215,255', .5); } c.globalAlpha = 1;
+  const k = small ? .5 : Math.min(1, .6 + w / 2400), base = h - 46 * k, hill = x => base - Math.sin(x / (182 * k) + 2) * 13 * k - Math.sin(x / (79 * k) + 4) * 4 * k, back = x => hill(x) - 27 * k - Math.sin(x / 83) * 8 * k, land = (f, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w + 4; x += 4) c.lineTo(x, f(x)); c.lineTo(w, h); c.fill(); };
+  const gx = Math.round(w * .385), pine = (x, y, s) => { c.fillStyle = '#0c1130'; c.fillRect(x - s * .03, y - s * .2, s * .06, s * .24); for (let i = 0; i < 5; i++) { const yy = y - s * (.14 + i * .17), q = s * (.26 - i * .045); c.beginPath(); c.moveTo(x - q, yy); c.quadraticCurveTo(x - q * .3, yy - s * .07, x, yy - s * .3); c.quadraticCurveTo(x + q * .3, yy - s * .07, x + q, yy); c.quadraticCurveTo(x, yy - s * .05, x - q, yy); c.fill(); } };
+  land(back, '#232a63'); land(hill, '#0f1538'); for (let i = 0; i < w / 26; i++) { const x = rr(0, w); if (small || Math.abs(x - gx) > 74) pine(x, hill(x) + 4, rr(16, 46) * k); }
+  if (!small) { const y = hill(gx), ink = '#0a0e28', line = (a, n) => { c.strokeStyle = ink; c.lineWidth = n; c.lineCap = c.lineJoin = 'round'; c.beginPath(); a.forEach(([x, z], i) => i ? c.lineTo(gx + x, y + z) : c.moveTo(gx + x, y + z)); c.stroke(); }; c.fillStyle = '#ffe09a'; c.beginPath(); c.roundRect(gx + 30, y - 11, 8, 13, 2); c.fill(); c.fillStyle = ink; c.beginPath(); c.roundRect(gx - 7, y - 22, 14, 23, 5); c.fill(); el(gx, y - 28, 6.200, ink); line([[-4, 0], [14, -1]], 6); line([[-34, 1], [-24, -22], [-14, 1]], 2.400); line([[-12, -18], [-46, -42]], 6); cv.lamp = [gx + 34, y - 5]; }
+  if (skyCache.size > 5) skyCache.delete(skyCache.keys().next().value); skyCache.set(id, cv); return cv;
+}
+customElements.define('star-sky', class extends HTMLElement {
+  connectedCallback() { this.draw(); this.eye = new ResizeObserver(() => { clearTimeout(this.wait); this.wait = setTimeout(() => this.draw(), 120); }); this.eye.observe(this); }
+  disconnectedCallback() { this.eye?.disconnect(); clearTimeout(this.wait); }
+  draw() { const w = this.clientWidth, h = this.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), id = [w, h, dpr].join(); if (w < 40 || h < 40 || id === this.was) return; this.was = id; const pic = skyPaint(w, h, this.hasAttribute('small'), dpr), cv = document.createElement('canvas'); cv.width = pic.width; cv.height = pic.height; cv.getContext('2d').drawImage(pic, 0, 0); this.replaceChildren(cv); if (pic.lamp) { const l = document.createElement('i'); l.className = 'sk-lamp'; l.style.left = pic.lamp[0] + 'px'; l.style.top = pic.lamp[1] + 'px'; this.append(l); } }
+});
+function starfall() { // the goal is reached
+  if (calm.matches) return; const d = document.createElement('div'); d.className = 'sk-fall'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = Array.from({ length: 9 }, (_, i) => `<i style="left:${(i * 37 + 12) % 92}%;top:${(i * 23) % 48}%;animation-delay:${i * .28}s"></i>`).join(''); document.body.append(d); setTimeout(() => d.remove(), 5000);
+}
 
 const partText = p => p.kind === 'habit' ? `${p.n.toLocaleString()} of ${plural(p.t, 'time')}` : p.kind === 'count' ? `${p.n.toLocaleString()} of ${p.t.toLocaleString()}` : p.kind === 'book' ? (p.x.status === 'finished' ? 'Finished' : p.x.pages ? `Page ${pageOf(p.x)} of ${p.x.pages}` : STATUS[p.x.status]) : p.share ? 'Done' : 'Not done yet';
 function partRow(g, p) {
@@ -2403,22 +2489,22 @@ function partRow(g, p) {
   const head = p.kind === 'count' ? `<span class="grow">${COUNTS[p.c][0]}</span>` : `<button class="chip" data-a="open" data-id="${esc(p.x.id)}">${iconOf(p.x)}<span>${esc(nameOf(p.x))}</span></button><span class="grow"></span>`;
   return `<div class="part"><div class="row">${p.kind === 'task' ? tick('task', p.x.id, '', !!p.x.done, 'Done: ' + p.x.title) : ''}${head}${goalBox}<button class="plain" data-a="dropPart" data-id="${id}" data-p="${esc(p.k)}" data-kind="${p.kind}" aria-label="Remove from this goal">×</button></div><span class="soft" data-pt="${esc(p.k)}">${partText(p)}</span><div class="meter"><i data-pm="${esc(p.k)}" style="width:${p.share * 100}%"></i></div></div>`;
 }
-function totalLine(g, p, v) { return p.length ? `${percent(v)} grown. This is the average of ${p.length === 1 ? 'its one part' : `its ${p.length} parts`}.` : 'Add a milestone, habit, task or book, and the seed starts to grow.'; }
+function totalLine(g, p, v) { return p.length ? `${percent(v)} lit up. This is the average of ${p.length === 1 ? 'its one part' : `its ${p.length} parts`}.` : 'Add a milestone, habit, task or book, and the stars start to light up.'; }
 function touchGoal(id) { // after typing a number: update the picture and the bars, not the buttons
   const g = mem.get(id), p = partsOf(g), v = goalShare(g, p), at = (n, k) => document.querySelector(`[data-${n}="${CSS.escape(k)}"]`);
   for (const x of p) { const t = at('pt', x.k), m = at('pm', x.k); if (t) t.textContent = partText(x); if (m) m.style.width = x.share * 100 + '%'; }
-  $('gtotal').textContent = totalLine(g, p, v); $('gplant').innerHTML = plot(g, 0, true);
+  $('gtotal').textContent = totalLine(g, p, v); skyGoal(g);
 }
 VIEW.goals = () => {
   if (garden.open) {
     const saved = mem.get(garden.open), g = saved || { id: garden.open, title: '', why: '', milestones: [] }, p = partsOf(g), v = goalShare(g, p), id = esc(g.id), rest = Object.entries(COUNTS).filter(([c]) => !g.counts?.[c]);
-    return `<section><div class="bar"><button data-a="leaveGoal" data-k="leave">← Back to the garden</button><h2></h2>${saved ? `<button class="plain" data-a="delThing" data-id="${id}">Delete</button>` : ''}</div>
-      <div class="goalhead"><div class="garden" id="gplant" style="${gardenSky()}">${plot(g, 0, true)}</div><div>
+    return `<section><div class="bar"><button data-a="leaveGoal" data-k="leave">← Back to my goals</button><h2></h2>${saved ? `<button class="plain" data-a="delThing" data-id="${id}">Delete</button>` : ''}</div>
+      <div class="goalhead">${heavens(plot(g, 0, true), '', true)}<div>
         <input class="big" data-c="gtitle" data-id="${id}" data-k="gtitle" maxlength="160" placeholder="What do you want to reach?" aria-label="Goal" value="${esc(g.title)}">
         <label class="field" style="max-width:none">Why it matters to me<textarea rows="2" style="min-height:4rem" data-c="gwhy" data-id="${id}" data-k="gwhy">\n${esc(g.why)}</textarea></label>
         <div class="two"><label class="field">Counting from<input type="date" data-c="gstart" data-id="${id}" data-k="gstart" max="${today()}" value="${startOf(g)}"></label><label class="field">Reach it by<input type="date" data-c="gdue" data-id="${id}" data-k="gdue" value="${esc(g.due)}"></label></div>
         <p><strong id="gtotal">${totalLine(g, p, v)}</strong><br><span class="soft" id="gdue">${dueLine(g)}</span></p>
-        ${saved ? `<button class="${!g.doneAt && v >= 1 && p.length ? 'main' : ''}" data-a="reach" data-id="${id}" data-k="reach">${g.doneAt ? 'Not reached after all' : 'I reached this goal'}</button>` : ''}</div></div></section>
+        ${saved ? `<button class="${!g.doneAt && v >= 1 && p.length ? 'main' : ''}" data-a="reach" data-id="${id}" data-k="reach">${g.doneAt ? 'Not reached after all' : 'I reached this goal'}</button>` : ''}</div></div><div class="sk-choose"><p class="soft">Star picture</p>${shapePick(g)}</div></section>
       <section><h2>Milestones</h2>${(g.milestones || []).map(m => `<div class="row">${tick('mile', g.id, m.id, !!m.done, 'Reached: ' + m.text)}<input class="grow ${m.done ? 'done' : ''}" data-c="mtext" data-id="${id}" data-m="${esc(m.id)}" value="${esc(m.text)}" aria-label="Milestone">${m.doneAt ? `<span class="soft">${esc(nice(dayOf(m.doneAt), { month: 'short', day: 'numeric' }))}</span>` : ''}<button class="plain" data-a="delMile" data-id="${id}" data-m="${esc(m.id)}" aria-label="Delete ${esc(m.text)}">Delete</button></div>`).join('')}
         <form data-f="mile" data-id="${id}"><input type="text" name="text" data-k="newmile" required maxlength="200" placeholder="A step on the way" aria-label="New milestone"><button class="main">Add milestone</button></form></section>
       <section><h2>What feeds this goal</h2>${p.filter(x => x.kind !== 'milestone').map(x => partRow(g, x)).join('') || '<p class="soft">Connect real habits, tasks and books. Their progress is counted for you.</p>'}
@@ -2426,20 +2512,22 @@ VIEW.goals = () => {
       <section>${linkBox(g.id, ['habit', 'task', 'book'])}</section>`;
   }
   const l = all('goal'), now = l.filter(g => !g.doneAt).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')), past = l.filter(g => g.doneAt).sort((a, b) => b.doneAt - a.doneAt), fx = garden.fx; garden.fx = '';
-  const bed = a => `<div class="garden ${fx}" style="${gardenSky()}">${a.map((g, i) => plot(g, i)).join('')}${FLY('')}${FLY('b')}</div>`;
-  return `<section><div class="bar"><h2>Goals</h2><button class="main" data-a="newGoal" data-k="newgoal">Plant a goal</button></div>${now.length ? bed(now) + `<p class="soft">Each plant grows by itself as you tick habits, finish tasks and read. Lanterns are milestones you reached.</p>` : `<div class="garden ${fx}" style="${gardenSky()}">${plot({ id: 'seed', title: 'Your first goal' }, 0, true)}${FLY('')}</div>` + '<p class="soft">Plant your first goal and watch it grow from what you really do.</p>'}</section>${past.length ? `<section><h2>In bloom</h2>${bed(past)}</section>` : ''}`;
+  const bed = a => heavens(a.map((g, i) => plot(g, i)).join(''), fx);
+  return `<section><div class="bar"><h2>Goals</h2><button class="main" data-a="newGoal" data-k="newgoal">Add a goal</button></div>${now.length ? bed(now) + `<p class="soft">The stars light up by themselves as you tick habits, finish tasks and read. Small gold stars are milestones you reached.</p>` : heavens(plot({ id: 'seed', title: 'Your first goal' }, 0, true), fx) + '<p class="soft">Add your first goal and watch its stars light up from what you really do.</p>'}</section>${past.length ? `<section><h2>Reached</h2>${bed(past)}</section>` : ''}`;
 };
+const skyGoal = g => { const e = document.querySelector('#gplant .sk-hold'); if (!e || !g) return; e.innerHTML = plot(g, 0, true); document.querySelectorAll('.sk-pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === starOf(g))); };
 const editGoal = (id, f) => { ensure(id); const g = mem.get(id); if (g?.type === 'goal') put({ ...g, ...f(g) }); return g; };
 Object.assign(ACT, {
+  shape({ id, v }) { if (!has(STARS, v)) return; editGoal(id, () => ({ shape: v })); skyGoal(mem.get(id)); },
   newGoal() { garden.open = uid(); render(); scrollTo(0, 0); $('main').querySelector('[data-k=gtitle]').focus(); },
   leaveGoal() { garden.open = null; garden.fx = 'enter'; render(); scrollTo(0, 0); },
   mile({ id, d }) { editGoal(id, g => ({ milestones: g.milestones.map(m => m.id === d ? { ...m, done: !m.done, doneAt: m.done ? null : Date.now() } : m) })); render(); },
   delMile({ id, m }) { if (confirm('Delete this milestone?')) { editGoal(id, g => ({ milestones: g.milestones.filter(x => x.id !== m) })); render(); } },
   feed({ id }) { ensure(id); openFinder(id, ['habit', 'task', 'book']); },
   dropPart({ id, p, kind }) { if (kind === 'count') editGoal(id, g => { const c = { ...g.counts }; delete c[p]; return { counts: c }; }); else drop(linkId(id, p)); render(); },
-  reach({ id }) { const g = mem.get(id); put({ ...g, doneAt: g.doneAt ? null : Date.now() }); render(); if (!g.doneAt) { toast(`You reached it: ${first(g.title || 'your goal', 60)}. It is in bloom now.`, 7000); leaves(); } }
+  reach({ id }) { const g = mem.get(id); put({ ...g, doneAt: g.doneAt ? null : Date.now() }); render(); if (!g.doneAt) { toast(`You reached it: ${first(g.title || 'your goal', 60)}. Its stars are gold now.`, 7000); starfall(); } }
 });
-Object.assign(TYPE, { gtitle: (e, id) => { editGoal(id, () => ({ title: e.value.trim() })); const b = document.querySelector('#gplant .sign b'); if (b) b.textContent = e.value.trim() || 'Untitled goal'; }, gwhy: (e, id) => editGoal(id, () => ({ why: e.value })) });
+Object.assign(TYPE, { gtitle: (e, id) => { editGoal(id, () => ({ title: e.value.trim() })); skyGoal(mem.get(id)); }, gwhy: (e, id) => editGoal(id, () => ({ why: e.value })) });
 Object.assign(CHANGE, {
   gstart(e) { const id = e.dataset.id, ok = /^\d{4}-\d\d-\d\d$/.test(e.value) && e.value <= today(); if (ok) editGoal(id, () => ({ start: e.value })); else e.value = startOf(mem.get(id) || {}); if (mem.has(id)) touchGoal(id); },
   gdue(e) { const id = e.dataset.id; editGoal(id, () => ({ due: /^\d{4}-\d\d-\d\d$/.test(e.value) ? e.value : null })); $('gdue').textContent = dueLine(mem.get(id)); },
@@ -2470,7 +2558,7 @@ const mName = (k, o = { month: 'long' }) => parse(k + '-01').toLocaleDateString(
 
 function bars(title, list, fmt, fx) { // one measure, one colour, bars from zero
   const max = Math.max(...list.map(x => x.n)), top = list.find(x => x.n === max);
-  return `<div class="chart"><h3>${title}</h3><p class="max">${max ? `${list.length > 12 ? 'Best day' : 'Best month'}: ${fmt(max)}, ${esc(top.name)}` : 'Nothing yet'}</p><div class="cols ${fx}" aria-hidden="true">${list.map((x, i) => `<div class="col" style="--i:${i};--v:${max ? x.n / max * 100 : 0}%;--m:${x.n ? '3px' : 0}" data-tip="${esc(x.name)}: ${esc(fmt(x.n))}" ${x.go ? `data-a="toMonth" data-v="${x.go}"` : ''}><i></i></div>`).join('')}</div><div class="ticks" aria-hidden="true">${list.map(x => `<span>${x.tick}</span>`).join('')}</div></div>`;
+  return `<div class="chart${max ? '' : ' none'}"><h3>${title}</h3><p class="max">${max ? `${list.length > 12 ? 'Best day' : 'Best month'}: ${fmt(max)}, ${esc(top.name)}` : 'Nothing yet'}</p><div class="cols ${fx}" aria-hidden="true">${list.map((x, i) => `<div class="col" style="--i:${i};--v:${max ? x.n / max * 100 : 0}%;--m:${x.n ? '3px' : 0}" data-tip="${esc(x.name)}: ${esc(fmt(x.n))}" ${x.go ? `data-a="toMonth" data-v="${x.go}"` : ''}><i></i></div>`).join('')}</div><div class="ticks" aria-hidden="true">${list.map(x => `<span>${x.tick}</span>`).join('')}</div></div>`;
 }
 const stat = (label, value, note) => `<div class="stat">${label}<b>${value}</b><small>${note}</small></div>`;
 const table = (head, rows) => `<details class="astable"><summary>Show the numbers as a table</summary><div class="scrollx"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
@@ -2510,7 +2598,7 @@ const AWARDS = { // group: [title, icon, colour, unit, [[amount, name], ...]]
   focus: ['Hours of focus', 'note', '#b7a5e8', 'hour', [[1, 'One quiet hour'], [25, 'Deep water'], [100, 'Hundred quiet hours']]],
   vault: ['Quotes, highlights and ideas kept', 'idea', '#f3d25e', 'thing', [[1, 'First treasure'], [25, 'Full drawers'], [100, 'Hundred treasures']]],
   link: ['Links made', 'highlight', '#9ad0d8', 'link', [[1, 'First thread'], [25, 'Woven together']]],
-  goal: ['Goals reached', 'goal', '#f29ab8', 'goal', [[1, 'First blossom'], [5, 'Flowering garden'], [12, 'Orchard']]]
+  goal: ['Goals reached', 'goal', '#f29ab8', 'goal', [[1, 'First golden star'], [5, 'Golden sky'], [12, 'A whole galaxy']]]
 };
 const LAMPS = Object.entries(AWARDS).flatMap(([g, [, , , , l]]) => l.map(([n, name]) => ({ id: `ach:${g}:${n}`, g, n, name })));
 function tally() { // for each group: how far I am, and on which day an amount was reached
@@ -2700,7 +2788,7 @@ const themeOf = l => l.alt < -5 ? 'night' : ['rain', 'storm', 'drizzle'].include
 function applyScene(force) {
   const l = lookNow(), k = [l.season, l.sky, l.fixed, l.hard, Math.round(l.alt / (Math.abs(l.alt) < 12 ? 1.2 : 5)), Math.round(l.x * 12), Math.round((l.moonX || 0) * 10), l.month].join(); look = l;
   if (k === lookKey && !force) return applyDark();
-  const soft = lookKey && !force; lookKey = k; scene = themeOf(l); document.documentElement.dataset.scene = scene; applyDark(); document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--sheet').trim(); if (soft) melt(); paint(); document.querySelectorAll('.garden').forEach(g => g.style.cssText = gardenSky());
+  const soft = lookKey && !force; lookKey = k; scene = themeOf(l); document.documentElement.dataset.scene = scene; applyDark(); document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--sheet').trim(); if (soft) melt(); paint();
 }
 function melt() { // the old picture fades softly into the new one
   if (calm.matches || !W || document.hidden) return;
@@ -2708,7 +2796,7 @@ function melt() { // the old picture fades softly into the new one
   for (const id of ['paint', 'clouds', 'land']) c.drawImage($(id), 0, 0); $('fx').after(m); m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => m.remove();
 }
 function paint() {
-  const box = $('paint'), dpr = Math.min(devicePixelRatio || 1, 2); W = box.offsetWidth; H = box.offsetHeight; if (!W || !H || !look) return;
+  const box = $('paint'), dpr = Math.min(devicePixelRatio || 1, 2); W = box.offsetWidth; H = box.offsetHeight; if (W < 40 || H < 40 || !look) return;
   for (const id of ['paint', 'clouds', 'land', 'fx']) { const e = $(id); e.width = W * dpr; e.height = H * dpr; e.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); }
   const l = look, S = LAND[l.season], winter = l.season === 'winter' || l.sky === 'snow'; let c = $('paint').getContext('2d');
   let seed = 42; const R = (a = 0, b = 1) => { seed = seed * 16807 % 2147483647; return a + seed / 2147483647 * (b - a); }, of = a => a[Math.floor(R(0, a.length))], u = Math.min(W * 1.1, H) / 100;
@@ -2797,7 +2885,7 @@ function paint() {
 }
 let last2 = 0, then = 0;
 function animate(now) {
-  requestAnimationFrame(animate); if (!look || !W) return; const quiet = calm.matches; if (quiet && last2 === lookKey + W + H) return; // a still picture when motion is reduced
+  requestAnimationFrame(animate); if (!look || !W || onPhone() && page !== 'focus' && scrollY > $('scene').offsetHeight) return; const quiet = calm.matches; if (quiet && last2 === lookKey + W + H) return; // a still picture when motion is reduced
   if (reader.id || document.hidden) return; last2 = quiet ? lookKey + W + H : 0;
   const dt = Math.min(50, now - then) / 16; then = now; const k = $('clouds').getContext('2d'), c = $('fx').getContext('2d'), wind = clamp(look.wind / 14, .25, 2.6), night = look.alt < -5, u = Math.min(W * 1.1, H) / 100; k.clearRect(0, 0, W, H); c.clearRect(0, 0, W, H);
   for (const s of twinkle) { k.fillStyle = `rgba(255,255,255,${s.a * (.35 + .6 * Math.sin(now / 900 * (.6 + s.r / 3) + s.p) ** 2)})`; k.beginPath(); k.arc(s.x, s.y, s.r, 0, 7); k.fill(); }
@@ -3209,7 +3297,7 @@ function weekOf(from, to) { // everything the paper needs, copied, so an old pap
   const been = all('place').filter(p => p.done && inside(p.done)); been.forEach(p => bump(p.done)); const photos = all('photo').filter(p => inside(p.date) && pics.has(p.id)), bars = days.map(d => n[d]), total = bars.reduce((a, b) => a + b, 0) + ended.length + goals.length + photos.length, top = Math.max(...bars), best = top ? days[bars.lastIndexOf(top)] : null;
   const S = [], tell = (head, text) => S.push({ head, text }), q = t => `“${first(t, 60)}”`;
   ended.forEach(b => tell(`${q(b.title)}, read to the last page`, `You finished it on ${dayName(b.finishedAt)}. It now stands with your finished books.`));
-  goals.forEach(g => tell(`Goal reached: ${first(g.title || 'a quiet one', 60)}`, `It happened on ${dayName(dayOf(g.doneAt))}, and its tree is in blossom.`));
+  goals.forEach(g => tell(`Goal reached: ${first(g.title || 'a quiet one', 60)}`, `It happened on ${dayName(dayOf(g.doneAt))}, and its stars turned gold.`));
   been.forEach(p => { const l = all('place'); tell(`${first(p.name, 60)}: done at last`, `You were there on ${dayName(p.done)}${p.say ? `: “${first(p.say, 90)}”` : '.'} That makes ${l.filter(x => x.done).length} of ${l.length} on the bucket list.`); });
   const count = h => h.marks.filter(m => m === 'y').length, whole = habits.filter(h => count(h) > 1 && !h.marks.includes('n')).sort((a, b) => count(b) - count(a));
   whole.forEach(h => tell(`${first(h.name, 50)} kept every time`, `${capital(spell(count(h)))} planned days, and not one was missed.`));
@@ -3785,7 +3873,7 @@ function bkShow(n, from) { // one picture, big
 }
 const bkUnshow = () => { const v = $('bucket').querySelector('.bkbig'); if (!v) return false; const n = v.dataset.n; v.remove(); $('bkbook').querySelectorAll('.bkzoom')[n]?.focus({ preventScroll: true }); return true; };
 const bkCoverArt = () => `<svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M70 62h286v376H70Z" fill="none" stroke="#e8c48f" stroke-width="2.5" stroke-dasharray="9 7"/><g transform="rotate(-3 214 176)"><path d="M98 116h232v118H98Z" fill="#fffaf0"/><path d="M168 100h92v26h-92Z" fill="#8fc0c4" opacity=".9"/><g text-anchor="middle" font-family="Klee One" font-weight="600" font-size="37" fill="#2b2430"><text x="214" y="172">My bucket</text><text x="214" y="212">list</text></g></g><g transform="translate(128 330)"><circle r="42" fill="#fffaf0"/><circle r="37" fill="#a9d8ea"/><path d="M-32 18-6-20l12 16 8-8 20 30q-14 18-34 18t-32-18Z" fill="#6f8a96"/><path d="M-6-20l-9 13 6-2 5 5 6-5Z" fill="#fff"/></g><g transform="translate(226 366) rotate(9)"><path d="M-44-30h88v60h-88Z" fill="#ffd98a" stroke="#fffaf0" stroke-width="5"/><path d="M-26 6l34-20 18-2q8 2 2 8l-14 9-3 20-6 2-4-16-12 7-3 8-4 1-2-10-7-4Z" fill="#d9483e"/></g><g transform="translate(312 316) rotate(-12)"><path d="M0-38l11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3Z" fill="#e8836b" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/></g><path d="M0 250h400" stroke="#d9c08f" stroke-width="7"/><path d="M0 253h400" stroke="#a8895a" stroke-width="1.5"/><g fill="none" stroke="#d9c08f" stroke-width="7" stroke-linecap="round"><path d="M368 250q-30-44 4-44 24 6-4 44 24 8 26 36M368 250q-26 10-24 44"/></g></svg>`;
-function bkSection() { // in Goals: the book lies on a table under the garden
+function bkSection() { // in Goals: the book lies on a table under the stars
   const l = bkPlaces(), done = l.filter(p => p.done), next = l.filter(p => !p.done), z = done.reduce((a, b) => !a || b.done > a.done ? b : a, null);
   return `<section class="bkhome"><h2>Bucket list</h2><div class="memobox"><button class="bookish bkthumb" data-a="bkOpen" data-k="bkopen" aria-label="Open my bucket list"><span class="blk2"></span><span class="bkfront">${bkCoverArt()}</span></button><div><p>${l.length ? `<strong>${done.length} of ${l.length}</strong> done.${next.length ? ` Still waiting: ${listed(next.slice(0, 3).map(p => esc(first(p.name, 40))))}${next.length > 3 ? ` and ${next.length - 3} more` : ''}.` : ' Every place is done. Time to dream again.'}${z ? ` The last one was ${esc(first(z.name, 50))}, on ${esc(nice(z.done, FULL))}.` : ''}` : 'Write down the places you want to see one day. When you have been there, your pictures bring the page to life.'}</p><div class="btns"><button class="main" data-a="bkOpen" data-k="bkopen2">${l.length ? 'Open the book' : 'Write the first place'}</button></div></div></div></section>`;
 }
@@ -3966,7 +4054,7 @@ const money = (() => {
   let geo = null;
   function tween(f) { const from = cur ? { ...cur } : Object.fromEntries(Object.keys(f).map(k => [k, ['pay', 'extra', 'carry', 'saved', 'src'].includes(k) ? f[k] : 0])), id = ++anim, t0 = performance.now(), go = t => { if (id !== anim || !$('mnfsvg')) return; const k = calm.matches ? 1 : clamp((t - t0) / 900), e = 1 - (1 - k) ** 3; cur = Object.fromEntries(Object.keys(f).map(x => [x, from[x] + (f[x] - from[x]) * e])); flowDraw(cur, f); if (k < 1) requestAnimationFrame(go); }; go(t0); }
   function flowDraw(c, f) {
-    const box = $('mnflow'), W = box.clientWidth, H = box.clientHeight; if (!W) return; const small = W < 500, xa = small ? 8 : 122, xb = small ? W * .34 : xa + (W - xa - 168) * .47, xc = W - (small ? 146 : 168), nw = 11, gap = 13, out = KEYS.reduce((s, k) => s + Math.max(0, c[k]), 0), tot = Math.max(c.src, out, 1), px = (H - 30 - gap * 5) / tot, mid = (H - tot * px) / 2, sv = $('mnfsvg'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const box = $('mnflow'), W = box.clientWidth, H = box.clientHeight; if (!W) return; const small = W < 500, xa = small ? 8 : 122, xb = small ? W * .31 : xa + (W - xa - 168) * .47, xc = W - (small ? 164 : 168), nw = 11, gap = 13, out = KEYS.reduce((s, k) => s + Math.max(0, c[k]), 0), tot = Math.max(c.src, out, 1), px = (H - 30 - gap * 5) / tot, mid = (H - tot * px) / 2, sv = $('mnfsvg'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
     if (f.src < .01 && out < .01) { geo = null; sv.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="mn-none">Money you add shows up here.</text>`; $('mnfcoins').getContext('2d').clearRect(0, 0, 9999, 9999); return; }
     const rib = (x0, y0, x1, y1, h) => { const q = (x0 + x1) / 2; return `M${x0} ${y0}C${q} ${y0} ${q} ${y1} ${x1} ${y1}v${h}C${q} ${y1 + h} ${q} ${y0 + h} ${x0} ${y0 + h}Z`; }; let s = '', y = mid; const ribs = [], lab = [], src = [['pay', all('moneypay').length === 1 ? first(all('moneypay')[0].name, 14) : 'Pay'], ['extra', 'Extra'], ['carry', 'Last month'], ['saved', 'From savings']].filter(x => f[x[0]] > .004 && c[x[0]] > .004), g0 = src.length > 1 ? Math.min(30, (H - 30 - c.src * px) / (src.length - 1)) : 0; let ys = (H - c.src * px - g0 * (src.length - 1)) / 2;
     src.forEach(([k, n]) => { const h = c[k] * px; ribs.push({ k: 'in', x0: xa + nw, y0: ys, x1: xb, y1: y, h }); s += `<path class="mn-rib" style="fill:var(--min)" d="${rib(xa + nw, ys, xb, y, h)}"/><rect x="${xa}" y="${ys}" width="${nw}" height="${Math.max(2, h)}" rx="4" fill="var(--min)"/>`; if (!small) lab.push([ys + h / 2, n, f[k]]); y += h; ys += h + g0; }); for (let i = 1; i < lab.length; i++) lab[i][0] = Math.max(lab[i][0], lab[i - 1][0] + 38);
@@ -4011,8 +4099,8 @@ function scenes() {
   const COMMON = [['Rent', 'home'], ['Phone', 'phone'], ['Internet', 'wifi'], ['Insurance', 'shield'], ['Gym', 'gym'], ['Streaming', 'play'], ['Music', 'music'], ['Bus pass', 'bus']], symFor = n => ['home', 'phone', 'wifi', 'shield', 'play', 'music', 'gym', 'bus', 'book', 'cross', 'cart'].find(k => SYM[k][1].test(n)) || 'dots';
   function fixedForm() { const has = all('moneyfix').filter(x => !x.end).map(x => x.name.toLowerCase()), chips = COMMON.filter(([n]) => !has.includes(n.toLowerCase())), old = $('mnfixform').querySelector('form'); if (old && ui.newfix !== null && old.dataset.n === ui.newfix) return; $('mnfixform').innerHTML = ui.newfix !== null ? `<form class="mn-newfix" data-mn="fix" data-n="${esc(ui.newfix)}" autocomplete="off"><input type="text" name="name" placeholder="Name" aria-label="Name" required maxlength="40" value="${esc(ui.newfix)}">${amtBox('amt', '', 'Amount', 'placeholder="Amount" required')}<input name="day" type="number" min="1" max="31" placeholder="Day of the month" aria-label="Day of the month" required><button class="main">Add</button><button type="button" data-a="mnNewFix">Cancel</button></form>` : !has.length ? `<p class="soft">Rent, phone, gym: write each one down once, and it comes back every month by itself.</p><div class="mn-chips">${chips.map(([n, k]) => `<button data-a="mnNewFix" data-v="${n}">${icon(k)}${n}</button>`).join('')}</div>` : ''; }
   function fixed() {
-    const m = ui.m, D = dim(m), T = today(), till = m === nowM() ? dayN(T) : m < nowM() ? D : 0, X = d => (d - 1) / (D - 1) * 100, l = fixedOf(m, true), live = l.filter(x => !x.before), next = live.find(x => x.date > T), rest = sum(live.filter(x => x.date > T)), pays = paysOf(m).concat(of(m, 'in')).sort((a, b) => a.date.localeCompare(b.date)), W = $('mndays').clientWidth, small = W < 700, w = small ? 34 : 50; $('mnfixnote').textContent = l.length ? `${exact(sum(l))} every month. ${rest ? exact(rest) + ' still to come.' : live.length ? 'All paid.' : 'They start counting next month.'}` : ''; const rows = [-99, -99, -99], prow = [-99, -99];
-    const tops = l.map(x => { const px = X(dayN(x.date)) / 100 * W; let r = rows.findIndex(v => px - v >= w); if (r < 0) r = 2; rows[r] = px; return r; }), high = Math.max(0, ...tops), base = 62 + high * 52, prows = pays.map(p => { const px = Math.min(W - 46, Math.max(46, X(dayN(p.date)) / 100 * W)); let r = prow.findIndex((v, i) => px - v >= 104 && (i || m !== nowM() || Math.abs(px - X(dayN(T)) / 100 * W) > 74)); if (r < 0) r = 1; prow[r] = px; return r; }); const box = $('mndays'); box.style.height = base + 54 + (pays.length ? 28 * (Math.max(...prows) + 1) : 0) + 'px'; box.style.setProperty('--b', base + 'px');
+    const m = ui.m, D = dim(m), T = today(), till = m === nowM() ? dayN(T) : m < nowM() ? D : 0, X = d => (d - 1) / (D - 1) * 100, l = fixedOf(m, true), live = l.filter(x => !x.before), next = live.find(x => x.date > T), rest = sum(live.filter(x => x.date > T)), pays = paysOf(m).concat(of(m, 'in')).sort((a, b) => a.date.localeCompare(b.date)), W = $('mndays').clientWidth, small = W < 700, w = small ? 34 : 50; $('mnfixnote').textContent = l.length ? `${exact(sum(l))} every month. ${rest ? exact(rest) + ' still to come.' : live.length ? 'All paid.' : 'They start counting next month.'}` : ''; const rows = [-99, -99, -99], prow = small ? [-99, -99, -99, -99] : [-99, -99];
+    const tops = l.map(x => { const px = X(dayN(x.date)) / 100 * W; let r = rows.findIndex(v => px - v >= w); if (r < 0) r = 2; rows[r] = px; return r; }), high = Math.max(0, ...tops), base = 62 + high * 52, prows = pays.map(p => { const px = Math.min(W - 46, Math.max(46, X(dayN(p.date)) / 100 * W)); let r = prow.findIndex((v, i) => px - v >= 104 && (i || m !== nowM() || Math.abs(px - X(dayN(T)) / 100 * W) > 74)); if (r < 0) r = prow.length - 1; prow[r] = px; return r; }); const box = $('mndays'); box.style.height = base + 54 + (pays.length ? 28 * (Math.max(...prows) + 1) : 0) + 'px'; box.style.setProperty('--b', base + 'px');
     box.innerHTML = `<div class="mn-rail"></div><div class="mn-done" style="width:${till ? `calc(${X(till)}% + 14px)` : 0}"></div>${[1, 5, 10, 15, 20, 25, D].filter(d => !(m === nowM() && Math.abs(d - dayN(T)) < (small ? 5 : 3))).map(d => `<span class="mn-tk" style="left:${X(d)}%">${d}</span>`).join('')}${m === nowM() ? `<div class="mn-now" style="left:${X(dayN(T))}%"><span>Today</span></div>` : ''}${l.map((x, i) => { const paid = x.date <= T, top = base - 58 - tops[i] * 52 + (small ? 12 : 0); return `<button class="mn-fx ${paid ? 'mn-paid' : ''} ${x.before ? 'mn-old' : ''} ${x === next ? 'mn-next' : ''}" style="left:${X(dayN(x.date))}%;top:${top}px;--leg:${base - top - (small ? 34 : 46)}px" data-a="mnFix" data-id="${esc(x.id)}" data-k="mnfx${esc(x.id)}" data-tip="${esc(x.name)}|${exact(x.amt)} on ${short(x.date)}, ${x.before ? 'before you started here' : paid ? 'paid' : 'still to come'}" aria-label="${esc(x.name)}, ${exact(x.amt)}, ${short(x.date)}">${icon(x.sym)}</button>`; }).join('')}${pays.map((p, i) => { const st = `left:clamp(46px,${X(dayN(p.date))}%,calc(100% - 46px));top:${base + 33 + prows[i] * 28}px`, tx = `${icon('pay')}+${exact(p.amt)}`; return p.auto ? `<button class="mn-payin ${p.date > T ? 'mn-soon' : ''}" style="${st}" data-a="mnPayDay" data-id="${esc(p.id)}" data-d="${p.date}" data-tip="${esc(p.name)}|${short(p.date)}${p.date > T ? ', still to come' : ''}. Click to change it.">${tx}</button>` : `<span class="mn-payin" style="${st}" data-tip="${esc(p.name)}|${short(p.date)}">${tx}</span>`; }).join('')}`;
     const live2 = all('moneypay').filter(p => !p.end); $('mnpays').innerHTML = `${live2.map(p => `<button data-a="mnPay" data-id="${esc(p.id)}" data-k="mnpay${esc(p.id)}">${icon('pay')}${esc(p.name)}, ${exact(p.amt)} ${EVERY[p.every]}</button>`).join('')}<button data-a="mnPay" data-k="mnpaynew">${live2.length ? 'Add another pay' : 'Add my pay'}</button>`;
   }
@@ -4021,9 +4109,9 @@ function scenes() {
   function cats() { const by = {}; of(ui.m, 'out').forEach(x => by[x.sym] = round2((by[x.sym] || 0) + x.amt)); const l = Object.entries(by).sort((a, b) => b[1] - a[1]), top = l[0]?.[1] || 1, old = Object.fromEntries([...document.querySelectorAll('.mn-cat')].map(e => [e.dataset.v, e.querySelector('i').style.width])); $('mncats').innerHTML = l.map(([k, v]) => `<button class="mn-cat" data-a="mnCat" data-v="${esc(k)}" data-k="mncat${esc(k)}" aria-pressed="${ui.cat === k}">${icon(k)}<span>${(SYM[k] || SYM.dots)[0]}</span><i style="width:${old[k] || 0}" data-w="${v / top * 100}%"></i><b>${cash(v)}</b></button>`).join('') || '<p class="soft">Nothing here for this month.</p>'; $('mncats').offsetWidth; document.querySelectorAll('.mn-cat i').forEach(e => e.style.width = e.dataset.w); }
   const tidy = v => { const p = 10 ** Math.floor(Math.log10(Math.max(1, v))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k * 4 >= v) || 10 * p; }, scale = (st, mx, x0, x1, Y) => { let g = ''; for (let v = 0; v <= mx + .1; v += st) g += `<path d="M${x0} ${Y(v)}H${x1}" stroke="var(--line)"/><text x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end">${cash(v)}</text>`; return g; };
   function line() {
-    const e = $('mnline'), W = e.clientWidth, H = e.clientHeight, m = ui.m, pm = step(m, -1), prev = pm >= MK(since()) ? pm : null, L = 56, Rr = 92, B = 28; if (!W) return; const cum = (mm, till) => { let s = 0; const l = of(mm, 'out'); return [...Array(till)].map((_, i) => s = round2(s + sum(l.filter(x => dayN(x.date) === i + 1)))); }, a = cum(m, m === nowM() ? dayN(today()) : m > nowM() ? 1 : dim(m)), b = prev ? cum(prev, dim(prev)) : [], top = Math.max(...a, ...b, 10), st = tidy(top), mx = st * Math.ceil(top / st), X = i => L + i / 30 * (W - L - Rr), Y = v => H - B - v / mx * (H - B - 12), P = l => l.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+    const e = $('mnline'), W = e.clientWidth, H = e.clientHeight, m = ui.m, pm = step(m, -1), prev = pm >= MK(since()) ? pm : null, narrow = W < 480, L = narrow ? 44 : 56, Rr = narrow ? 16 : 92, B = 28; if (!W) return; const cum = (mm, till) => { let s = 0; const l = of(mm, 'out'); return [...Array(till)].map((_, i) => s = round2(s + sum(l.filter(x => dayN(x.date) === i + 1)))); }, a = cum(m, m === nowM() ? dayN(today()) : m > nowM() ? 1 : dim(m)), b = prev ? cum(prev, dim(prev)) : [], top = Math.max(...a, ...b, 10), st = tidy(top), mx = st * Math.ceil(top / st), X = i => L + i / 30 * (W - L - Rr), Y = v => H - B - v / mx * (H - B - 12), P = l => l.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
     let ya = Y(a.at(-1)); const yb = b.length ? Y(b.at(-1)) : -99; if (b.length && X(b.length - 1) - X(a.length - 1) < 90 && Math.abs(ya - yb) < 18) ya = ya <= yb ? yb - 18 : yb + 18; e.setAttribute('viewBox', `0 0 ${W} ${H}`); e.setAttribute('aria-label', `${word(m)}: ${cash(a.at(-1))}${prev ? `. ${word(prev)}: ${cash(b.at(-1))}` : ''}`);
-    e.innerHTML = `${scale(st, mx, L, W - Rr, Y)}${[1, 5, 10, 15, 20, 25, 30].map(d => `<text x="${X(d - 1)}" y="${H - 8}" text-anchor="middle">${d}</text>`).join('')}${b.length ? `<path d="${P(b)}" fill="none" stroke="var(--min)" stroke-width="2" stroke-dasharray="5 5"/><text x="${X(b.length - 1) + 8}" y="${yb + 4}">${word(prev)}</text>` : ''}<path d="${P(a)}V${H - B}H${L}Z" fill="var(--moth)" opacity=".13"/><path id="mnaline" pathLength="1" d="${P(a)}" fill="none" stroke="var(--moth)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(a.length - 1)}" cy="${Y(a.at(-1))}" r="6" fill="var(--moth)" stroke="var(--field)" stroke-width="2"/><text class="mn-lab" x="${X(a.length - 1) + 11}" y="${Math.max(12, ya + 5)}">${word(m)}</text><g id="mncross" opacity="0"><path stroke="var(--soft)"/><circle r="5" fill="var(--moth)" stroke="var(--field)" stroke-width="2"/></g>`;
+    e.innerHTML = `${scale(st, mx, L, W - Rr, Y)}${[1, 5, 10, 15, 20, 25, 30].map(d => `<text x="${X(d - 1)}" y="${H - 8}" text-anchor="middle">${d}</text>`).join('')}${b.length ? `<path d="${P(b)}" fill="none" stroke="var(--min)" stroke-width="2" stroke-dasharray="5 5"/><text x="${narrow ? W - 4 : X(b.length - 1) + 8}" y="${narrow ? Math.max(11, yb - 9) : yb + 4}" ${narrow ? 'text-anchor="end"' : ''}>${word(prev)}</text>` : ''}<path d="${P(a)}V${H - B}H${L}Z" fill="var(--moth)" opacity=".13"/><path id="mnaline" pathLength="1" d="${P(a)}" fill="none" stroke="var(--moth)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(a.length - 1)}" cy="${Y(a.at(-1))}" r="6" fill="var(--moth)" stroke="var(--field)" stroke-width="2"/><text class="mn-lab" x="${X(a.length - 1) + 11}" y="${Math.max(12, ya + 5)}">${word(m)}</text><g id="mncross" opacity="0"><path stroke="var(--soft)"/><circle r="5" fill="var(--moth)" stroke="var(--field)" stroke-width="2"/></g>`;
     if (!calm.matches && line.m !== m && a.length > 1) $('mnaline').animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 0' }], { duration: 1200, easing: 'ease-in-out' }); line.m = m;
     e.onpointermove = ev => { const r = e.getBoundingClientRect(), i = Math.round(clamp((ev.clientX - r.left - L) / (W - L - Rr)) * 30), v = a[i], c = $('mncross'); c.setAttribute('opacity', 1); c.children[0].setAttribute('d', `M${X(i)} 8V${H - B}`); c.children[1].setAttribute('opacity', v === undefined ? 0 : 1); if (v !== undefined) { c.children[1].setAttribute('cx', X(i)); c.children[1].setAttribute('cy', Y(v)); } tip(`<b>Day ${i + 1}</b>${v !== undefined ? `${word(m)}: ${cash(v)}<br>` : ''}${b[i] !== undefined ? `${word(prev)}: ${cash(b[i])}` : ''}`, ev); }; e.onpointerleave = () => { $('mncross')?.setAttribute('opacity', 0); tip(); };
   }
@@ -4142,7 +4230,7 @@ function spread(fn, el) { // the new look grows out of the switch
 }
 Object.assign(CHANGE, { dark(e) { const on = e.checked; spread(() => { put({ ...settings(), dark: on ? 'on' : 'off' }); applyDark(); }, e.nextElementSibling); }, darkauto(e) { const on = e.checked, now = darkOn(); spread(() => { put({ ...settings(), dark: on ? 'auto' : now ? 'on' : 'off' }); applyDark(); }, e); } });
 wantsDark.addEventListener('change', () => { if (settings().dark === 'auto') applyDark(); });
-const darkBox = () => `<section class="group"><h2>Dark mode</h2><label class="dksw"><input type="checkbox" role="switch" data-c="dark" data-k="dark" ${darkOn() ? 'checked' : ''}><span aria-hidden="true"></span>Dark pages</label><label class="check"><input type="checkbox" data-c="darkauto" data-k="darkauto" ${settings().dark === 'auto' ? 'checked' : ''}>Follow my laptop's own dark mode</label><p class="soft">Works with every view outside your window. The night and rain views always have dark pages.</p></section>`;
+const darkBox = () => `<section class="group"><h2>Dark mode</h2><label class="dksw"><input type="checkbox" role="switch" data-c="dark" data-k="dark" ${darkOn() ? 'checked' : ''}><span aria-hidden="true"></span>Dark pages</label><label class="check"><input type="checkbox" data-c="darkauto" data-k="darkauto" ${settings().dark === 'auto' ? 'checked' : ''}>Follow my ${onPhone() ? 'phone' : 'laptop'}'s own dark mode</label><p class="soft">Works with every view outside your window. The night and rain views always have dark pages.</p></section>`;
 const paperNow = () => PAPER.includes(settings().paper) ? settings().paper : darkOn() ? 'dark' : 'white'; // books open on dark paper too, unless another colour was chosen
 function isPicture(c, i) { // a page that is mostly colour or picture, looked at in small; the cover needs only some colour
   try {
@@ -4151,6 +4239,39 @@ function isPicture(c, i) { // a page that is mostly colour or picture, looked at
     return paper < w * h * .5 || i === 0 && colour > w * h * .08;
   } catch { return false; }
 }
+/* ---------- the wheel in a book: with Ctrl it changes the size, alone it reads ---------- */
+function zoomTo(z, cx, cy) { // the spot under the mouse stays under the mouse
+  const sc = $('rscroll'); z = clamp(Math.round(z * 1000) / 1000, .4, 4); if (!sc || !reader.doc || Math.abs(z - reader.zoom) < .001) return; endOpening(); hidePop(); measure();
+  const near = e => { const r = e.getBoundingClientRect(); return cy < r.top ? r.top - cy : cy > r.bottom ? cy - r.bottom : 0; }, ref = isBook() ? $('rpages').querySelector('.tome') : [...reader.live.values()].map(v => v.el).sort((a, b) => near(a) - near(b))[0]; if (!ref) return;
+  const a = ref.getBoundingClientRect(), fx = (cx - a.left) / a.width, fy = (cy - a.top) / a.height; reader.zoom = z; reader.wheeling = true; layout(); if (sc.clientWidth !== reader.cw || isBook() && sc.clientHeight !== reader.ch) layout(); reader.wheeling = false; // again when a scroll bar came or went
+  const b = ref.getBoundingClientRect(); sc.scrollLeft += b.left + fx * b.width - cx; sc.scrollTop += b.top + fy * b.height - cy; if (!isBook()) { reader.set = -9; measure(); } stay(); clearTimeout(reader.saveT); reader.saveT = setTimeout(savePlace, 400);
+}
+const zoomStep = (z, up) => { const p = Math.round(z * 1000) / 10, s = up ? p >= 200 ? 20 : 10 : p > 200 ? 20 : 10; return (up ? Math.floor(p / s + .001) * s + s : Math.ceil(p / s - .001) * s - s) / 100; }; // 100, 110, 120 and so on
+let zoomAt = 0, edgeSince = 0, edgeDir = 0, leafAt = 0;
+$('reader').addEventListener('wheel', e => {
+  if (!e.ctrlKey || !reader.id) return; e.preventDefault(); if (!reader.doc || !e.deltaY || $('ask').open) return; const r = $('rscroll').getBoundingClientRect(), on = e.target.closest?.('.rscroll,.edge'), x = on ? e.clientX : r.x + r.width / 2, y = on ? e.clientY : r.y + r.height / 2;
+  if (e.deltaMode || Math.abs(e.deltaY) >= 50) { if (performance.now() - zoomAt < 30) return; zoomAt = performance.now(); zoomTo(zoomStep(reader.zoom, e.deltaY < 0), x, y); } else zoomTo(reader.zoom * Math.exp(-clamp(e.deltaY, -10, 10) * .01), x, y); // small numbers come from two fingers on a touchpad
+}, { passive: false });
+$('reader').addEventListener('wheel', e => { // a bigger page: the wheel moves it, and at its end one more turn goes on to the next page
+  if (!reader.id || !isBook() || !reader.doc || e.ctrlKey || reader.zoom <= 1.001 || reader.turn || !e.target.closest?.('.rscroll,.edge') || Math.abs(e.deltaY) < Math.abs(e.deltaX) || !e.deltaY) return;
+  const sc = $('rscroll'), d = Math.sign(e.deltaY), now = performance.now(); if (e.target.closest('.edge')) sc.scrollTop += e.deltaMode ? e.deltaY * 40 : e.deltaY; const end = d > 0 ? sc.scrollTop >= sc.scrollHeight - sc.clientHeight - 2 : sc.scrollTop <= 2;
+  if (!end) { edgeDir = 0; return; } if (edgeDir !== d) { edgeDir = d; edgeSince = now; if (sc.scrollHeight - sc.clientHeight > 2) { wheelAt = now; return; } } const pause = now - wheelAt; wheelAt = now; if (sc.scrollHeight - sc.clientHeight > 2 && pause < 130 && now - edgeSince < 1500 || now - leafAt < 750) return; // the same swing of the wheel does not turn the page
+  const [w] = reader.cell, wide = reader.two && w * 2 > sc.clientWidth + 40, [l, r] = spreadOf(reader.p), right = sc.scrollLeft + sc.clientWidth / 2 > reader.sx, L = reader.sx - w - 25, R = reader.sx + w + 25 - sc.clientWidth, go = (left, top) => { if (e.cancelable) e.preventDefault(); const x = left ?? sc.scrollLeft, until = now + 160, hold = () => { if (!reader.id || reader.zoom <= 1.001) return; sc.scrollTo({ left: x, top, behavior: 'instant' }); if (performance.now() < until) requestAnimationFrame(hold); }; hold(); }, low = sc.scrollHeight;
+  if (wide && d > 0 && !right && r <= pageCount() - 1) { leafAt = now; edgeDir = 0; go(Math.max(R, reader.sx - 25), 0); return; } if (wide && d < 0 && right && l !== null) { leafAt = now; edgeDir = 0; go(Math.min(L, reader.sx + 25 - sc.clientWidth), low); return; }
+  const t = d > 0 ? nextOf() : prevOf(); if (t === null) return; leafAt = now; edgeDir = 0; step(d); const first = spreadOf(t)[0] === null; go(wide ? d > 0 && !first ? Math.min(L, reader.sx + 25 - sc.clientWidth) : Math.max(R, reader.sx - 25) : null, d > 0 ? 0 : low);
+}, { passive: false });
+/* ---------- on a phone: room icons, two fingers in a book, long task names ---------- */
+const onPhone = () => innerWidth <= 860;
+const ROOMART = { today: 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z', habits: 'M12 20v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6ZM12 15c0-3-3-5-6-5 0 3 3 5 6 5Z', planner: 'M5 6h14v14H5ZM5 10h14M9 3v4M15 3v4', journal: 'M5 19l1-4L16 5l3 3L9 18ZM14 7l3 3', library: 'M4 19V6h4v13ZM8 19V4h4v15ZM13 6l4-1 3 13-4 1Z', notes: 'M6 4h9l4 4v12H6ZM9 12h7M9 16h5', vault: 'M4 9h16v11H4ZM7 9V5h10v4M10 14h4', goals: 'M6 21V4M6 5h12l-3 4 3 4H6', money: 'M4 7h16v11H4ZM4 11h16M15 15h2', journey: 'M9 4h6M8 7h8l1 5-1 5H8l-1-5ZM12 17v4M10 7v10M14 7v10', focus: 'M12 5a8 8 0 1 0 .1 0M12 9v4l3 2M10 2h4', settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 .1 0M9 15a2 2 0 1 0 .1 0', find: 'M11 5a6 6 0 1 0 .1 0M16 16l5 5', more: 'M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01' };
+const roomArt = k => `<i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"${k === 'more' ? ' style="stroke-width:3"' : ''}><path d="${ROOMART[k]}"/></svg></i>`;
+const longTitle = t => onPhone() && t.title.length > 17; // these get a second line for their buttons
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('textarea[data-c=title]')) { e.preventDefault(); e.target.blur(); } });
+let pinch = null, pinchRaf = 0; const spanOf = e => { const [a, b] = e.touches; return [Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2]; };
+$('reader').addEventListener('touchstart', e => { if (e.touches.length !== 2 || !reader.doc || !e.target.closest?.('.rscroll')) return; e.preventDefault(); if (grab) { if (grab.T && grab.T !== 'none') letGo(); grab = null; } getSelection().removeAllRanges(); const [d, x, y] = spanOf(e); pinch = { d, x, y, z: reader.zoom }; }, { passive: false });
+$('reader').addEventListener('touchmove', e => { if (!pinch || e.touches.length !== 2) return; e.preventDefault(); const [d, x, y] = spanOf(e); cancelAnimationFrame(pinchRaf); pinchRaf = requestAnimationFrame(() => { if (!pinch) return; const sc = $('rscroll'); let z = pinch.z * d / pinch.d; if (Math.abs(z - 1) < .05) z = 1; zoomTo(Math.max(isBook() ? 1 : .6, z), x, y); if (sc && reader.zoom > 1.001) { sc.scrollLeft -= x - pinch.x; sc.scrollTop -= y - pinch.y; } pinch.x = x; pinch.y = y; }); }, { passive: false });
+for (const n of ['touchend', 'touchcancel']) $('reader').addEventListener(n, e => { if (pinch && e.touches.length < 2) { pinch = null; lastTouch = performance.now(); } }, { passive: true });
+let bkSwipe = null; $('bucket').addEventListener('touchstart', e => { bkSwipe = e.touches.length === 1 && !e.target.closest('input,textarea,.bksheet') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('bucket').addEventListener('touchend', e => { if (!bkSwipe || bk.form || bk.edit) return; const t = e.changedTouches[0], dx = t.clientX - bkSwipe[0], dy = t.clientY - bkSwipe[1]; bkSwipe = null; if (Math.abs(dx) > 70 && Math.abs(dy) < 45) { const b = $(dx < 0 ? 'bknext' : 'bkprev'); if (!b.disabled && !b.hidden) b.click(); } }, { passive: true });
 /* ---------- undo: the last thing deleted can be brought back ---------- */
 let lastUndo = null;
 function undoable(text, act, pdf = null) {
